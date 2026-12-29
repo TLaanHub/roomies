@@ -147,14 +147,14 @@ h2.sub2{margin:24px 0 8px;font-size:19px}h2.sub2 button{display:flex;align-items
 .scherm nav{display:none}.scherm{padding-bottom:20px}.scherm main{max-width:1500px}
 @media(prefers-reduced-motion:no-preference){
 .ogen{animation:knip 5s infinite;transform-box:fill-box;transform-origin:center}
-.wieg{animation:wieg 7s ease-in-out infinite;transform-origin:60px 106px}@keyframes wieg{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.wieg{animation:wieg 5s ease-in-out infinite;transform-origin:60px 106px}@keyframes wieg{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .glim{animation:glim 1.8s ease-in-out infinite}@keyframes glim{0%,100%{opacity:.15}50%{opacity:1}}
 .vleugel{animation:fladder .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes fladder{50%{transform:scaleX(.35)}}
 .ballon.pop{animation:pop .35s cubic-bezier(.3,1.5,.6,1)}@keyframes pop{from{transform:scale(.8);opacity:0}}
 .strooi{animation:strooi .9s ease-out forwards}@keyframes strooi{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 @keyframes knip{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
 .juich svg.p{animation:hup .5s 2;transform-origin:50% 100%}@keyframes hup{40%{transform:translateY(-10px) rotate(-3deg)}70%{transform:rotate(3deg)}}
-dialog[open]{animation:op .22s ease-out}@keyframes op{from{transform:translateY(36px);opacity:0}}}
+dialog[open]{animation:op .34s cubic-bezier(.2,.9,.25,1)}@keyframes op{from{transform:translateY(55%);opacity:.3}}}
 
 /* plantengids */
 .badges{display:flex;flex-wrap:wrap;gap:6px}
@@ -182,6 +182,7 @@ header h1{flex:1;overflow-wrap:anywhere}
 body.rol header,body.rol .plak{box-shadow:0 1px 0 var(--lijn)}
 body.rol:has(section:not([hidden])>.plak) header{box-shadow:none}
 @media(max-width:480px){h1{font-size:28px}}
+header h1{font-size:clamp(21px,6.5vw,32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
 nav{padding:6px max(10px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom,0px))}
 nav button{gap:3px;padding:5px 7px 4px;font-size:13px;border-radius:14px}
 nav .ic{box-sizing:content-box;padding:4px 18px;border-radius:15px;transition:background .15s}
@@ -258,6 +259,75 @@ html{overscroll-behavior-y:contain}
 #trek.los{color:var(--groen)}
 #trek.draai svg{animation:trekdraai .8s linear infinite}
 @keyframes trekdraai{to{transform:rotate(360deg)}}
+/* startscherm: altijd dezelfde opzet (vensterbank met tekstballon, daaronder wat er te doen is) */
+.toneel{background:linear-gradient(#d6edf9,#e8f5fc)}
+.lucht{height:auto;min-height:118px;z-index:2;display:flex;align-items:flex-end;padding:14px 0 13px;position:relative}
+.lucht .ballon{align-self:flex-end;margin:0 12px;min-width:calc(var(--x) + 22px);max-width:calc(100% - 24px);font-size:17px;box-shadow:0 2px 0 #14291c14}
+.lucht .ballon::after{display:none}
+body.vbank .lucht.zegt::after{border-top-color:var(--inkt)}body.vbank .taak{border:2px solid var(--inkt)}
+.lucht.r .ballon{margin-left:auto;min-width:calc(100% - var(--x) + 22px)}
+.lucht.zegt::after{content:"";position:absolute;left:calc(var(--x) - 10px);bottom:4px;border:10px solid transparent;border-top-color:var(--wit);border-bottom:0}
+.staan{height:144px}.staan button{max-height:144px}.staan button svg.p{max-height:144px;margin:auto}.staan.vol button{width:124%;max-width:130px;margin:0 -12%;justify-self:center}
+.tags .stip{display:inline-block;margin-right:5px}
+.toneel+.plekkop{margin-top:16px}
+.taak{background:var(--dorst);border-radius:20px;padding:10px 12px 12px;display:grid;gap:10px;margin-top:10px}
+.taak .info{width:100%;border-radius:14px}.taak .gez{background:#fff}.taak .mid small{color:#5b3a2e}.taak .info:active{background:#ffcbbb}
+.taak .knop{flex:1 1 auto;min-height:46px}.taak .knop:not(.hoofd){flex:0 1 auto;box-shadow:none;padding-inline:20px}
+.taak .ballon{justify-self:start;font-size:16px}.taak .ballon::after{display:none}
+.rust{display:flex;gap:10px;align-items:center;background:var(--wit);border-radius:16px;padding:12px 14px;margin-top:10px;font-weight:500}
+.rust .ic{width:28px;height:28px;padding:5px;border-radius:50%;background:var(--goed);color:var(--groen);stroke-width:3}
+.regen{position:fixed;z-index:21;width:7px;height:10px;background:#4aa9d6;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;pointer-events:none;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+/* de planten leven: ademen, hijgen bij dorst, dansen na water */
+.hijg{animation:hijg 2.6s ease-in-out infinite;transform-origin:60px 106px}@keyframes hijg{50%{transform:scaleY(.95) rotate(1deg)}}
+.wieg.snel{animation-duration:1.6s}
+.lijf{animation:adem 3.4s ease-in-out infinite;transform-origin:60px 159px}@keyframes adem{50%{transform:scale(1.022,.972)}}
+.lijf.dorst{animation-duration:1.3s}.lijf.stil{animation-duration:6s}
+.lijf.dolblij{animation:dans .9s ease-in-out infinite}@keyframes dans{30%{transform:translateY(-4px) scale(.98,1.03)}60%{transform:scale(1.03,.97)}}
+.drup{animation:drup 2.4s ease-in infinite;transform-box:fill-box;transform-origin:50% 0}@keyframes drup{0%{transform:translateY(-3px) scale(.4);opacity:0}25%{transform:none;opacity:1}70%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+.tong{animation:tong .7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}@keyframes tong{50%{transform:scaleY(1.4)}}
+.zz{animation:zz 3.2s ease-in-out infinite}@keyframes zz{0%{transform:translate(-3px,6px);opacity:0}40%{opacity:1}100%{transform:translate(3px,-7px);opacity:0}}
+.hart{animation:hart .8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes hart{50%{transform:scale(1.2)}}
+/* binnenkomen na het wisselen van tabblad of plek */
+.kom>:not(.plak):not(.kolommen):not(.bank),.kom .kolommen>div{animation:kom .42s cubic-bezier(.2,.8,.2,1) both}@keyframes kom{from{opacity:0}}
+.kom>:nth-child(3){animation-delay:.05s}.kom>:nth-child(4){animation-delay:.1s}.kom>:nth-child(5){animation-delay:.15s}.kom>:nth-child(n+6){animation-delay:.2s}
+.kom .kolommen>div:nth-child(1){animation-delay:.14s}.kom .kolommen>div:nth-child(2){animation-delay:.2s}.kom .kolommen>div:nth-child(n+3){animation-delay:.26s}
+.kom .staan button,.boven.kom svg.p{animation:groei .55s cubic-bezier(.3,1.45,.5,1) both;transform-origin:50% 100%}@keyframes groei{from{opacity:0;transform:scale(.3)}}
+.kom .staan button:nth-child(2){animation-delay:.07s}.kom .staan button:nth-child(3){animation-delay:.14s}.kom .staan button:nth-child(4){animation-delay:.21s}
+.kom .lucht .ballon{animation:pop .4s .35s cubic-bezier(.3,1.5,.6,1) both;transform-origin:20% 100%}.kom .lucht.r .ballon{transform-origin:80% 100%}.boven.kom .ballon{animation:pop .4s .3s cubic-bezier(.3,1.5,.6,1) both;transform-origin:0 80%}
+.kom .lucht.zegt::after{animation:dim .2s .45s both}
+.kom .st i,.inh.kom .balk>div{animation:vul .8s .2s cubic-bezier(.2,.8,.2,1) both;transform-origin:0 50%}@keyframes vul{from{transform:scaleX(0)}}
+.kom .filter [aria-pressed=true]{animation:kies .28s cubic-bezier(.3,1.5,.6,1)}@keyframes kies{from{transform:scale(.86)}}
+nav button[aria-current=page] .ic{animation:pil .35s cubic-bezier(.3,1.5,.5,1)}@keyframes pil{from{transform:scale(.6)}}
+/* venster van een plant: schuift omhoog en weer omlaag */
+dialog[open]::backdrop{animation:dim .3s}@keyframes dim{from{opacity:0}}
+dialog.weg{animation:neer .19s ease-in forwards}@keyframes neer{to{transform:translateY(40%);opacity:0}}
+dialog.weg::backdrop{animation:dim .19s reverse forwards}
+#toast:not([hidden]){animation:toast .32s cubic-bezier(.3,1.3,.5,1)}@keyframes toast{from{transform:translate(-50%,24px);opacity:0}}
+.regen{animation:regen .75s ease-in forwards}@keyframes regen{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(var(--h));opacity:0}}
+}
+/* uitlijning: een knop die alleen staat loopt over de hele breedte, knoppen naast elkaar vullen samen de rij */
+:where(:not(.knoppen,.naast))>.knop{width:100%}
+.knoppen>.knop:only-child{flex:1}
+.keuze label:not(:has(svg,i)){align-content:center}
+@media(max-width:480px){.keuze.klein{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* beheer: kaarten met rijen, schakelaars en een keuzebalk */
+.kopje{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 8px}
+.kopje h2{font-size:19px;letter-spacing:-.01em}.kopje small{font-size:14px;font-weight:500;color:var(--zacht)}
+.kolommen>div>.kopje:first-child{margin-top:14px}
+#v-beheer .regel{min-height:70px}
+#v-beheer .regel>.ic:last-child{width:18px;color:var(--zacht)}
+.leegic.geel{background:var(--bijna)}.leegic.roze{background:#ffe3ec}.leegic.groen{background:var(--goed);color:var(--groen)}.leegic.rood{background:var(--dorst);color:#a5310f}
+.regel.nieuw b{color:var(--groen)}.regel.rood b{color:#a5310f}
+.wissel{flex:none;width:52px;height:32px;border-radius:16px;background:#c3cec6;position:relative;transition:background .15s}
+.wissel::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .15s}
+[aria-checked=true]>.wissel{background:var(--groen)}[aria-checked=true]>.wissel::after{transform:translateX(20px)}
+.blok{padding:10px 14px 14px;display:grid;gap:10px}.blok>.regel{padding:0;min-height:0!important}
+.regel+.blok,.blok+.regel{border-top:1px solid var(--lijn)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#eaf0eb;border-radius:14px;padding:4px}
+.seg button{border-radius:10px;font-weight:600;color:var(--zacht)}
+.seg button[aria-pressed=true]{background:var(--wit);color:var(--groen);font-weight:700;box-shadow:0 1px 3px #14291c2e}
+body.vbank .seg{box-shadow:inset 0 0 0 2px var(--inkt)}body.vbank .seg button{font-family:Fredoka,Figtree,system-ui,sans-serif}
 </style></head><body class="dichtslot">
 <div id="trek" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></div>
 <main>
@@ -550,16 +620,16 @@ function teken(a){
  const tk=tooi(a),pk=tk?.glitter?['Goud','#f0b93a','#f8d568']:POTTEN[a.pot]||POTTEN.terra,I='#14291c',lijn=(p,w=2.6)=>`<path d="${p}" fill="none" stroke="${I}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
  const oog=`<g class="ogen"><circle cx="49" cy="126" r="3.4" fill="${I}"/><circle cx="71" cy="126" r="3.4" fill="${I}"/><circle cx="50.2" cy="124.8" r="1.1" fill="#fff"/><circle cx="72.2" cy="124.8" r="1.1" fill="#fff"/></g>`;
  const wang='<circle cx="42" cy="133" r="4" fill="#ff6f61" opacity=".38"/><circle cx="78" cy="133" r="4" fill="#ff6f61" opacity=".38"/>';
- const zweet=(x,y)=>`<path transform="translate(${x} ${y})" d="M0 0c3 4 4 5 4 7a4 4 0 0 1-8 0c0-2 1-3 4-7z" fill="#4aa9d6"/>`;
+ const zweet=(x,y)=>`<g transform="translate(${x} ${y})"><path class="drup" d="M0 0c3 4 4 5 4 7a4 4 0 0 1-8 0c0-2 1-3 4-7z" fill="#4aa9d6"/></g>`;
  const gezicht={geen:oog+wang+lijn('M53 133q7 6 14 0'),goed:oog+wang+`<path d="M52 132q8 11 16 0z" fill="${I}" stroke="${I}" stroke-width="2" stroke-linejoin="round"/>`,
-  dolblij:'<g fill="#e8436f"><path d="M49 131c-9-6-7-12-3-12q2 0 3 2 1-2 3-2c4 0 6 6-3 12z"/><path d="M71 131c-9-6-7-12-3-12q2 0 3 2 1-2 3-2c4 0 6 6-3 12z"/></g>'+wang+`<path d="M51 134q9 13 18 0z" fill="${I}" stroke="${I}" stroke-width="2" stroke-linejoin="round"/>`,
+  dolblij:'<g class="hart" fill="#e8436f"><path d="M49 131c-9-6-7-12-3-12q2 0 3 2 1-2 3-2c4 0 6 6-3 12z"/><path d="M71 131c-9-6-7-12-3-12q2 0 3 2 1-2 3-2c4 0 6 6-3 12z"/></g>'+wang+`<path d="M51 134q9 13 18 0z" fill="${I}" stroke="${I}" stroke-width="2" stroke-linejoin="round"/>`,
   bijna:oog+lijn('M54 136q6 -2 12 0'),
-  dorst:oog+lijn('M44 119l8 -3M76 119l-8 -3',2.2)+`<path d="M52 140q8 -10 16 0z" fill="${I}"/><path d="M57 138h7v5a3.5 3.5 0 0 1-7 0z" fill="#ff6f61"/>`+zweet(82,113),
+  dorst:oog+lijn('M44 119l8 -3M76 119l-8 -3',2.2)+`<path d="M52 140q8 -10 16 0z" fill="${I}"/><path class="tong" d="M57 138h7v5a3.5 3.5 0 0 1-7 0z" fill="#ff6f61"/>`+zweet(82,113),
   nat:lijn('M46 123l6 3l-6 3M74 123l-6 3l6 3')+lijn('M51 138q3 -4 6 0t6 0t6 0')+zweet(38,113)+zweet(82,117),
-  stil:lijn('M45 126q4 4 8 0M67 126q4 4 8 0')+`<circle cx="60" cy="137" r="3" fill="${I}"/><g fill="${I}" font-family="Figtree,sans-serif" font-weight="800"><text x="84" y="98" font-size="13">z</text><text x="94" y="86" font-size="18">z</text></g>`}[a.staat]||'';
+  stil:lijn('M45 126q4 4 8 0M67 126q4 4 8 0')+`<circle cx="60" cy="137" r="3" fill="${I}"/><g class="zz" fill="${I}" font-family="Figtree,sans-serif" font-weight="800"><text x="84" y="98" font-size="13">z</text><text x="94" y="86" font-size="18">z</text></g>`}[a.staat]||'';
  const band=a.pot==='riet'?'<path d="M34 116h52M37 148h46" stroke="#c4975a" stroke-width="2.4" stroke-dasharray="5 3"/>':'';
  const rand=a.pot==='wit'?' stroke="#c9d5cc" stroke-width="1.5"':'';
- return `<svg class="p" viewBox="${a.kaal?'24 98 72 62':'0 20 120 140'}" aria-hidden="true">${a.kaal?'':`<g class="${d<1&&a.staat!=='stil'?'wieg':''}" style="animation-delay:-${(hash(a.id||a.soort)*7).toFixed(1)}s">${(V[SOORTEN[a.soort]?.vorm]||V.anders)()}</g>`}<path${rand} fill="${pk[1]}" d="M31 108h58l-5 44q-1 7 -8 7H44q-7 0 -8 -7z"/>${band}<rect${rand} x="27" y="101" width="66" height="10" rx="4" fill="${pk[2]}"/>${gezicht}${versier(tk,a.kaal)}</svg>`;
+ return `<svg class="p" viewBox="${a.kaal?'24 98 72 62':'0 20 120 140'}" aria-hidden="true">${a.kaal?'':`<g class="${a.staat==='dorst'?'hijg':a.staat==='stil'?'':a.staat==='dolblij'?'wieg snel':'wieg'}" style="animation-delay:-${(hash(a.id||a.soort)*7).toFixed(1)}s">${(V[SOORTEN[a.soort]?.vorm]||V.anders)()}</g>`}<g class="lijf ${a.staat}" style="animation-delay:-${(hash((a.id||a.soort)+'a')*3).toFixed(1)}s"><path${rand} fill="${pk[1]}" d="M31 108h58l-5 44q-1 7 -8 7H44q-7 0 -8 -7z"/>${band}<rect${rand} x="27" y="101" width="66" height="10" rx="4" fill="${pk[2]}"/>${gezicht}</g>${versier(tk,a.kaal)}</svg>`;
 }
 
 /* ---------- Supabase: inloggen en ophalen ---------- */
@@ -633,7 +703,8 @@ async function pushuit(stil){
  push.gemeld=false;if(!stil){await pushkijk();meld('Meldingen staan uit')}
 }
 const PUSHTEKST={laden:['Even kijken of dit apparaat meldingen kan tonen.'],geen:['Meldingen zijn nog niet ingesteld.'],kanniet:['Dit apparaat of deze browser kan geen meldingen van Roomies tonen.'],beginscherm:['Zet Roomies eerst op je beginscherm: tik in Safari op Deel en dan op "Zet op beginscherm". Open de app daarna vanaf het beginscherm.'],geblokkeerd:['Meldingen zijn geblokkeerd. Zet ze weer aan bij de instellingen van je telefoon, onder Meldingen en dan Roomies.'],uit:['Krijg meldingen van Roomies op dit apparaat, ook als de app dicht is.','pushaan','Meldingen aan'],aan:['Meldingen staan aan op dit apparaat. Stuur /push naar de bot voor een testmelding.','pushuit','Meldingen uitzetten']};
-const pushblok=()=>{const [t,doe,knop]=PUSHTEKST[push.staat];return `<h2 class="sub2">Meldingen</h2><p class="zacht" style="margin-bottom:10px">${doe&&demo?'Stop de demo om meldingen aan of uit te zetten.':t}</p>${doe&&!demo?`<button class="knop${doe==='pushaan'?' hoofd':''}" style="width:100%" data-doe="${doe}">${knop}</button>`:''}`};
+const pushblok=()=>{const [t,doe,knop]=PUSHTEKST[push.staat],kan=doe&&!demo,in_=`<span class="gez leegic geel">${ic('M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0')}</span><div><b>Meldingen</b><small>${doe&&demo?'Stop de demo om meldingen aan of uit te zetten.':t}</small></div>`;
+ return kan?`<button class="regel" role="switch" aria-checked="${doe==='pushuit'}" aria-label="${knop}" data-doe="${doe}">${in_}<span class="wissel"></span></button>`:`<div class="regel">${in_}</div>`};
 
 /* ---------- gegevens: dezelfde als die van de bot ---------- */
 let docs={},klaar=false,staat={v:'planten',f:'',soort:null,open:null,form:null,g:{q:'',plek:'',gif:false}},wijzigingen=0,open_schrijf=0;
@@ -654,7 +725,7 @@ async function laad(){
   if(!L.length)return toonlogin('Dit account heeft geen toegang tot deze planten.');
   const D={};for(const {id,naam,icoon,licht,weg}of L)D['loc-'+id]={naam,icoon,licht,weg};
   for(const p of P)D[p.id]={naam:p.naam,soort:p.soort,anders:p.anders,plek:p.plek_id||'',pot:p.pot,notitie:p.notitie,droog:p.droog,nat:p.nat,weg:p.weg,potmaat:p.potmaat??null,sensor:p.device_id||'',gevoed:p.gevoed_op?Date.parse(p.gevoed_op):0,later:p.stil_tot?Date.parse(p.stil_tot):0,water:G.filter(g=>g.plant_id===p.id).map(g=>Date.parse(g.op)).reverse()};
-  docs=D;met=Object.fromEntries(M);klaar=true;bezoek();
+  docs=D;met=Object.fromEntries(M);if(!klaar)wissel=true;klaar=true;bezoek();
   document.body.classList.remove('dichtslot');$('inlog').hidden=$('laden').hidden=true;
   if(staat.soort!=='plant'&&staat.soort!=='plek')teken_alles();
   wensopen();
@@ -700,7 +771,7 @@ function demodata(nu=Date.now()){
 }
 function demoaan(){
  demo=true;wijzigingen++;try{sessionStorage.setItem('roomies-demo','1')}catch{}
- demodata();klaar=true;staat.f='';dicht();$('demo').hidden=false;
+ demodata();klaar=true;wissel=true;staat.f='';dicht();$('demo').hidden=false;
  document.body.classList.remove('dichtslot');$('inlog').hidden=$('laden').hidden=true;
  if(staat.v==='planten'){teken_alles();scrollTo(0,0)}else location.hash='planten';
 }
@@ -730,14 +801,17 @@ kast:'<svg class="dec" style="left:34px;top:30px;width:84px" viewBox="0 0 84 104
 bureau:'<svg class="dec" style="right:26px;top:28px;width:120px" viewBox="0 0 120 90" aria-hidden="true"><path fill="#fff" d="M0 58h120v9H0z"/><path fill="#ff9c7d" d="M14 20h13v38H14z"/><path fill="#5fb0a8" d="M29 12h11v46H29z"/><path fill="#ffd35c" d="M42 24h15v34H42z"/><path fill="#7ab6dc" d="M62 56l10-36 11 3-10 36z"/></svg>'};
 
 DEC.vloer=DEC.plank=DEC.bed=DEC.kast;
-function toneel(P,l,rijk){
- const R=[];for(let i=0;i<Math.max(P.length,1);i+=4)R.push(P.slice(i,i+4));
- return `<div class="toneel">${DEC[l.icoon]||DEC.kast}<div class="lucht"></div>${R.map(r=>{const g=`style="grid-template-columns:repeat(${Math.max(r.length,1)},minmax(0,${r.length>3?'1fr':'118px'}))"`;return `<div class="staan" ${g}>${r.map(a=>`<button data-plant="${esc(a.id)}" aria-label="Bekijk ${esc(a.naam)}">${teken(a)}</button>`).join('')||'<div style="height:90px"></div>'}</div><div class="plank"></div>${rijk?`<div class="tags rijk" ${g}>${r.map(tag).join('')}</div>`:`<div class="tags" ${g} aria-hidden="true">${r.map(a=>`<span>${esc(a.naam)}</span>`).join('')}</div>`}`}).join('')}</div>`;
+function toneel(P,l,rijk,zegt='',i=0){
+ const R=[];for(let i=0;i<Math.max(P.length,1);i+=4)R.push(P.slice(i,i+4));const n=R[0].length;
+ return `<div class="toneel">${DEC[l.icoon]||DEC.kast}<div class="lucht${zegt?' zegt':''}${n>1&&i>=n/2?' r':''}" style="--x:${n>3?`calc(${12.5+25*i}% + ${(5.25-3.5*i).toFixed(1)}px)`:`calc(50% + ${(i-(n-1)/2)*120}px)`}">${zegt}</div>${R.map(r=>{const g=`style="grid-template-columns:repeat(${Math.max(r.length,1)},minmax(0,${r.length>3?'1fr':'118px'}))"`;return `<div class="staan${r.length>3?' vol':''}" ${g}>${r.map(a=>`<button data-plant="${esc(a.id)}" aria-label="Bekijk ${esc(a.naam)}">${teken(a)}</button>`).join('')||'<div style="height:90px"></div>'}</div><div class="plank"></div>${rijk?`<div class="tags rijk" ${g}>${r.map(tag).join('')}</div>`:`<div class="tags" ${g} aria-hidden="true">${r.map(a=>`<span>${wacht(a)?'<i class="stip"></i>':''}${esc(a.naam)}</span>`).join('')}</div>`}`}).join('')}</div>`;
 }
-const held=a=>`<article class="held t-dorst"><button class="foto" data-plant="${esc(a.id)}" aria-label="Bekijk ${esc(a.naam)}">${teken(a)}</button><div>${a.id===groetnu.wie?ballon(groetnu.tekst,groetnu):ballon(dorstzin(a))}<div class="wie" style="margin-top:12px"><h2>${esc(a.naam)}</h2><p>${esc(plekvan(a).naam)}, ${a.vocht}% vocht</p>${a.potmaat?`<p style="font-weight:600;margin-top:4px">Geef ongeveer ${geef(a)} ml, ${glas(geef(a))}</p>`:''}</div></div><div class="knoppen"><button class="knop hoofd" data-water="${esc(a.id)}">${ic(DRUP)}Water gegeven</button><button class="knop" data-later="${esc(a.id)}">Morgen</button></div></article>`;
+const taak=(a,zegt)=>`<article class="taak" data-k="taak-${esc(a.id)}">${zegt?ballon(groetnu.tekst,groetnu):''}<button class="info" data-plant="${esc(a.id)}"><span class="gez">${teken({...a,kaal:true})}</span><span class="mid"><span class="r1"><b>${esc(a.naam)}</b><em>${a.vocht}% vocht</em></span><small>${esc(plekvan(a).naam)}${a.potmaat?`. Geef ongeveer ${geef(a)} ml, ${glas(geef(a))}`:''}</small></span></button><div class="knoppen"><button class="knop hoofd" data-water="${esc(a.id)}">${ic(DRUP)}Water gegeven</button><button class="knop" data-later="${esc(a.id)}">Morgen</button></div></article>`;
+function rust(A,P=[...A].sort((a,b)=>(a.over??1e9)-(b.over??1e9))){
+ const morgen=A.find(a=>a.staat==='dorst'),e=P.find(a=>a.over!==null&&!['stil','dorst','dolblij'].includes(a.staat));
+ return morgen?`${esc(morgen.naam)} vraagt morgen weer om water.`:e?`Niemand heeft nu water nodig. ${esc(e.naam)} is als eerste aan de beurt, ${wanneer(e).toLowerCase()}.`:A.some(a=>a.vocht===null)?'Zodra de sensoren meten, zie je hier wie water nodig heeft.':'Voorlopig heeft niemand water nodig.';
+}
 function samen(A,zonder){
- const G=groetnu,S=[...A].sort((a,b)=>(a.over??1e9)-(b.over??1e9)),spreker=A.find(a=>a.id===G.wie)||S.find(a=>a.staat!=='stil')||S[0],P=[spreker,...S.filter(a=>a!==spreker)].slice(0,4),morgen=A.find(a=>a.staat==='dorst'),e=P.find(a=>a.over!==null&&!['stil','dorst','dolblij'].includes(a.staat));
- const tekst=morgen?`${esc(morgen.naam)} vraagt morgen weer om water.`:e?`Niemand heeft nu water nodig. ${esc(e.naam)} is als eerste aan de beurt, ${wanneer(e).toLowerCase()}.`:A.some(a=>a.vocht===null)?'Zodra de sensoren meten, zie je hier wie water nodig heeft.':'Voorlopig heeft niemand water nodig.';
+ const G=groetnu,S=[...A].sort((a,b)=>(a.over??1e9)-(b.over??1e9)),spreker=A.find(a=>a.id===G.wie)||S.find(a=>a.staat!=='stil')||S[0],P=[spreker,...S.filter(a=>a!==spreker)].slice(0,4),tekst=rust(A,P);
  return `<article class="held blij t-${spreker.staat==='dorst'?'bijna':'goed'}"${spreker.staat==='dorst'?'':` style="background:${TINTEN[Math.floor(hash(vandaag())*TINTEN.length)]}"`}>${G.tekst?ballon(G.tekst,G):ballon(zeg(spreker))}${zonder?'':`<div class="groep" style="grid-template-columns:repeat(${P.length},minmax(0,104px))">${[spreker,...P.filter(a=>a!==spreker)].map(a=>`<button data-plant="${esc(a.id)}" aria-label="Bekijk ${esc(a.naam)}">${teken(a)}</button>`).join('')}</div>`}<p>${tekst}</p></article>`;
 }
 /* ---------- uiterlijk "lucht": seizoen en dagdeel van dit moment (zelfde regels als de kas van Zoek op schijf) ---------- */
@@ -766,24 +840,33 @@ function thuis(A){
  const D=A.filter(wacht).sort((a,b)=>a.vocht-b.vocht),N=aandacht(A),schuif=document.querySelector('.filter')?.scrollLeft||0,op=(a,b)=>ernst[a.staat]-ernst[b.staat],van=l=>A.filter(a=>a.plek===l.id);
  const chips=`<div class="filter" role="group" aria-label="Kies een plek"><button data-filter="" aria-pressed="${!staat.f}">Alles</button>${L.map(l=>`<button data-filter="${esc(l.id)}" aria-pressed="${staat.f===l.id}">${plekic(l)}${esc(l.naam)}${van(l).some(wacht)?'<i class="stip"><span class="vh">iemand heeft dorst</span></i>':''}</button>`).join('')}</div>`;
  groetnu=A.length?kiesgroet(A):{tekst:'',wie:null};
- let h;const hm=document.body.classList.contains('hemelop'),vb=uiterlijk()==='bank';
+ let h;const G=groetnu,hm=document.body.classList.contains('hemelop'),vb=uiterlijk()==='bank';
  if(!A.length)h='<article class="held blij t-goed"><h2>Voeg je eerste plant toe</h2><p>Kies een soort, geef hem een naam en zeg waar hij staat.</p><button class="knop hoofd" data-doe="nieuw">Plant toevoegen</button></article>';
  else if(staat.f){const l=L.find(l=>l.id===staat.f),P=van(l);
-  h=`<div class="plekkop"><div><h2>${esc(l.naam)}</h2><small>${LICHT[l.licht]||''}</small></div><button class="rond" data-plek="${esc(l.id)}" aria-label="${esc(l.naam)} aanpassen">${ic(POTLOOD)}</button></div>${toneel(P,l)}${P.length?`<div class="lijst" style="margin-top:12px">${[...P].sort(op).map(rij).join('')}</div>`:'<p class="leeg" style="margin-top:12px">Hier staat nog geen plant.</p>'}<button class="knop" style="width:100%;margin-top:12px" data-doe="nieuw" data-op="${esc(l.id)}">${ic(PLUS)}Plant op deze plek zetten</button>`}
- else h=(D.length?`<div id="helden">${D.map(held).join('')}</div>`:samen(A,hm))+(D.length>1?`<button class="knop" data-doe="allemaal" style="margin-top:12px;width:100%">Alle ${D.length} water gegeven</button>`:'')
-  +(N.length?`<h2 class="sub2">Even nakijken</h2><div class="lijst">${N.map(([a,t])=>regel(a,t)).join('')}</div>`:'')
-  +`<div class="kolommen">${[...L,...los].map(l=>{const P=van(l);return `<div><h2 class="sub2">${l.id?`<button data-filter="${esc(l.id)}">${plekic(l)}<span>${esc(l.naam)}</span>${ic('M9 5l7 7-7 7')}</button>`:esc(l.naam)}</h2>${!P.length?'<p class="leeg">Hier staat nog geen plant.</p>':vb?toneel([...P].sort(op),l,true):`<div class="lijst">${[...P].sort(op).map(rij).join('')}</div>`}</div>`}).join('')}</div>`;
- $('v-planten').innerHTML=(hm?hemel(A):'')+'<div class="plak">'+chips+'</div>'+h;document.querySelector('.filter').scrollLeft=schuif;
+  const sp=P.find(a=>a.id===G.wie)||P.find(a=>a.staat==='dolblij')||[...P].sort(op).find(a=>a.staat!=='stil')||P[0];
+  h=`${toneel(P,l,false,!sp?'':sp.id===G.wie&&G.tekst?ballon(G.tekst,G):ballon(wacht(sp)?dorstzin(sp):zeg(sp)),Math.min(3,Math.max(0,P.indexOf(sp))))}<div class="plekkop"><div><h2>${esc(l.naam)}</h2><small>${LICHT[l.licht]||''}</small></div><button class="rond" data-plek="${esc(l.id)}" aria-label="${esc(l.naam)} aanpassen">${ic(POTLOOD)}</button></div>${P.length?`<div class="lijst" style="margin-top:12px">${[...P].sort(op).map(rij).join('')}</div>`:'<p class="leeg" style="margin-top:12px">Hier staat nog geen plant.</p>'}<button class="knop" style="width:100%;margin-top:12px" data-doe="nieuw" data-op="${esc(l.id)}">${ic(PLUS)}Plant op deze plek zetten</button>`}
+ else{const S=[...A].sort((a,b)=>op(a,b)||(a.over??1e9)-(b.over??1e9)),sp=A.find(a=>a.id===G.wie)||D[0]||S.find(a=>a.staat!=='stil')||S[0];
+  /* op de vensterbank: wie praat, wie dorst heeft en wie net water kreeg, in een vaste volgorde zodat niemand van plek wisselt */
+  const rang=a=>a===sp?0:wacht(a)?1:a.staat==='dolblij'?2:3,T=[...S].sort((a,b)=>rang(a)-rang(b)).slice(0,4),B=A.filter(a=>T.includes(a));
+  h=(hm?(D.length?'':samen(A,true)):toneel(B,{icoon:'raam'},false,G.tekst?ballon(G.tekst,G):ballon(wacht(sp)?dorstzin(sp):zeg(sp)),B.indexOf(sp)))
+  +D.map(a=>taak(a,hm&&a.id===G.wie)).join('')+(D.length>1?`<button class="knop" data-k="allemaal" data-doe="allemaal" style="margin-top:10px;width:100%">Alle ${D.length} water gegeven</button>`:'')
+  +(!hm&&!D.length?`<p class="rust" data-k="rust">${ic('M5 12.5l4.5 4.5L19 7.5')}<span>${rust(A)}</span></p>`:'')
+  +(N.length?`<div data-k="nakijken"><h2 class="sub2">Even nakijken</h2><div class="lijst">${N.map(([a,t])=>regel(a,t)).join('')}</div></div>`:'')
+  +`<div class="kolommen">${[...L,...los].map(l=>{const P=van(l);return `<div data-k="plek-${esc(l.id)}"><h2 class="sub2">${l.id?`<button data-filter="${esc(l.id)}">${plekic(l)}<span>${esc(l.naam)}</span>${ic('M9 5l7 7-7 7')}</button>`:esc(l.naam)}</h2>${!P.length?'<p class="leeg">Hier staat nog geen plant.</p>':vb?toneel([...P].sort(op),l,true):`<div class="lijst">${[...P].sort(op).map(rij).join('')}</div>`}</div>`}).join('')}</div>`}
+ $('v-planten').innerHTML=(hm?hemel(A):'')+'<div class="plak">'+chips+'</div>'+h;
+ const F=document.querySelector('.filter'),c=F.querySelector('[aria-pressed=true]');F.scrollLeft=schuif;
+ if(c){const a=c.offsetLeft-16,b=c.offsetLeft+c.offsetWidth+16-F.clientWidth;if(schuif>a||schuif<b)F.scrollTo({left:schuif>a?a:b,behavior:beweeg()?'smooth':'auto'})}
 }
 function beheer(A){
- const L=plekken(),pijl=ic(POTLOOD);
- $('v-beheer').innerHTML=`<div class="kolommen"><div><h2 class="sub2">Planten</h2><div class="lijst">${A.map(a=>`<button class="regel" data-wijzig="${esc(a.id)}"><span class="gez t-goed">${teken({...a,staat:'goed',kaal:true})}</span><div><b>${esc(a.naam)}</b><small>${esc(soortnaam(a))}, ${esc(plekvan(a).naam)}</small></div>${pijl}</button>`).join('')||'<p style="padding:16px">Je hebt nog geen planten.</p>'}</div><button class="knop hoofd" style="width:100%;margin-top:12px" data-doe="nieuw">${ic(PLUS)}Plant toevoegen</button></div>
- <div><h2 class="sub2">Plekken</h2><div class="lijst">${L.map(l=>{const n=A.filter(a=>a.plek===l.id).length;return `<button class="regel" data-plek="${esc(l.id)}"><span class="gez leegic">${plekic(l)}</span><div><b>${esc(l.naam)}</b><small>${n===1?'1 plant':n+' planten'}, ${(LICHT[l.licht]||'').toLowerCase()}</small></div>${pijl}</button>`}).join('')}</div><button class="knop" style="width:100%;margin-top:12px" data-plek="nieuw">${ic(PLUS)}Plek toevoegen</button>
- <h2 class="sub2">Los scherm</h2><button class="knop" style="width:100%" data-ga="scherm">Schermweergave openen</button>
- ${pushblok()}
- <h2 class="sub2">Uiterlijk</h2><div class="knoppen" role="group" aria-label="Kies een uiterlijk">${[['','Gewoon'],['lucht','Lucht'],['bank','Vensterbank']].map(([k,n])=>`<button class="knop${uiterlijk()===k?' hoofd':''}" style="flex:1" data-uiterlijk="${k}" aria-pressed="${uiterlijk()===k}">${n}</button>`).join('')}</div><p class="zacht" style="margin-top:8px">Lucht laat boven je planten de lucht van dit moment zien: dag of nacht, en sneeuw in de winter. Vensterbank zet je planten per plek op een plank. De keuze geldt alleen voor dit apparaat.</p>
- <h2 class="sub2">Demomodus</h2><p class="zacht" style="margin-bottom:10px">${demo?'Je bekijkt nu voorbeeldplanten met verzonnen metingen. Wat je hier verandert, wordt niet bewaard. Je eigen planten blijven zoals ze zijn.':'Bekijk de app met voorbeeldplanten en verzonnen metingen. Zo zie je alles wat de app kan. Je eigen planten veranderen niet.'}</p><button class="knop${demo?' hoofd':''}" style="width:100%" data-doe="demo">${demo?'Demo stoppen':'Demo starten'}</button>
- <h2 class="sub2">Account</h2><button class="knop" style="width:100%" data-doe="uitloggen">Uitloggen</button></div></div>`;
+ const L=plekken(),pijl=ic('M9 5l7 7-7 7'),u=uiterlijk(),kop=(t,n='')=>`<div class="kopje"><h2>${t}</h2>${n?`<small>${n}</small>`:''}</div>`,erbij=(t,doe)=>`<button class="regel nieuw" ${doe}><span class="gez leegic groen">${ic(PLUS)}</span><div><b>${t}</b></div></button>`;
+ const UIT={'':'De gewone weergave, met de vensterbank bovenaan.',lucht:'Boven je planten zie je de lucht van dit moment: dag of nacht, en sneeuw in de winter.',bank:'Je planten staan per plek op een plank.'};
+ $('v-beheer').innerHTML=`<div class="kolommen"><div>${kop('Planten',A.length===1?'1 plant':A.length+' planten')}<div class="lijst">${A.map(a=>`<button class="regel" data-wijzig="${esc(a.id)}"><span class="gez t-goed">${teken({...a,staat:'goed',kaal:true})}</span><div><b>${esc(a.naam)}</b><small>${esc(soortnaam(a))}, ${esc(plekvan(a).naam)}</small></div>${pijl}</button>`).join('')}${erbij('Plant toevoegen','data-doe="nieuw"')}</div></div>
+ <div>${kop('Plekken',L.length===1?'1 plek':L.length+' plekken')}<div class="lijst">${L.map(l=>{const n=A.filter(a=>a.plek===l.id).length;return `<button class="regel" data-plek="${esc(l.id)}"><span class="gez leegic">${plekic(l)}</span><div><b>${esc(l.naam)}</b><small>${n===1?'1 plant':n+' planten'}, ${(LICHT[l.licht]||'').toLowerCase()}</small></div>${pijl}</button>`}).join('')}${erbij('Plek toevoegen','data-plek="nieuw"')}</div>
+ ${kop('Instellingen')}<div class="lijst">${pushblok()}
+ <div class="blok"><div class="regel"><span class="gez leegic roze">${ic('M12 3a9 9 0 1 0 0 18c1.6 0 2-1 2-2s-.5-2 1-2h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8zM7.5 12h.01M9.5 8h.01M14.5 7.5h.01')}</span><div><b>Uiterlijk</b><small>${UIT[u]} Geldt alleen voor dit apparaat.</small></div></div><div class="seg" role="group" aria-label="Kies een uiterlijk">${[['','Gewoon'],['lucht','Lucht'],['bank','Vensterbank']].map(([k,n])=>`<button data-uiterlijk="${k}" aria-pressed="${u===k}">${n}</button>`).join('')}</div></div>
+ <button class="regel" data-ga="scherm"><span class="gez leegic">${ic('M3 5h18v11H3zM8 20h8M12 16v4')}</span><div><b>Schermweergave</b><small>Groot overzicht voor een los schermpje.</small></div>${pijl}</button>
+ <button class="regel" role="switch" aria-checked="${!!demo}" aria-label="Demomodus" data-doe="demo"><span class="gez leegic groen">${ic('M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6')}</span><div><b>Demomodus</b><small>${demo?'Je bekijkt nu voorbeeldplanten. Wat je verandert, wordt niet bewaard.':'Bekijk de app met voorbeeldplanten. Je eigen planten veranderen niet.'}</small></div><span class="wissel"></span></button></div>
+ ${kop('Account')}<div class="lijst"><button class="regel rood" data-doe="uitloggen"><span class="gez leegic rood">${ic('M9 4H5v16h4M15 8l4 4-4 4M19 12H9')}</span><div><b>Uitloggen</b><small>Je planten en metingen blijven bewaard.</small></div></button></div></div></div>`;
 }
 function gids(){
  const L=plekken(),g=staat.g;if(g.plek&&!L.some(l=>l.id===g.plek))g.plek='';
@@ -803,9 +886,9 @@ function agenda(A){
  const V=A.filter(voeden);if(V.length)$('v-agenda').insertAdjacentHTML('beforeend',`<h2>Plantenvoeding</h2><p class="zacht" style="margin:-6px 0 10px">Van maart tot en met september één keer per maand een beetje voeding door het gietwater.</p><div class="lijst">${V.map(a=>regel(a,a.gevoed?'Laatst '+geleden(a.gevoed).toLowerCase():'Nog niet gegeven')).join('')}</div>`);
 }
 function teken_alles(){
- const A=alles(),D=A.filter(wacht),L=aandacht(A),v=staat.v;
+ const A=alles(),D=A.filter(wacht),L=aandacht(A),v=staat.v,kom=wissel&&klaar,voor=!kom&&klaar&&beweeg()?plaats():null;wissel=false;
  document.body.classList.toggle('scherm',v==='scherm');
- for(const n of['planten','agenda','gids','beheer','scherm']){$('v-'+n).hidden=n!==v;const b=document.querySelector(`nav [data-ga=${n}]`);if(b)n===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
+ for(const n of['planten','agenda','gids','beheer','scherm']){const s=$('v-'+n);s.hidden=n!==v;s.classList.remove('kom');if(kom&&n===v){void s.offsetWidth;s.classList.add('kom')}const b=document.querySelector(`nav [data-ga=${n}]`);if(b)n===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
  const kop=!A.length?'Nog geen planten':D.length>1?`${D.length} planten hebben dorst`:D.length?`${D[0].naam} heeft dorst`:A.some(a=>a.vocht===null)?'Mijn planten':'Alles onder controle';
  $('titel').textContent={planten:kop,scherm:kop,agenda:'Wateragenda',beheer:'Beheer',gids:'Plantengids'}[v];
  $('sub').textContent={planten:A.some(a=>a.vocht===null)?'Nog niet elke plant heeft een meting.':'',scherm:'',gids:'Zoek een plant die bij je kamer en je kat past.',beheer:'Tik op een plant of plek om hem aan te passen.',agenda:'Geschat op hoe snel elke plant uitdroogt.'}[v];
@@ -817,27 +900,42 @@ function teken_alles(){
  const n=D.length+L.length;$('tel').hidden=!n;$('tel').textContent=n;
  if(v==='planten')thuis(A);if(v==='beheer'){beheer(A);pushkijk()}if(v==='agenda')agenda(A);if(v==='gids')gids();if(v==='scherm')$('v-scherm').innerHTML=`<div class="raster">${A.map(kaart).join('')}</div>`;
  if(staat.soort==='detail')detail(A);
+ if(voor)glij(voor);
 }
+/* ---------- beweging: binnenkomen na wisselen, en meeschuiven als er iets verdwijnt of bijkomt ---------- */
+let wissel=true,versblad=false;
+const beweeg=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const plaats=()=>new Map([...document.querySelectorAll('[data-k]')].map(e=>[e.dataset.k,e.getBoundingClientRect().top]));
+function glij(voor){for(const e of document.querySelectorAll('[data-k]')){const o=voor.get(e.dataset.k);
+ if(o===undefined){e.animate([{opacity:0,transform:'scale(.95)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});continue}
+ const d=o-e.getBoundingClientRect().top;if(Math.abs(d)>1&&Math.abs(d)<900)e.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'})}}
+/* Na wisselen van plek of tabblad: niet naar helemaal boven springen, maar tot net onder de vaste titelbalk. */
+function bovenaan(tab){if(document.body.classList.contains('hemelop'))return scrollTo(0,0);
+ const s=document.querySelector('#app>section:not([hidden])'),a=tab&&$('sub').offsetHeight?$('sub'):s,y=Math.max(0,Math.round(a.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight));if(scrollY>y)scrollTo(0,y)}
+function tel(e,n){if(!e||!beweeg())return;const t0=performance.now(),s=()=>{const k=Math.min(1,(performance.now()-t0)/650);e.textContent=Math.round(n*(1-(1-k)**3))+'%';if(k<1&&e.isConnected)requestAnimationFrame(s)};s()}
+function regen(ids){if(!beweeg())return;const B=$('blad').open,E=B?[$('inhoud').querySelector('.boven svg.p')]:ids.flatMap(id=>[...document.querySelectorAll(`.staan [data-plant="${CSS.escape(id)}"],.groep [data-plant="${CSS.escape(id)}"]`)]);
+ for(const e of E){const r=e?.getBoundingClientRect();if(!r?.width)continue;for(let i=0;i<8;i++){const s=document.createElement('i');s.className='regen';s.style.cssText=`left:${Math.round(r.left+r.width*(.2+.6*Math.random()))}px;top:${Math.round(r.top-6)}px;--h:${Math.round(r.height*.55)}px;animation-delay:${i*65}ms`;(B?$('blad'):document.body).append(s);setTimeout(()=>s.remove(),1400)}}}
 
 /* ---------- vensters ---------- */
 const sluit=`<div class="vast"><button class="rond" data-doe="dicht" aria-label="Sluiten">${ic(KRUIS)}</button></div>`;
 function detail(A=alles()){
  const a=A.find(x=>x.id===staat.open);if(!a)return dicht();
+ const kom=versblad;versblad=false;
  const hulpopen=$('hulp')?.open,nu=a.staat==='dorst',z=lichtzin(a.s,plekken().find(l=>l.id===a.plek));
  const hoeveel=a.staat==='nat'||a.staat==='dolblij'||a.staat==='stil'?'':a.potmaat?`${nu?'Geef nu':a.staat==='geen'?'Geef per keer':'Geef de volgende keer'} ongeveer <b>${geef(a,nu)} ml</b>, ${glas(geef(a,nu))}. Giet langzaam en giet na een kwartier de schotel leeg.`:'Vul bij Aanpassen de maat van de pot in. Dan zie je hier hoeveel water hij nodig heeft.';
- const voed=a.s.gif<0||a.soort==='kattengras'?'':`<div><h3>Voeding</h3><p>${groeitijd()?(a.gevoed?'Laatst gegeven: '+geleden(a.gevoed).toLowerCase()+'.':'Nog niet gegeven.')+' Geef van maart tot en met september één keer per maand een beetje plantenvoeding door het gietwater.':'In de herfst en winter heeft hij geen voeding nodig. In maart komt hij vanzelf in de agenda.'}</p>${groeitijd()?`<button class="knop" style="margin-top:10px" data-voed="${esc(a.id)}">Voeding gegeven</button>`:''}</div>`;
+ const voed=a.s.gif<0||a.soort==='kattengras'?'':`<div data-k="d-voed"><h3>Voeding</h3><p>${groeitijd()?(a.gevoed?'Laatst gegeven: '+geleden(a.gevoed).toLowerCase()+'.':'Nog niet gegeven.')+' Geef van maart tot en met september één keer per maand een beetje plantenvoeding door het gietwater.':'In de herfst en winter heeft hij geen voeding nodig. In maart komt hij vanzelf in de agenda.'}</p>${groeitijd()?`<button class="knop" style="margin-top:10px" data-voed="${esc(a.id)}">Voeding gegeven</button>`:''}</div>`;
  $('blad').setAttribute('aria-label',a.naam);
- $('inhoud').innerHTML=`${sluit}<div class="boven t-${a.staat}">${teken(a)}<div class="naam"><h2>${esc(a.naam)}</h2><p>${esc(soortnaam(a))}</p><div class="ballon">${zeg(a)}</div></div></div>
- <div class="inh"><div><div class="stand">${a.vocht===null?'':`<span>${a.vocht}%</span>`}<strong>${zin(a)}</strong></div>
+ $('inhoud').innerHTML=`${sluit}<div class="boven t-${a.staat}${kom?' kom':''}">${teken(a)}<div class="naam"><h2>${esc(a.naam)}</h2><p>${esc(soortnaam(a))}</p><div class="ballon">${zeg(a)}</div></div></div>
+ <div class="inh${kom?' kom':''}"><div><div class="stand">${a.vocht===null?'':`<span>${a.vocht}%</span>`}<strong>${zin(a)}</strong></div>
  <div class="balk ${a.staat==='dorst'?'dorst':''}">${a.vocht===null?'':`<div style="width:${klem(a.vocht,0,100)}%"></div>`}<span style="left:${a.droog}%"></span><small style="left:${klem(a.droog,14,50)}%">water nodig ${a.droog}%</small><span style="left:${a.nat}%"></span><small style="left:${klem(a.nat,55,86)}%">te nat ${a.nat}%</small></div>
  ${hoeveel?`<p style="margin-bottom:14px">${hoeveel}</p>`:''}<div class="knoppen"><button class="knop hoofd" style="flex:1" data-water="${esc(a.id)}">${ic(DRUP)}Water gegeven</button><button class="knop" data-doe="bewerk">${ic(POTLOOD)}Aanpassen</button></div>${wacht(a)?`<button class="knop" style="width:100%;margin-top:10px" data-later="${esc(a.id)}">Herinner me morgen</button>`:''}</div>
- <label class="veld">Plek<select id="verplaats">${a.plek?'':'<option value="">Kies een plek</option>'}${plekken().map(l=>`<option value="${esc(l.id)}" ${l.id===a.plek?'selected':''}>${esc(l.naam)}</option>`).join('')}</select></label>
- ${a.reeks.length>1?`<div><h3>Afgelopen 14 dagen</h3><svg id="graf" role="img" aria-label="Verloop van het bodemvocht, nu ${a.vocht} procent"></svg></div>`:''}
- <dl><div><dt>Laatst water</dt><dd>${geleden(a.laatst)}</dd></div><div><dt>Laatste meting</dt><dd>${a.gemeten?geleden(a.gemeten):'Nog geen'}</dd></div><div><dt>Temperatuur</dt><dd>${a.temp===null?'Onbekend':String(a.temp).replace('.',',')+' °C'}</dd></div><div><dt>Batterij</dt><dd>${a.accu===null?'Onbekend':a.accu+'%'}</dd></div></dl>
- <div><h3>Sensor</h3><p>${a.sensor?(a.gemeten?'Er zit een sensor in deze pot.':'De sensor is gekoppeld. De eerste meting komt binnen een uur.'):'Nog geen sensor gekoppeld. Met een sensor zie je hier vanzelf hoe nat de aarde is.'}</p><button class="knop" style="margin-top:10px" data-doe="sensor">${a.sensor?'Andere sensor kiezen':'Sensor koppelen'}</button></div>
- <div><h3>Goed om te weten</h3><p>${esc(a.s.tip)}${winter()?' In de winter drinkt hij minder dan in de zomer. Dat is normaal.':''}</p><div class="weet">${badges(a.s)}${a.s.gif?`<p class="let">${GIF[a.s.gif]}</p>`:''}${z?`<p class="let">${esc(z)} Zet hem liever op een andere plek.</p>`:''}</div></div>${voed}
- <details id="hulp" ${hulpopen?'open':''}><summary>Ziet hij er niet goed uit?</summary><div class="hulp">${HULP.map(([k,t])=>`<p><b>${k}.</b> ${t}</p>`).join('')}</div></details>${a.notitie?`<div><h3>Notitie</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(a.notitie)}</p></div>`:''}</div>`;
- toon();grafiek(a);
+ <label class="veld" data-k="d-plek">Plek<select id="verplaats">${a.plek?'':'<option value="">Kies een plek</option>'}${plekken().map(l=>`<option value="${esc(l.id)}" ${l.id===a.plek?'selected':''}>${esc(l.naam)}</option>`).join('')}</select></label>
+ ${a.reeks.length>1?`<div data-k="d-graf"><h3>Afgelopen 14 dagen</h3><svg id="graf" role="img" aria-label="Verloop van het bodemvocht, nu ${a.vocht} procent"></svg></div>`:''}
+ <dl data-k="d-dl"><div><dt>Laatst water</dt><dd>${geleden(a.laatst)}</dd></div><div><dt>Laatste meting</dt><dd>${a.gemeten?geleden(a.gemeten):'Nog geen'}</dd></div><div><dt>Temperatuur</dt><dd>${a.temp===null?'Onbekend':String(a.temp).replace('.',',')+' °C'}</dd></div><div><dt>Batterij</dt><dd>${a.accu===null?'Onbekend':a.accu+'%'}</dd></div></dl>
+ <div data-k="d-sensor"><h3>Sensor</h3><p>${a.sensor?(a.gemeten?'Er zit een sensor in deze pot.':'De sensor is gekoppeld. De eerste meting komt binnen een uur.'):'Nog geen sensor gekoppeld. Met een sensor zie je hier vanzelf hoe nat de aarde is.'}</p><button class="knop" style="margin-top:10px" data-doe="sensor">${a.sensor?'Andere sensor kiezen':'Sensor koppelen'}</button></div>
+ <div data-k="d-weet"><h3>Goed om te weten</h3><p>${esc(a.s.tip)}${winter()?' In de winter drinkt hij minder dan in de zomer. Dat is normaal.':''}</p><div class="weet">${badges(a.s)}${a.s.gif?`<p class="let">${GIF[a.s.gif]}</p>`:''}${z?`<p class="let">${esc(z)} Zet hem liever op een andere plek.</p>`:''}</div></div>${voed}
+ <details id="hulp" data-k="d-hulp" ${hulpopen?'open':''}><summary>Ziet hij er niet goed uit?</summary><div class="hulp">${HULP.map(([k,t])=>`<p><b>${k}.</b> ${t}</p>`).join('')}</div></details>${a.notitie?`<div data-k="d-notitie"><h3>Notitie</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(a.notitie)}</p></div>`:''}</div>`;
+ toon();grafiek(a);if(kom&&a.vocht!==null)tel($('inhoud').querySelector('.stand span'),a.vocht);
 }
 function grafiek(a){
  const g=$('graf');if(!g||a.reeks.length<2)return;const W=g.clientWidth||320,H=170,o=22,l=44,R=a.reeks,t0=R[0].t,t1=R[R.length-1].t;
@@ -946,15 +1044,17 @@ async function koppel(sensor){
  }catch(e){sens.bezig=false;if(e instanceof Uitgelogd)return toonlogin('Log opnieuw in.');if(staat.soort==='sensor')sensorblad();meld(e.message||'Koppelen lukte niet. Probeer het zo nog eens.')}
 }
 const velden=()=>$('form')?Object.fromEntries(new FormData($('form'))):null;
-function toon(){if(!$('blad').open){$('blad').showModal();$('blad').scrollTop=0}}
-function open(soort,id,op,form){staat.soort=soort;staat.open=id;staat.form=form||null;staat.op=op;$('inhoud').textContent='';({detail,plant:plantform,plek:plekform,gids:soortblad,sensor:zoeksensoren})[soort]();$('blad').scrollTop=0}
-function dicht(){staat.open=staat.soort=staat.form=null;if($('blad').open)$('blad').close()}
-let tt;function meld(tekst,terug){const T=$('toast');($('blad').open?$('blad'):document.body).append(T);T.innerHTML='<span></span>';T.firstChild.textContent=tekst;if(terug){const b=document.createElement('button');b.textContent='Ongedaan maken';b.onclick=()=>{T.hidden=true;terug()};T.append(b)}T.hidden=false;clearTimeout(tt);tt=setTimeout(()=>T.hidden=true,6000)}
+let sluittijd;
+function toon(){const B=$('blad');clearTimeout(sluittijd);B.classList.remove('weg');if(!B.open){B.showModal();B.scrollTop=0}}
+function open(soort,id,op,form){versblad=!$('blad').open||$('blad').classList.contains('weg');staat.soort=soort;staat.open=id;staat.form=form||null;staat.op=op;$('inhoud').textContent='';({detail,plant:plantform,plek:plekform,gids:soortblad,sensor:zoeksensoren})[soort]();$('blad').scrollTop=0}
+function dicht(){staat.open=staat.soort=staat.form=null;const B=$('blad');if(!B.open)return;if(!beweeg())return B.close();
+ B.classList.add('weg');clearTimeout(sluittijd);sluittijd=setTimeout(()=>{B.classList.remove('weg');B.close()},190)}
+let tt;function meld(tekst,terug){const T=$('toast');($('blad').open&&!$('blad').classList.contains('weg')?$('blad'):document.body).append(T);T.innerHTML='<span></span>';T.firstChild.textContent=tekst;if(terug){const b=document.createElement('button');b.textContent='Ongedaan maken';b.onclick=()=>{T.hidden=true;terug()};T.append(b)}T.hidden=false;clearTimeout(tt);tt=setTimeout(()=>T.hidden=true,6000)}
 function water(ids){const P=planten().filter(p=>ids.includes(p.id)),oud=P.map(p=>[p.id,{water:p.water||[],later:p.later||0}]);
  if(!P.every(p=>bewaar(p.id,{water:[...(p.water||[]),Date.now()].slice(-60),later:Date.now()+DAG})))return;
  for(const id of ids)document.querySelectorAll(`[data-plant="${CSS.escape(id)}"]`).forEach(e=>e.classList.add('juich'));
  if(staat.soort==='detail')$('inhoud').querySelector('.boven')?.classList.add('juich');
- strooi();
+ strooi();regen(ids);
  meld(P.length>1?`${P.length} planten hebben water gehad`:`${P[0].naam} zegt dankjewel!`,()=>oud.forEach(([i,v])=>bewaar(i,v)))}
 
 /* ---------- bediening ---------- */
@@ -962,8 +1062,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b){if(e.target===$('blad'))dicht();return}
  const d=b.dataset,id=staat.open;
  if(d.ga)location.hash=d.ga;
- else if('uiterlijk' in d){try{localStorage.setItem(UK,d.uiterlijk)}catch{}teken_alles()}
- else if('filter' in d){staat.f=d.filter;teken_alles();scrollTo(0,0)}
+ else if('uiterlijk' in d){try{localStorage.setItem(UK,d.uiterlijk)}catch{}wissel=true;teken_alles()}
+ else if('filter' in d){if(staat.f!==d.filter){staat.f=d.filter;wissel=true;teken_alles()}bovenaan()}
  else if(d.wijzig)open('plant',d.wijzig);
  else if(d.plant)open('detail',d.plant);
  else if(d.plek)open('plek',d.plek);
@@ -1018,7 +1118,7 @@ const naardoel=u=>{try{const h=new URL(u,location.href).hash;if(h.startsWith('#p
 /* Op de iPhone start de app soms eerder dan dat het doel bewaard is. Daarom kijkt hij een paar seconden lang een aantal keer. */
 let doelbeurt=0;
 const doel=async(n=0,beurt=++doelbeurt)=>{if(beurt!==doelbeurt)return;try{const c=await caches.open('roomies-doel'),r=await c.match('doel');if(!r){if(n<8)setTimeout(()=>doel(n+1,beurt),[150,250,400,600,900,1300,2000,3000][n]);return}await c.delete('doel');const d=await r.json();if(Date.now()-d.t<6e4)naardoel(d.url)}catch{}};
-const route=()=>{const h=location.hash.slice(1);if(h.startsWith('plant=')){try{wens=decodeURIComponent(h.slice(6))}catch{}history.replaceState(null,'',location.pathname+location.search);if(staat.soort==='plant'||staat.soort==='plek')dicht();staat.v='planten';teken_alles();return wensopen()}staat.v=['planten','agenda','gids','beheer','scherm'].includes(h)?h:'planten';teken_alles();scrollTo(0,0)};
+const route=()=>{const h=location.hash.slice(1);if(h.startsWith('plant=')){try{wens=decodeURIComponent(h.slice(6))}catch{}history.replaceState(null,'',location.pathname+location.search);if(staat.soort==='plant'||staat.soort==='plek')dicht();staat.v='planten';teken_alles();return wensopen()}const v=['planten','agenda','gids','beheer','scherm'].includes(h)?h:'planten';wissel=v!==staat.v||!scrollY;staat.v=v;teken_alles();bovenaan(true)};
 addEventListener('hashchange',route);
 const maat=new ResizeObserver(()=>{if(staat.soort==='detail'&&$('graf')){const a=alles().find(x=>x.id===staat.open);a&&grafiek(a)}});maat.observe($('blad'));
 setInterval(()=>{if(!document.hidden)laad()},6e4);
