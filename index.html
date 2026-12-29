@@ -251,7 +251,15 @@ body.vbank .staan+.plank{height:16px;border-block:2px solid var(--inkt)}
 .tag{display:grid;justify-items:center;gap:3px}.tag b{font-size:16px;font-weight:600}
 .tag em{font-style:normal;font-weight:600;border-radius:10px;padding:1px 8px;box-shadow:inset 0 0 0 1.5px var(--inkt)}
 .tag small{font-size:13px;line-height:1.2}.tag .dr{margin-top:3px;background:#fff}
+/* Omlaag trekken om te verversen */
+html{overscroll-behavior-y:contain}
+#trek{position:fixed;z-index:8;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);width:40px;height:40px;border-radius:50%;background:var(--wit);color:var(--zacht);box-shadow:0 2px 10px #0003;display:grid;place-items:center;transform:translate(-50%,-56px);opacity:0;pointer-events:none}
+#trek svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#trek.los{color:var(--groen)}
+#trek.draai svg{animation:trekdraai .8s linear infinite}
+@keyframes trekdraai{to{transform:rotate(360deg)}}
 </style></head><body class="dichtslot">
+<div id="trek" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></div>
 <main>
 <div class="merk"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#1d7a45" d="M0 0h512v512H0z"/><g transform="translate(252 178) rotate(-42)"><path fill="#a7e08f" d="M0 0C44 -28 37.4 -89.60000000000001 0 -112C-37.4 -89.60000000000001 -44 -28 0 0"/><path fill="#14291c" opacity=".14" d="M0 0C44 -28 37.4 -89.60000000000001 0 -112z"/></g><g transform="translate(260 178) rotate(42)"><path fill="#6cbf5c" d="M0 0C44 -28 37.4 -89.60000000000001 0 -112C-37.4 -89.60000000000001 -44 -28 0 0"/><path fill="#14291c" opacity=".14" d="M0 0C44 -28 37.4 -89.60000000000001 0 -112z"/></g><path d="M170 170h172q62 0 62 62v66q0 62-62 62H250l-66 62q-8 6-8-5v-57h-6q-62 0-62-62v-66q0-62 62-62z" fill="#fff"/><circle cx="208" cy="248" r="17" fill="#14291c"/><circle cx="213.95" cy="242.05" r="5.61" fill="#fff"/><circle cx="304" cy="248" r="17" fill="#14291c"/><circle cx="309.95" cy="242.05" r="5.61" fill="#fff"/><circle cx="172" cy="284" r="18" fill="#ff6f61" opacity=".42"/><circle cx="340" cy="284" r="18" fill="#ff6f61" opacity=".42"/><path d="M224 278q32 43.2 64 0z" fill="#14291c" stroke="#14291c" stroke-width="9" stroke-linejoin="round"/></svg>Roomies</div>
 <form id="inlog" hidden novalidate><img src="icoon.png" alt=""><div><h1>Roomies</h1><p class="zacht" style="margin-top:6px">Log in om je planten te zien.</p></div><label class="veld">E-mailadres<input type="email" id="i-mail" autocomplete="username" inputmode="email"></label><label class="veld">Wachtwoord<input type="password" id="i-ww" autocomplete="current-password"></label><p class="fout" id="i-fout" role="alert" hidden></p><button class="knop hoofd" id="i-knop">Inloggen</button></form>
@@ -1018,6 +1026,18 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){laad();do
 const kopmaat=new ResizeObserver(()=>document.documentElement.style.setProperty('--kop',Math.floor(document.querySelector('header').getBoundingClientRect().height)+'px'));kopmaat.observe(document.querySelector('header'));
 const rol=()=>document.body.classList.toggle('rol',scrollY>4);addEventListener('scroll',rol,{passive:true});
 if(PUSH&&pushkan()){swklaar().then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(typeof e.data?.roomies==='string')naardoel(e.data.roomies)});doel()}
+/* Omlaag trekken om te verversen: bovenaan de pagina naar beneden vegen haalt alles opnieuw op. */
+{const tr=$('trek'),pijl=tr.firstElementChild;let y0=null,x0=0,d=0,bezig=false;
+const zet=(px,zacht)=>{tr.style.transition=zacht?'transform .25s,opacity .25s':'none';tr.style.transform=`translate(-50%,${px-56}px)`;tr.style.opacity=Math.min(1,px/40);pijl.style.transform=`rotate(${px*4}deg)`};
+addEventListener('touchstart',e=>{y0=null;if(bezig||!klaar||e.touches.length!==1||scrollY>0||document.querySelector('dialog[open]'))return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;d=0},{passive:true});
+addEventListener('touchmove',e=>{if(y0===null)return;const t=e.touches[0],dy=t.clientY-y0,dx=Math.abs(t.clientX-x0);
+ if(!d&&(dy<8||dx>dy||scrollY>0)){if(dy<-4||dx>12||scrollY>0)y0=null;return}
+ if(e.cancelable)e.preventDefault();d=Math.max(1,Math.min(110,(dy-8)*.5));tr.classList.toggle('los',d>=64);zet(d)},{passive:false});
+const eind=async()=>{if(y0===null)return;y0=null;if(!d)return;if(d<64){d=0;tr.classList.remove('los');return zet(0,true)}
+ bezig=true;d=0;zet(64,true);tr.classList.add('draai');const t=Date.now();
+ try{if(demo)teken_alles();else{while(laadt)await new Promise(r=>setTimeout(r,100));await laad()}}catch{}
+ await new Promise(r=>setTimeout(r,Math.max(0,600-(Date.now()-t))));tr.classList.remove('draai','los');zet(0,true);bezig=false};
+addEventListener('touchend',eind);addEventListener('touchcancel',eind)}
 route();begin();
 }
 </script></body></html>
