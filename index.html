@@ -934,7 +934,7 @@ async function koppel(sensor){
   D[id]={...D[id],sensor:sensor||''};docs=D;wijzigingen++;sens.bezig=false;
   await laad();
   if(staat.soort==='sensor'&&staat.open===id)open('detail',id);else teken_alles();
-  meld(!sensor?`De sensor van ${p.naam} is losgekoppeld`:j.fouten?.length?'Gekoppeld, maar de eerste meting lukte niet. '+j.fouten[0]:`${p.naam} heeft nu een sensor`);
+  meld(!sensor?`De sensor van ${p.naam} is losgekoppeld`:j.fouten?.length?'Gekoppeld, maar de eerste meting lukte niet. '+(j.fouten[0].length>110?j.fouten[0].slice(0,107)+'...':j.fouten[0]):`${p.naam} heeft nu een sensor`);
  }catch(e){sens.bezig=false;if(e instanceof Uitgelogd)return toonlogin('Log opnieuw in.');if(staat.soort==='sensor')sensorblad();meld(e.message||'Koppelen lukte niet. Probeer het zo nog eens.')}
 }
 const velden=()=>$('form')?Object.fromEntries(new FormData($('form'))):null;
@@ -1007,15 +1007,17 @@ let wens=null;
 const wensopen=()=>{if(!wens||!klaar)return;const id=wens;wens=null;if(planten().some(p=>p.id===id))open('detail',id)};
 const naardoel=u=>{try{const h=new URL(u,location.href).hash;if(h.startsWith('#plant='))location.hash=h}catch{}};
 /* De service worker bewaart het doel van een aangetikte melding; lees het als de app opent of weer in beeld komt. */
-const doel=async()=>{try{const c=await caches.open('roomies-doel'),r=await c.match('doel');if(!r)return;await c.delete('doel');const d=await r.json();if(Date.now()-d.t<6e4)naardoel(d.url)}catch{}};
+/* Op de iPhone start de app soms eerder dan dat het doel bewaard is. Daarom kijkt hij een paar seconden lang een aantal keer. */
+let doelbeurt=0;
+const doel=async(n=0,beurt=++doelbeurt)=>{if(beurt!==doelbeurt)return;try{const c=await caches.open('roomies-doel'),r=await c.match('doel');if(!r){if(n<8)setTimeout(()=>doel(n+1,beurt),[150,250,400,600,900,1300,2000,3000][n]);return}await c.delete('doel');const d=await r.json();if(Date.now()-d.t<6e4)naardoel(d.url)}catch{}};
 const route=()=>{const h=location.hash.slice(1);if(h.startsWith('plant=')){try{wens=decodeURIComponent(h.slice(6))}catch{}history.replaceState(null,'',location.pathname+location.search);if(staat.soort==='plant'||staat.soort==='plek')dicht();staat.v='planten';teken_alles();return wensopen()}staat.v=['planten','agenda','gids','beheer','scherm'].includes(h)?h:'planten';teken_alles();scrollTo(0,0)};
 addEventListener('hashchange',route);
 const maat=new ResizeObserver(()=>{if(staat.soort==='detail'&&$('graf')){const a=alles().find(x=>x.id===staat.open);a&&grafiek(a)}});maat.observe($('blad'));
 setInterval(()=>{if(!document.hidden)laad()},6e4);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){laad();doel()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){laad();doel()}});addEventListener('pageshow',()=>doel());addEventListener('focus',()=>doel());
 const kopmaat=new ResizeObserver(()=>document.documentElement.style.setProperty('--kop',Math.floor(document.querySelector('header').getBoundingClientRect().height)+'px'));kopmaat.observe(document.querySelector('header'));
 const rol=()=>document.body.classList.toggle('rol',scrollY>4);addEventListener('scroll',rol,{passive:true});
-if(PUSH&&pushkan()){swklaar().catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(typeof e.data?.roomies==='string')naardoel(e.data.roomies)});doel()}
+if(PUSH&&pushkan()){swklaar().then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(typeof e.data?.roomies==='string')naardoel(e.data.roomies)});doel()}
 route();begin();
 }
 </script></body></html>
