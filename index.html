@@ -645,16 +645,17 @@ async function laad(){
   if(stand!==wijzigingen||!lees())return;
   if(!L.length)return toonlogin('Dit account heeft geen toegang tot deze planten.');
   const D={};for(const {id,naam,icoon,licht,weg}of L)D['loc-'+id]={naam,icoon,licht,weg};
-  for(const p of P)D[p.id]={naam:p.naam,soort:p.soort,anders:p.anders,plek:p.plek_id||'',pot:p.pot,notitie:p.notitie,droog:p.droog,nat:p.nat,weg:p.weg,potmaat:p.potmaat??null,gevoed:p.gevoed_op?Date.parse(p.gevoed_op):0,later:p.stil_tot?Date.parse(p.stil_tot):0,water:G.filter(g=>g.plant_id===p.id).map(g=>Date.parse(g.op)).reverse()};
+  for(const p of P)D[p.id]={naam:p.naam,soort:p.soort,anders:p.anders,plek:p.plek_id||'',pot:p.pot,notitie:p.notitie,droog:p.droog,nat:p.nat,weg:p.weg,potmaat:p.potmaat??null,sensor:p.device_id||'',gevoed:p.gevoed_op?Date.parse(p.gevoed_op):0,later:p.stil_tot?Date.parse(p.stil_tot):0,water:G.filter(g=>g.plant_id===p.id).map(g=>Date.parse(g.op)).reverse()};
   docs=D;met=Object.fromEntries(M);klaar=true;bezoek();
   document.body.classList.remove('dichtslot');$('inlog').hidden=$('laden').hidden=true;
   if(staat.soort!=='plant'&&staat.soort!=='plek')teken_alles();
+  wensopen();
  }catch(e){if(e instanceof Uitgelogd)toonlogin('Log opnieuw in.');else if(klaar)meld('Verversen lukt niet. Controleer je verbinding.');else{$('laden').hidden=false;$('laden').textContent='Laden lukt niet. Ik probeer het zo opnieuw.'}}
  finally{laadt=false}
 }
 async function schrijf(id,vorig,v){
  if(id.startsWith('loc-')){const k=id.slice(4);return vorig?haal('plekken?id=eq.'+encodeURIComponent(k),'PATCH',v):haal('plekken','POST',{id:k,...v})}
- const {water,later,plek,gevoed,...r}=v;
+ const {water,later,plek,gevoed,sensor,...r}=v;
  if(plek!==undefined)r.plek_id=plek||null;
  if(gevoed!==undefined)r.gevoed_op=gevoed?iso(gevoed):null;
  if(later!==undefined){r.stil_tot=later?iso(later):null;r.dorst_op=null}
@@ -686,7 +687,7 @@ function demodata(nu=Date.now()){
   ['gaatje','Gaatje','monstera','bureau','wit',21,reeks(40,4,[[10,62],[3,60]],{accu:9}),{notitie:'Staat hoog, buiten bereik van de kat.'}], // giftig, batterij bijna leeg
   ['kruimel','Kruimel','kattengras','bureau','geel',10,[]]]; // nog geen sensor
  const D={'loc-raam':{naam:'Dakraam',icoon:'raam',licht:'veel',weg:false},'loc-kast':{naam:'Kledingkast',icoon:'kast',licht:'weinig',weg:false},'loc-bureau':{naam:'Bureau',icoon:'bureau',licht:'gemiddeld',weg:false}},M={};
- for(const [id,naam,soort,plek,pot,potmaat,R,extra]of P){D['demo-'+id]={naam,soort,anders:'',plek,pot,notitie:'',droog:null,nat:null,weg:false,potmaat,gevoed:0,later:0,water:[],...extra};M['demo-'+id]=R}
+ for(const [id,naam,soort,plek,pot,potmaat,R,extra]of P){D['demo-'+id]={naam,soort,anders:'',plek,pot,notitie:'',droog:null,nat:null,weg:false,potmaat,sensor:R.length?'demo':'',gevoed:0,later:0,water:[],...extra};M['demo-'+id]=R}
  docs=D;met=M;
 }
 function demoaan(){
@@ -821,10 +822,11 @@ function detail(A=alles()){
  $('inhoud').innerHTML=`${sluit}<div class="boven t-${a.staat}">${teken(a)}<div class="naam"><h2>${esc(a.naam)}</h2><p>${esc(soortnaam(a))}</p><div class="ballon">${zeg(a)}</div></div></div>
  <div class="inh"><div><div class="stand">${a.vocht===null?'':`<span>${a.vocht}%</span>`}<strong>${zin(a)}</strong></div>
  <div class="balk ${a.staat==='dorst'?'dorst':''}">${a.vocht===null?'':`<div style="width:${klem(a.vocht,0,100)}%"></div>`}<span style="left:${a.droog}%"></span><small style="left:${klem(a.droog,14,50)}%">water nodig ${a.droog}%</small><span style="left:${a.nat}%"></span><small style="left:${klem(a.nat,55,86)}%">te nat ${a.nat}%</small></div>
- ${hoeveel?`<p style="margin-bottom:14px">${hoeveel}</p>`:''}<div class="knoppen"><button class="knop hoofd" style="flex:1" data-water="${esc(a.id)}">${ic(DRUP)}Water gegeven</button><button class="knop" data-doe="bewerk">${ic(POTLOOD)}Aanpassen</button></div></div>
+ ${hoeveel?`<p style="margin-bottom:14px">${hoeveel}</p>`:''}<div class="knoppen"><button class="knop hoofd" style="flex:1" data-water="${esc(a.id)}">${ic(DRUP)}Water gegeven</button><button class="knop" data-doe="bewerk">${ic(POTLOOD)}Aanpassen</button></div>${wacht(a)?`<button class="knop" style="width:100%;margin-top:10px" data-later="${esc(a.id)}">Herinner me morgen</button>`:''}</div>
  <label class="veld">Plek<select id="verplaats">${a.plek?'':'<option value="">Kies een plek</option>'}${plekken().map(l=>`<option value="${esc(l.id)}" ${l.id===a.plek?'selected':''}>${esc(l.naam)}</option>`).join('')}</select></label>
  ${a.reeks.length>1?`<div><h3>Afgelopen 14 dagen</h3><svg id="graf" role="img" aria-label="Verloop van het bodemvocht, nu ${a.vocht} procent"></svg></div>`:''}
  <dl><div><dt>Laatst water</dt><dd>${geleden(a.laatst)}</dd></div><div><dt>Laatste meting</dt><dd>${a.gemeten?geleden(a.gemeten):'Nog geen'}</dd></div><div><dt>Temperatuur</dt><dd>${a.temp===null?'Onbekend':String(a.temp).replace('.',',')+' °C'}</dd></div><div><dt>Batterij</dt><dd>${a.accu===null?'Onbekend':a.accu+'%'}</dd></div></dl>
+ <div><h3>Sensor</h3><p>${a.sensor?(a.gemeten?'Er zit een sensor in deze pot.':'De sensor is gekoppeld. De eerste meting komt binnen een uur.'):'Nog geen sensor gekoppeld. Met een sensor zie je hier vanzelf hoe nat de aarde is.'}</p><button class="knop" style="margin-top:10px" data-doe="sensor">${a.sensor?'Andere sensor kiezen':'Sensor koppelen'}</button></div>
  <div><h3>Goed om te weten</h3><p>${esc(a.s.tip)}${winter()?' In de winter drinkt hij minder dan in de zomer. Dat is normaal.':''}</p><div class="weet">${badges(a.s)}${a.s.gif?`<p class="let">${GIF[a.s.gif]}</p>`:''}${z?`<p class="let">${esc(z)} Zet hem liever op een andere plek.</p>`:''}</div></div>${voed}
  <details id="hulp" ${hulpopen?'open':''}><summary>Ziet hij er niet goed uit?</summary><div class="hulp">${HULP.map(([k,t])=>`<p><b>${k}.</b> ${t}</p>`).join('')}</div></details>${a.notitie?`<div><h3>Notitie</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(a.notitie)}</p></div>`:''}</div>`;
  toon();grafiek(a);
@@ -888,9 +890,56 @@ function plekform(){
  <div class="voetform"><p class="fout" id="fout" role="alert" hidden></p><div class="knoppen"><button class="knop hoofd" style="flex:1">${nieuw?'Plek toevoegen':'Bewaren'}</button>${nieuw||!A.length?'':'<button type="button" class="knop gevaar" data-doe="plekweg">Verwijderen</button>'}</div></div></form>`;
  toon();
 }
+/* ---------- sensor koppelen: de bot vraagt aan Tuya welke sensoren er zijn ---------- */
+async function bot(inhoud){
+ const sleutel=await toegang();let r;
+ try{r=await fetch(BASIS+'/functions/v1/planten',{method:'POST',cache:'no-store',headers:{apikey:SLEUTEL,Authorization:'Bearer '+sleutel,'Content-Type':'application/json'},body:JSON.stringify(inhoud)})}catch{throw new Error('')}
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error([400,404,502].includes(r.status)&&typeof j.fout==='string'?j.fout:'');
+ return j;
+}
+let sens={staat:'laden',lijst:[],fout:'',bezig:false};
+async function zoeksensoren(){
+ const id=staat.open;sens={staat:'laden',lijst:[],fout:'',bezig:false};sensorblad();
+ if(demo)return;
+ try{sens={...sens,staat:'klaar',lijst:(await bot({actie:'sensoren'})).sensoren||[]}}
+ catch(e){if(e instanceof Uitgelogd)return toonlogin('Log opnieuw in.');sens={...sens,staat:'fout',fout:e.message||'Sensoren ophalen lukt nu niet. Controleer je verbinding en probeer het zo nog eens.'}}
+ if(staat.soort==='sensor'&&staat.open===id)sensorblad();
+}
+function sensorblad(){
+ const P=planten(),p=P.find(x=>x.id===staat.open);if(!p)return dicht();
+ const rij=s=>{const deze=s.plant===p.id,bij=!deze&&P.find(x=>x.id===s.plant);
+  return `<button class="regel" data-sensor="${esc(s.id)}" ${deze||sens.bezig?'disabled':''}><span class="gez leegic">${ic(DRUP)}</span><div><b>${esc(s.naam)}</b><small>${esc([s.vocht===null?'Geen vochtmeting herkend'+(s.codes?.length?' ('+s.codes.join(', ').slice(0,60)+')':''):'Gemeten: '+geleden(Date.parse(s.gemeten)).toLowerCase(),s.online?'':'niet verbonden',deze?'zit nu in deze pot':bij?'zit nu bij '+bij.naam:''].filter(Boolean).join(', '))}</small></div>${s.vocht===null?'':`<strong>${s.vocht}%</strong>`}</button>`};
+ const goed=sens.lijst.filter(s=>s.vocht!==null),rest=sens.lijst.filter(s=>s.vocht===null);
+ const midden=demo?'<p>Stop de demo om een sensor te koppelen.</p>'
+  :sens.staat==='laden'?'<p class="zacht" role="status">Sensoren zoeken...</p>'
+  :sens.staat==='fout'?`<p class="fout" role="alert">${esc(sens.fout)}</p>`
+  :`<p>Kies de sensor die in de pot van ${esc(p.naam)} zit.</p>
+  ${goed.length?`<div class="lijst rand">${goed.map(rij).join('')}</div>`:'<p class="let">Ik zie nog geen bodemsensor in je Tuya-account. Voeg hem eerst toe in de Smart Life-app en tik daarna op Opnieuw zoeken.</p>'}
+  ${rest.length?`<details><summary>Andere apparaten (${rest.length})</summary><p class="klein14" style="margin:8px 0">Deze apparaten geven geen vochtmeting die ik herken. Kies er alleen een als je zeker weet dat het je sensor is.</p><div class="lijst rand">${rest.map(rij).join('')}</div></details>`:''}
+  <p class="klein14">Weet je niet welke het is? Geef elke sensor in de Smart Life-app een eigen naam, bijvoorbeeld de naam van de plant.</p>`;
+ $('blad').setAttribute('aria-label','Sensor koppelen');
+ $('inhoud').innerHTML=`<div class="inh"><div class="kopform"><h2>Sensor van ${esc(p.naam)}</h2><button type="button" class="rond" data-doe="sensorterug" aria-label="Terug naar de plant">${ic(KRUIS)}</button></div>${midden}
+ ${demo?'':`<div class="knoppen">${sens.staat==='laden'?'':`<button class="knop" style="flex:1" data-doe="sensorzoek" ${sens.bezig?'disabled':''}>Opnieuw zoeken</button>`}${p.sensor?`<button class="knop gevaar" data-doe="sensorlos" ${sens.bezig?'disabled':''}>Sensor loskoppelen</button>`:''}</div>`}</div>`;
+ toon();
+}
+async function koppel(sensor){
+ const id=staat.open,P=planten(),p=P.find(x=>x.id===id),s=sens.lijst.find(x=>x.id===sensor),bij=s&&P.find(x=>x.id===s.plant&&x.id!==id);
+ if(!p||sens.bezig||demo)return;
+ if(bij&&!confirm(`Deze sensor zit nu bij ${bij.naam}. Verplaatsen naar ${p.naam}?`))return;
+ sens.bezig=true;sensorblad();
+ try{
+  const j=await bot({actie:'koppel',plant:id,sensor});
+  const D={...docs};for(const [k,d]of Object.entries(D))if(sensor&&d.sensor===sensor)D[k]={...d,sensor:''};
+  D[id]={...D[id],sensor:sensor||''};docs=D;wijzigingen++;sens.bezig=false;
+  await laad();
+  if(staat.soort==='sensor'&&staat.open===id)open('detail',id);else teken_alles();
+  meld(!sensor?`De sensor van ${p.naam} is losgekoppeld`:j.fouten?.length?'Gekoppeld, maar de eerste meting lukte niet. '+j.fouten[0]:`${p.naam} heeft nu een sensor`);
+ }catch(e){sens.bezig=false;if(e instanceof Uitgelogd)return toonlogin('Log opnieuw in.');if(staat.soort==='sensor')sensorblad();meld(e.message||'Koppelen lukte niet. Probeer het zo nog eens.')}
+}
 const velden=()=>$('form')?Object.fromEntries(new FormData($('form'))):null;
 function toon(){if(!$('blad').open){$('blad').showModal();$('blad').scrollTop=0}}
-function open(soort,id,op,form){staat.soort=soort;staat.open=id;staat.form=form||null;staat.op=op;$('inhoud').textContent='';({detail,plant:plantform,plek:plekform,gids:soortblad})[soort]();$('blad').scrollTop=0}
+function open(soort,id,op,form){staat.soort=soort;staat.open=id;staat.form=form||null;staat.op=op;$('inhoud').textContent='';({detail,plant:plantform,plek:plekform,gids:soortblad,sensor:zoeksensoren})[soort]();$('blad').scrollTop=0}
 function dicht(){staat.open=staat.soort=staat.form=null;if($('blad').open)$('blad').close()}
 let tt;function meld(tekst,terug){const T=$('toast');($('blad').open?$('blad'):document.body).append(T);T.innerHTML='<span></span>';T.firstChild.textContent=tekst;if(terug){const b=document.createElement('button');b.textContent='Ongedaan maken';b.onclick=()=>{T.hidden=true;terug()};T.append(b)}T.hidden=false;clearTimeout(tt);tt=setTimeout(()=>T.hidden=true,6000)}
 function water(ids){const P=planten().filter(p=>ids.includes(p.id)),oud=P.map(p=>[p.id,{water:p.water||[],later:p.later||0}]);
@@ -924,6 +973,11 @@ document.addEventListener('click',e=>{
  else if(d.doe==='pushaan')pushaan();
  else if(d.doe==='pushuit')pushuit();
  else if(d.doe==='demo')demo?demouit():demoaan();
+ else if(d.sensor)koppel(d.sensor);
+ else if(d.doe==='sensor')open('sensor',id);
+ else if(d.doe==='sensorzoek')zoeksensoren();
+ else if(d.doe==='sensorlos')koppel(null);
+ else if(d.doe==='sensorterug')open('detail',id);
  else if(d.doe==='bewerk')open('plant',id);
  else if(d.doe==='nieuw')open('plant','nieuw',d.op||(staat.v==='planten'?staat.f:''));
  else if(d.doe==='naam'){const vrij=NAMEN.filter(n=>n!==$('f-naam').value&&!planten().some(p=>p.naam===n));$('f-naam').value=vrij[Math.floor(Math.random()*vrij.length)]||'Bladje';staat.form=velden()}
@@ -948,14 +1002,20 @@ document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='inlo
  const id=nieuw?'p'+Date.now().toString(36):staat.open;
  if(bewaar(id,v)){dicht();teken_alles();meld(nieuw?`Welkom, ${v.naam}!`:`${v.naam} is bewaard`)}});
 $('blad').addEventListener('close',()=>{document.body.append($('toast'));staat.open=staat.soort=staat.form=null});
-const route=()=>{const h=location.hash.slice(1);staat.v=['planten','agenda','gids','beheer','scherm'].includes(h)?h:'planten';teken_alles();scrollTo(0,0)};
+/* Een melding opent de app met #plant=<id>: laat die plant zien zodra de gegevens er zijn. */
+let wens=null;
+const wensopen=()=>{if(!wens||!klaar)return;const id=wens;wens=null;if(planten().some(p=>p.id===id))open('detail',id)};
+const naardoel=u=>{try{const h=new URL(u,location.href).hash;if(h.startsWith('#plant='))location.hash=h}catch{}};
+/* De service worker bewaart het doel van een aangetikte melding; lees het als de app opent of weer in beeld komt. */
+const doel=async()=>{try{const c=await caches.open('roomies-doel'),r=await c.match('doel');if(!r)return;await c.delete('doel');const d=await r.json();if(Date.now()-d.t<6e4)naardoel(d.url)}catch{}};
+const route=()=>{const h=location.hash.slice(1);if(h.startsWith('plant=')){try{wens=decodeURIComponent(h.slice(6))}catch{}history.replaceState(null,'',location.pathname+location.search);if(staat.soort==='plant'||staat.soort==='plek')dicht();staat.v='planten';teken_alles();return wensopen()}staat.v=['planten','agenda','gids','beheer','scherm'].includes(h)?h:'planten';teken_alles();scrollTo(0,0)};
 addEventListener('hashchange',route);
 const maat=new ResizeObserver(()=>{if(staat.soort==='detail'&&$('graf')){const a=alles().find(x=>x.id===staat.open);a&&grafiek(a)}});maat.observe($('blad'));
 setInterval(()=>{if(!document.hidden)laad()},6e4);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)laad()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){laad();doel()}});
 const kopmaat=new ResizeObserver(()=>document.documentElement.style.setProperty('--kop',Math.floor(document.querySelector('header').getBoundingClientRect().height)+'px'));kopmaat.observe(document.querySelector('header'));
 const rol=()=>document.body.classList.toggle('rol',scrollY>4);addEventListener('scroll',rol,{passive:true});
-if(PUSH&&pushkan())swklaar().catch(()=>{});
+if(PUSH&&pushkan()){swklaar().catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(typeof e.data?.roomies==='string')naardoel(e.data.roomies)});doel()}
 route();begin();
 }
 </script></body></html>
