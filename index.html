@@ -96,7 +96,7 @@ button.ballon{border:0;color:inherit;text-align:left;cursor:pointer;display:bloc
 .balk.dorst>div{background:var(--koraal)}
 .balk span{position:absolute;top:-4px;height:24px;border-left:2px solid var(--inkt)}
 .balk small{position:absolute;top:23px;transform:translateX(-50%);font-size:13px;white-space:nowrap}
-#graf{display:block;width:100%;height:170px;font:13px Figtree,sans-serif;margin-top:6px}
+#graf{display:block;width:100%;height:116px;font:13px Figtree,sans-serif;margin-top:6px}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}dt{font-size:14px;color:var(--zacht)}dd{margin:0;font-weight:600}
 form{display:grid;gap:20px}
 label,legend{font-weight:600}label.veld{display:grid;gap:6px}
@@ -375,9 +375,9 @@ html{scrollbar-gutter:stable}
 .s-water{clip-path:inset(0 -10% 100% -10%)}
 .s-kantel{opacity:0}
 .s-naam{position:absolute;left:12.500%;width:62.500%;top:94%;text-align:center;font:800 clamp(17px,5vw,26px)/1.2 "Bricolage Grotesque",Figtree,system-ui,sans-serif;letter-spacing:-.02em}
-.s-ballon{position:absolute;z-index:2;left:43.750%;bottom:75%;transform:translateX(-50%) scale(0);opacity:0;transform-origin:50% 120%;background:#fff;border-radius:18px;padding:10px 16px;font:600 clamp(14px,4.500vw,19px)/1.25 "Bricolage Grotesque",Figtree,system-ui,sans-serif;white-space:nowrap;box-shadow:0 3px 14px #14291c1f}
+.s-ballon{position:absolute;z-index:2;left:43.750%;bottom:75%;transform:translateX(-50%) scale(0);opacity:0;transform-origin:50% 120%;background:#fff;border-radius:18px;padding:10px 16px;font:600 clamp(14px,4.500vw,19px)/1.25 "Bricolage Grotesque",Figtree,system-ui,sans-serif;width:max-content;max-width:min(300px,86vw);text-align:center;box-shadow:0 3px 14px #14291c1f}
 .s-ballon::after{content:"";position:absolute;left:calc(50% - 9px);top:100%;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
-.s2 .s-ballon,.s3 .s-ballon,.s4 .s-ballon{font-size:13px;padding:7px 11px;border-radius:14px}
+.s2 .s-ballon,.s3 .s-ballon,.s4 .s-ballon{max-width:44vw;font-size:13px;padding:7px 11px;border-radius:14px}
 .s-hart{position:absolute;left:43.750%;top:58%;width:9%;pointer-events:none}.s-hart svg{display:block;width:100%}
 .scene p{font-weight:600;margin-top:16px}
 @media(prefers-reduced-motion:no-preference){
@@ -401,13 +401,65 @@ html{scrollbar-gutter:stable}
 dialog #toast{bottom:calc(8px + max(8px,env(safe-area-inset-bottom,0px)));max-width:528px}
 #app{padding-bottom:60px}#inhoud:has(.boven){padding-bottom:64px}
 @media(prefers-reduced-motion:no-preference){#toast:not([hidden]){animation:toast .3s cubic-bezier(.2,.9,.3,1)}@keyframes toast{from{transform:translateY(14px);opacity:0}}#toast.uit{animation:toastuit .18s ease-in forwards}@keyframes toastuit{to{transform:translateY(10px);opacity:0}}}
+/* een plek van dichtbij, en rijen in dezelfde stijl als Beheer voor Agenda, Gids en het plantvenster */
+.kamer.dicht{aspect-ratio:250/182;max-width:560px;margin:2px auto 0}.kbeeld{position:absolute}
+.khoek{container-type:inline-size}.khoek .kstem{max-width:560px;margin-inline:auto}
+.knaam.half{font-size:clamp(10px,3cqw,12.5px);line-height:1.6}.dicht .knaam:not(.krap){font-size:14px;line-height:1.4}
+.kopje:first-child{margin-top:14px}.fijn .kopje{margin-top:26px}
+.fijn .regel,#v-gids .regel{min-height:68px}
+.regel>.ic:last-child,.regel>.ic:has(+select){width:18px;color:var(--zacht)}
+.regel .leegic:not([class*=" g"]):not(.rood):not(.roze){color:#0f4a6b}
+#inhoud:has(.fijn){background:var(--grond)}#inhoud:has(.voetform){padding-bottom:0}
+.fijn{display:block;padding:14px 16px 26px}.fijn .voetform{margin:26px -16px -26px;padding-inline:16px}
+.fijn .nu{padding:16px 16px 18px}.fijn .nu+.regel{border-top:1px solid var(--lijn)}
+.fijn .stand{display:grid;gap:2px;line-height:1.15}.fijn .stand strong{font-size:17px}
+.tekst{padding:14px 16px}.tekst+.regel,.tekst+.tekst,.regel+.tekst{border-top:1px solid var(--lijn)}
+.meter{position:relative;margin-top:16px}.zones{display:grid;gap:7px 3px}
+.zones i{height:14px;background:#a9dcb6}.zones i:first-child{background:#ffc4b0;border-radius:7px 0 0 7px}.zones i:nth-child(3){background:#b5dcf0;border-radius:0 7px 7px 0}
+.zones span{font-size:13px;color:var(--zacht);white-space:nowrap;display:grid;justify-content:center;line-height:1.2}.zones span:nth-child(4){justify-content:start}.zones span:last-child{justify-content:end}
+.meter>b{position:absolute;top:-5px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--inkt);border:4px solid #fff;box-shadow:0 1px 5px #14291c55}
+.meter.oud{opacity:.5}
+#graf{margin:0;touch-action:pan-y;cursor:crosshair;overflow:visible}.gkaart{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.gkop{position:relative;height:32px;margin-bottom:8px}.gkop p{position:absolute;left:0;line-height:32px;font-size:14px;color:var(--zacht);transition:opacity .12s}.gkop:has(.aan) p{opacity:0}
+#gtip{width:max-content;display:flex;align-items:baseline;gap:7px;border-radius:10px;padding:0 10px;height:32px;box-sizing:border-box;line-height:32px;background:#eef3ee;white-space:nowrap;font-variant-numeric:tabular-nums}#gtip b{font:700 18px/32px "Bricolage Grotesque",Figtree,system-ui,sans-serif}#gtip small{font-size:14px}#gtip.aan{background:var(--inkt);color:#fff}
+.kies{position:relative;cursor:pointer;font-weight:400}.kies b{font-weight:700}.kies select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.kies:has(:focus-visible){outline:3px solid var(--groen);outline-offset:-3px}
+#hulp{margin-top:26px}#hulp summary{color:inherit;list-style:none;font-weight:400}#hulp summary::-webkit-details-marker{display:none}#hulp summary b{font-weight:700}#hulp[open] summary>.ic{transform:rotate(90deg)}
+#hulp .tekst b{display:block}
+.knop.kort{min-height:44px;padding:8px 14px;flex:none;width:auto}
+.rij>strong{font-weight:600;font-size:15px;flex:none;padding-right:4px}.rij .mid b{display:block;font-size:17px}
+.blok .knop{min-height:48px}.rij+.blok{border-top:1px solid var(--lijn);padding-top:12px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;background:var(--wit);border-radius:18px;padding:6px}
+.week button{display:grid;justify-items:center;align-content:start;gap:1px;padding:8px 0;min-height:112px;border-radius:14px}
+.week button:disabled{color:var(--zacht);cursor:default}.week .nu{background:var(--goed)}.week .nu:disabled{color:var(--inkt)}
+.week small{font-size:13px}.week b{font:700 19px/1.2 "Bricolage Grotesque",Figtree,system-ui,sans-serif}
+.week span{display:grid;justify-items:center;gap:3px;margin-top:5px}.week svg.p{width:28px}.week em{font-style:normal;font-size:13px;font-weight:700}
+.zoek{position:relative;display:block;margin-bottom:8px}.zoek .ic{position:absolute;left:15px;top:13px;color:var(--zacht)}#g-zoek{margin:0;padding-left:46px;border-radius:24px;border-color:var(--lijn)}
+.mini{display:flex!important;flex-wrap:wrap;gap:2px 14px;margin-top:2px}.mini span{display:flex;align-items:center;gap:5px}.mini .ic{width:15px;height:15px}
+.idee{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--goed);border-radius:24px;padding:14px 16px 0 14px;overflow:hidden}
+.idee>span{padding-bottom:14px}.idee b{display:block;font:700 22px/1.15 "Bricolage Grotesque",Figtree,system-ui,sans-serif;letter-spacing:-.01em;margin-bottom:4px}.idee small{font-size:15px;line-height:1.35;display:block}.idee>.ic{width:18px;margin-bottom:14px}
+.idee:active{background:#cdeBd4}
+body.vbank .week,body.vbank .idee{border:2px solid var(--inkt)}
+/* vaste maten: 16 tot de rand van het scherm of venster, 14 binnen een kaart, icoon 50 breed, tekst op 76, rij minstens 70 hoog,
+   26 boven een kopje en 8 eronder. Nieuwe schermen gebruiken dezelfde maten. */
+.lijst>.regel,.lijst>.rij,.fijn .regel,#v-gids .regel,#v-beheer .regel{min-height:70px}
+.lijst>.rij{padding:10px 14px}.lijst>.rij .mid b,.lijst>.rij .r1 b{font-size:16px}.rij>strong{padding:0;font-size:16px}
+.rij+.regel{border-top:1px solid var(--lijn)}
+.regel .kop{width:50px;height:56px}
+.regel>.ic:last-child,.regel>.ic:has(+select){height:18px;flex:none}
+.kstem{padding:14px;gap:12px}
+.tekst{padding:14px}.fijn .nu{padding:14px 14px 16px}
+[data-k=nakijken]>.kopje:first-child,.week+.kolommen>div>.kopje:first-child,#g-lijst .kopje:first-child{margin-top:26px}#g-lijst>.kopje:first-child{margin-top:14px}
+@media(max-width:719px){.kolommen>div:not(:first-child)>.kopje:first-child{margin-top:26px}}
+.inh{padding:20px 16px 26px}.fijn{padding:14px 16px 26px}.boven{padding:18px 16px 0}
+.kopform{margin:-20px -16px -8px;padding:14px 16px 10px}.voetform,.fijn .voetform{margin-inline:-16px;padding-inline:16px}
+.vast .rond{margin:14px 16px 0 0}
+select{-webkit-appearance:none;appearance:none;padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,var(--zacht) 50%),linear-gradient(-45deg,transparent 50%,var(--zacht) 50%);background-size:6px 6px;background-position:right 20px center,right 14px center;background-repeat:no-repeat}
 </style></head><body class="dichtslot">
 <div id="trek" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></div>
 <main>
 <div class="merk"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#1d7a45" d="M0 0h512v512H0z"/><g transform="translate(252 178) rotate(-42)"><path fill="#a7e08f" d="M0 0C44 -28 37.4 -89.60000000000001 0 -112C-37.4 -89.60000000000001 -44 -28 0 0"/><path fill="#14291c" opacity=".14" d="M0 0C44 -28 37.4 -89.60000000000001 0 -112z"/></g><g transform="translate(260 178) rotate(42)"><path fill="#6cbf5c" d="M0 0C44 -28 37.4 -89.60000000000001 0 -112C-37.4 -89.60000000000001 -44 -28 0 0"/><path fill="#14291c" opacity=".14" d="M0 0C44 -28 37.4 -89.60000000000001 0 -112z"/></g><path d="M170 170h172q62 0 62 62v66q0 62-62 62H250l-66 62q-8 6-8-5v-57h-6q-62 0-62-62v-66q0-62 62-62z" fill="#fff"/><circle cx="208" cy="248" r="17" fill="#14291c"/><circle cx="213.95" cy="242.05" r="5.61" fill="#fff"/><circle cx="304" cy="248" r="17" fill="#14291c"/><circle cx="309.95" cy="242.05" r="5.61" fill="#fff"/><circle cx="172" cy="284" r="18" fill="#ff6f61" opacity=".42"/><circle cx="340" cy="284" r="18" fill="#ff6f61" opacity=".42"/><path d="M224 278q32 43.2 64 0z" fill="#14291c" stroke="#14291c" stroke-width="9" stroke-linejoin="round"/></svg>Roomies</div>
 <form id="inlog" hidden novalidate><img src="icoon.png" alt=""><div><h1>Roomies</h1><p class="zacht" style="margin-top:6px">Log in om je planten te zien.</p></div><label class="veld">E-mailadres<input type="email" id="i-mail" autocomplete="username" inputmode="email"></label><label class="veld">Wachtwoord<input type="password" id="i-ww" autocomplete="current-password"></label><p class="fout" id="i-fout" role="alert" hidden></p><button class="knop hoofd" id="i-knop">Inloggen</button></form>
 <p class="zacht" id="laden" role="status">Je planten worden geladen...</p>
-<div id="app"><div id="demo" hidden><span><b>Demo.</b> Dit zijn voorbeeldplanten, niet je eigen planten.</span><button data-doe="demo">Stoppen</button></div><header><h1 id="titel">Mijn planten</h1><div id="klok" hidden></div><button class="rond hoofd" id="plus" data-doe="nieuw" aria-label="Plant toevoegen"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="rond" id="uit" data-ga="planten" aria-label="Schermweergave sluiten" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><p class="zacht" id="sub"></p>
+<div id="app"><div id="demo" hidden><span><b>Demo.</b> Dit zijn voorbeeldplanten.</span><button data-doe="demo">Stoppen</button></div><header><h1 id="titel">Mijn planten</h1><div id="klok" hidden></div><button class="rond hoofd" id="plus" data-doe="nieuw" aria-label="Plant toevoegen"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="rond" id="uit" data-ga="planten" aria-label="Schermweergave sluiten" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><p class="zacht" id="sub"></p>
 <section id="v-planten"></section><section id="v-gids" hidden></section><section id="v-beheer" hidden></section><section id="v-agenda" hidden></section><section id="v-scherm" hidden></section>
 </div></main>
 <nav aria-label="Hoofdmenu">
@@ -538,8 +590,45 @@ function geleden(t,nu=Date.now()){if(!t)return'Onbekend';const m=(nu-t)/6e4;if(m
 
 const kort=a=>({geen:'Geen meting',stil:'Slaapt',dorst:'Dorstig',bijna:'Hangerig',nat:'Kletsnat',goed:'Blij',dolblij:'Dolblij'})[a.staat];
 const wanneer=a=>a.staat==='stil'||a.vocht===null?'Onbekend':a.staat==='dorst'?'Vandaag':a.over===null?'Voorlopig niet':a.over<1.5?'Morgen':'Over '+dagen(Math.round(a.over));
-const ZEG={geen:['Ik wacht op mijn sensor.','Straks vertel ik je hoe het gaat.'],dolblij:['Dankjewel, heerlijk!','Aah, dat is lekker!'],dorst:['Ik heb dorst! Mag ik wat water?','Mijn grond is droog. Help je me even?','Een slokje water zou fijn zijn!'],bijna:['Morgen lust ik wel wat.','Nog even, dan heb ik dorst.'],goed:['Ik voel me top!','Lekker hier!','Niks nodig, dank je!'],nat:['Ho, ik heb even genoeg!','Natte voeten hier!'],stil:['Zzz... mijn sensor slaapt.']};
-const zeg=a=>{const l=ZEG[a.staat];return l[[...a.id].reduce((n,c)=>n+c.charCodeAt(),0)%l.length]};
+/* ---------- wat de planten zeggen: elk type plant heeft een eigen karakter ----------
+   Een zin erbij is een regel tekst in de juiste lijst. Houd ze kort (ongeveer 55 tekens). {vocht} en {ander} mogen. */
+const KARAKTER={varen:'drama',calathea:'drama',cactus:'koel',vet:'koel',palm:'deftig',aspidistra:'deftig',pilea:'vrolijk',peperomia:'vrolijk',hoya:'ijdel',graslelie:'nuchter'};
+const karakter=a=>a.soort==='monstera'?'ijdel':a.soort==='anders'?'nuchter':KARAKTER[SOORTEN[a.soort]?.vorm]||'nuchter';
+const ZEG={
+drama:{dorst:['Dit is het einde. Of geef me water, dat kan ook.','Ik verdroog. Vertel mijn verhaal.','Kijk nou naar mijn blaadjes. Kijk dan!','Ik vraag het één keer: water. Oké, twee keer: water!','Zo begint het dus. Eerst één bruin randje.'],
+ bijna:['Ik voel het aankomen. Morgen stort ik in.','Nog één dag. Daarna ga ik hangen.','Het gaat nog. Maar ik zucht alvast.'],
+ goed:['Alles is perfect. Blijf overal vanaf.','Ik klaag niet. Dat is nieuw voor mij.','Vandaag geen drama. Morgen zien we wel.','Niet bewegen. Zo is het precies goed.'],
+ dolblij:['Ik leef weer! Bel de krant!','Gered! Op het nippertje, vind ik zelf.','De beste slok van mijn leven!'],
+ nat:['Ik verdrink hier. Wie deed dit?','Dit is geen pot, dit is een zwembad.','Mijn voeten zijn nat en mijn humeur ook.']},
+koel:{dorst:['Ik vraag nooit iets. Nu wel. Water.','Zelfs ik vind dit droog.','Droog. En dat zeg ík.','Slokje. Graag. Meer woorden heb ik niet.'],
+ bijna:['Morgen een slok, misschien. Geen haast.','Ik red me nog wel even.','Het wordt droog. Boeit me nog niet.'],
+ goed:['Prima.','Niks nodig. Zoals altijd.','Ik sta. Jij kijkt. Goed gesprek.','Vergeet mij gerust. Meen ik.'],
+ dolblij:['Oké. Dat was lekker.','Bedankt. Tot over een paar weken.','Ik lach. Vanbinnen.'],
+ nat:['Te nat. Ik ben geen eend.','Stop maar. Hier doe ik een jaar mee.','Wie heeft dit bedacht?']},
+deftig:{dorst:['Ober! Eén water, zonder ijs.','Zou u zo vriendelijk willen zijn? Een glas water.','Ik hint al een uur. Het gaat om water.','Men laat mij hier verdrogen. Keurig is anders.'],
+ bijna:['Morgen graag een glas. Ik reserveer alvast.','Noteert u even: morgen water.','Mijn glas is halfleeg, als u begrijpt wat ik bedoel.'],
+ goed:['Uitstekende service hier. Vijf sterren.','Ik heb niets te klagen. Jammer eigenlijk.','Doe vooral rustig aan. Dat doe ik ook.','De kamer bevalt. Het personeel ook.'],
+ dolblij:['Voortreffelijk geschonken.','Mijn complimenten aan de gieter.','Zo hoort het. Dank u.'],
+ nat:['Het was heerlijk, maar ik zit vol.','Iets te gul geschonken, als ik zo vrij mag zijn.','Mijn schoenen zijn nat. Leegt u de schotel even?']},
+vrolijk:{dorst:['Hoi! Hoi! Ik heb dorst! Hoi!','Raad eens wie er dorst heeft? Ik!','Water water water water. Alsjeblieft!','Mijn aarde kraakt! Leuk geluid. Water?'],
+ bijna:['Morgen krijg ik water! Toch? Toch?','Nog één nachtje slapen, dan drinken!','Ik spaar mijn dorst op voor morgen!'],
+ goed:['Je bent er! Ik ook!','Beste dag ooit. Gisteren ook al.','Ik groei! Je ziet het niet, maar ik groei!','Ik zwaai! Heel langzaam, maar ik zwaai!'],
+ dolblij:['Jaaa, water!','Beste moment van de week!','Nog een keer! Nee, grapje. Of niet?'],
+ nat:['Ik kan bijna zwemmen! Moet dat?','Oeps, beetje veel. Was wel gezellig!','Spetter spetter! Nu even drogen.']},
+ijdel:{dorst:['Zo kan ik niet op de foto. Water graag.','Dorst maakt me dof. Doe er iets aan.','Dit blad glanst niet vanzelf, hoor.','Ik hang. Het staat me, maar het is niet expres.'],
+ bijna:['Morgen water graag. Ik wil mooi blijven.','Ik glans nog. Morgen wordt het spannend.','Nog één dag schoonheid op eigen kracht.'],
+ goed:['Dit is mijn goede kant. Net als de andere.','Kijk rustig. Dat doet iedereen.','Foto maken? Ik sta al klaar.','Ik ben niet ijdel. Ik ben gewoon mooi.'],
+ dolblij:['Ik straal weer. Zie je het?','Glans terug. Foto graag.','Dit heet dus verzorging.'],
+ nat:['Te veel water. Slecht voor mijn figuur.','Natte voeten zijn niet mijn stijl.','Eerst drogen, dan weer stralen.']},
+nuchter:{dorst:['Ik heb dorst. De gieter staat vast ergens.','Water erbij en klaar. Meer is het niet.','Tja. Droog, hè. Dat lost zichzelf niet op.','{vocht}%. Dat is dus te weinig.'],
+ bijna:['Morgen water. Vandaag hoeft het nog niet.','Het kan nog een dag. Niet drie.','Zet morgen de gieter maar klaar.'],
+ goed:['Gaat prima. Met jou ook?','Niks te melden. Zo hoort het.','Ik sta hier goed. Ga jij iets leuks doen.','Doe maar gewoon. Ik groei ook gewoon.'],
+ dolblij:['Zo. Dat scheelt.','Lekker. Weer door.','Kijk, daar heb je wat aan.'],
+ nat:['Het is een pot, geen emmer.','Even niks meer. Ik moet drogen.','Dat was goed bedoeld, neem ik aan.']}};
+const ZEGALLEN={geen:['Zonder sensor kan ik alleen maar knikken.','Voel even aan mijn aarde. Ik kijk wel weg.','Straks krijg ik een sensor. Dan zeg ik alles.'],stil:['Zzz. De sensor slaapt, ik doe mee.','Mijn sensor zegt niets meer. Lag het aan mij?','Geen bereik. Voel jij even aan mijn aarde?']};
+const zinnen=(a,st=a.staat)=>ZEGALLEN[st]||ZEG[karakter(a)][st]||[];
+/* elke dag een andere zin; n telt hoe vaak er op de ballon is getikt */
+const zeg=(a,n=0)=>{const L=zinnen(a);return vul(L[(Math.floor(hash(vandaag()+a.id)*L.length)+n)%L.length],a,{A:[]})};
 
 /* ---------- verrassing van de dag: accessoires, kleurtjes, glitter ---------- */
 let proef=null; const nuu=()=>proef?new Date(proef):new Date();
@@ -598,52 +687,52 @@ function feiten(A){
 }
 /* n = niveau: 3 dringend, 2 gebeurtenis, 1 sfeer, 0 reserve. ik = de plant zegt het over zichzelf. rust = uren wachten. */
 const REGELS=[
-{k:'ergdroog',n:3,held:1,ik:1,w:3,als:f=>f.ergdroog,z:['Ik sta op {vocht}%. Ik oefen alvast voor cactus.','{vocht}%. Ik zie al een beetje woestijn.','Ik hou vol, maar een gieter zou nu heel welkom zijn.','Zo droog was ik nog niet vaak: {vocht}%. Kom je even langs?']},
-{k:'dorst',n:3,held:1,ik:1,als:f=>f.D,z:['Ik heb dorst! Mag ik wat water?','Mijn aarde is droog ({vocht}%). Help je me even?','Een slokje water zou fijn zijn.','Psst. {vocht}%. Ik zeg het maar even.','Ik zeg niks, maar mijn aarde wel: {vocht}%.','Water? Voor mij? Ja graag.','Ik sta op {vocht}%. Dat voelt als een lange wandeling zonder flesje.','Mijn blaadjes hangen een beetje. Een glaasje helpt.','Dorst! Niet dramatisch hoor. Nou ja, een beetje.','Als jij toch opstaat: ik lust wel wat water.']},
-{k:'stil',n:3,rust:12,als:f=>f.stil,z:['De laatste meting van {naam} was {geleden}. Kijk even naar de sensor.','De sensor van {naam} geeft niets door. De laatste meting was {geleden}.']},
-{k:'koud',n:3,ik:1,rust:12,als:f=>f.koud,z:['Brr, het is hier {temp} graden. Mag het raam dicht?','Ik heb het koud: {temp} graden. Een warmer plekje zou fijn zijn.','{temp} graden. Dat is voor mij te fris.']},
-{k:'nat',n:3,ik:1,rust:12,als:f=>f.nat,z:['Ho, ik heb even genoeg! {vocht}% is veel.','Natte voeten hier. Even geen water voor mij.','Ik heb zwemles gehad, lijkt het. Laat mij maar even opdrogen.','Giet je mijn schotel even leeg? Ik sta op {vocht}%.']},
-{k:'accu',n:3,rust:24,als:f=>f.accu,z:['De batterij van de sensor bij {naam} is bijna leeg.','De sensor van {naam} heeft bijna geen stroom meer.']},
-{k:'net',n:2,ik:1,w:12,rust:1,als:f=>f.net,z:['Aah. Dankjewel!','Dat was lekker. Dank je.','Heerlijk, vers water. Jij bent de beste.','Slurp. Ik kan er weer tegen.','Precies op tijd. Dank je wel!','Ik voel mijn blaadjes al opknappen.','Water! Mijn dag is goed.']},
-{k:'glitter',n:2,ik:1,w:5,rust:20,als:f=>f.glitter,z:['Ik glitter vandaag! Dat gebeurt bijna nooit.','Een gouden pot vandaag. Ik voel me bijzonder.']},
-{k:'kerst',n:2,w:4,rust:8,als:f=>f.feest==='kerst',z:['Fijne kerst! Wij zijn vandaag zelf de kerstboom.','Kerst op de slaapkamer. Wij hebben er een muts voor op.','Fijne feestdagen van ons allemaal.']},
-{k:'oud',n:2,w:4,rust:8,als:f=>f.feest==='oud',z:['Laatste dag van het jaar. Wij vonden het een goed jaar.','Vuurwerk vanavond? Wij houden onze blaadjes dicht.','Oudjaar! Wij hebben de feesthoedjes al op.']},
-{k:'nieuw',n:2,w:4,rust:8,als:f=>f.feest==='nieuw',z:['Gelukkig nieuwjaar! Ons goede voornemen: flink groeien.','Een nieuw jaar. Wij gaan er weer voor.','Gelukkig nieuwjaar van ons allemaal!']},
-{k:'kroon',n:2,w:4,rust:8,als:f=>f.feest==='kroon',z:['Fijne Koningsdag! Vandaag draagt iedereen een kroontje.','Oranje boven! Nou ja, groen ook.']},
-{k:'mijter',n:2,w:4,rust:8,als:f=>f.feest==='mijter',z:['Sinterklaas vandaag. Wij zijn het hele jaar lief geweest.','Vol verwachting klopt ons hart. Krijgen wij ook iets?']},
+{k:'ergdroog',n:3,held:1,ik:1,w:3,als:f=>f.ergdroog,z:['Op {vocht}% begin je kamelen te zien.','{vocht}%. Dit is geen hint meer.','Ik sta op {vocht}%. Ren niet, maar loop wel door.']},
+{k:'dorst',st:'dorst',n:3,held:1,ik:1,als:f=>f.D,z:['Psst. {vocht}%. Ik zeg het maar even.','Als je toch opstaat: neem de gieter mee.','Ik zeg niks. Mijn aarde wel: {vocht}%.','Jij een glas water, ik een glas water?']},
+{k:'stil',n:3,rust:12,als:f=>f.stil,z:['De sensor van {naam} zwijgt. Laatste meting: {geleden}.','Weet jij iets van {naam}? De laatste meting was {geleden}.']},
+{k:'koud',n:3,ik:1,rust:12,als:f=>f.koud,z:['Brr, {temp} graden. Wie heeft het raam opengezet?','{temp} graden. Ik ben een kamerplant, geen pinguïn.','{temp} graden. Mag ik een warmer plekje? Of een sjaal?']},
+{k:'nat',st:'nat',n:3,ik:1,rust:12,als:f=>f.nat,z:['{vocht}% vocht. Giet je mijn schotel even leeg?']},
+{k:'accu',n:3,rust:24,als:f=>f.accu,z:['De sensor van {naam} is bijna leeg. Heb je nog batterijen?','De batterij bij {naam} is bijna op. Herkenbaar.']},
+{k:'net',st:'dolblij',n:2,ik:1,w:12,rust:1,als:f=>f.net,z:['Slurp. Ik kan er weer tegen.','Proost!']},
+{k:'glitter',n:2,ik:1,w:5,rust:20,als:f=>f.glitter,z:['Ik glitter. Geen idee waarom, maar ik laat het zo.','Gouden pot vandaag. Doe maar gewoon tegen me.']},
+{k:'kerst',n:2,w:4,rust:8,als:f=>f.feest==='kerst',z:['Wij zijn vandaag zelf de kerstboom. Graag geen ballen.','Muts op, piek vergeten. Fijne kerst!','Fijne kerst! Voor ons graag een glas water.']},
+{k:'oud',n:2,w:4,rust:8,als:f=>f.feest==='oud',z:['Om twaalf uur houden wij onze blaadjes voor onze oren.','Ons goede voornemen? Groeien. Net als vorig jaar.','Jij oliebollen, wij water. Proost!']},
+{k:'nieuw',n:2,w:4,rust:8,als:f=>f.feest==='nieuw',z:['Nieuw jaar, zelfde pot. Prima zo.','Gelukkig nieuwjaar! Dit jaar gaan wij omhoog.','Gelukkig nieuwjaar! Praat jij ook wat zachter?']},
+{k:'kroon',n:2,w:4,rust:8,als:f=>f.feest==='kroon',z:['Kroontje op. Je mag buigen.','Oranje boven, groen eronder.','Fijne Koningsdag! Wij zijn niet te koop.']},
+{k:'mijter',n:2,w:4,rust:8,als:f=>f.feest==='mijter',z:['Zit er vanavond ook iets in onze pot?','Wij waren het hele jaar braaf. Wij konden niet anders.']},
 {k:'kortst',n:2,rust:12,als:f=>f.m===12&&f.n===21,z:['Kortste dag van het jaar. Vanaf morgen wordt het weer lichter.']},
-{k:'langst',n:2,rust:12,als:f=>f.m===6&&f.n===21,z:['Langste dag van het jaar. Wij genieten van al dat licht.']},
-{k:'maart',n:2,rust:12,als:f=>f.m===3&&f.n===1,z:['Het is maart: het groeiseizoen begint! Vanaf nu lusten wij af en toe voeding.']},
-{k:'oktober',n:2,rust:12,als:f=>f.m===10&&f.n===1,z:['Oktober. Vanaf nu geen voeding meer, wij gaan rustig aan doen.']},
-{k:'terug',n:2,w:3,rust:12,als:f=>f.weg>=3,z:['Daar ben je weer! {dagen} dagen niet gezien.','Hé, jij bent er weer. Wij hebben {dagen} dagen op de kamer gepast.','Welkom terug! Het was stil hier, {dagen} dagen lang.']},
-{k:'vaak',n:2,rust:5,als:f=>f.keer>=3,z:['Alweer? Wij zijn nog steeds planten.','Hoi, daar ben je weer. Er is weinig veranderd, wij groeien langzaam.','Je kijkt vaak vandaag. Gezellig!','Nog een keer kijken mag altijd.']},
-{k:'week',n:2,rust:72,als:f=>f.week,z:['Een hele week had niemand dorst. Goed gedaan!','Zeven dagen alles in orde. Wij zijn trots op je.','Al een week is iedereen tevreden. Jij kan dit.']},
-{k:'bijna',n:2,ik:1,rust:12,als:f=>f.bijna,z:['Morgen lust ik wel wat water.','Nog even, dan heb ik dorst. Ik sta nu op {vocht}%.','Als het zo doorgaat heb ik morgen dorst.','Ik red het vandaag nog. Morgen graag een slokje.']},
-{k:'tooi',n:2,ik:1,rust:20,als:f=>f.tooi,z:['Vandaag heb ik {tooi}. Vraag niet waarom.','Kijk, ik heb vandaag {tooi}. Staat goed, hè?','Ik heb vandaag {tooi}. Morgen is het weer weg.']},
-{k:'voeden',n:1,ik:1,w:2,rust:48,als:f=>f.voeden,z:['Ik lust deze maand wel een beetje plantenvoeding.','Het is groeitijd. Een klein beetje voeding door mijn water zou fijn zijn.']},
-{k:'wachten',n:1,w:3,als:f=>f.wachten,z:['Ik wacht op mijn sensor. Daarna vertel ik je alles.','Nog geen metingen. Voel je zelf even aan mijn aarde?','Zodra de sensoren er zijn, weten wij precies wie dorst heeft.','Wij staan klaar. Nu de sensoren nog.','Zonder sensor moet je mij op mijn blaadjes geloven: het gaat goed.']},
-{k:'ok',n:1,ik:1,w:3,als:f=>f.ok,z:['Iedereen is tevreden. Je mag weer gaan.','Alles goed hier. Niemand heeft iets nodig.','Ik voel me top!','Lekker hier. Niks nodig, dank je.','Wij redden ons prima vandaag.','Geen dorst, geen gedoe. Fijne dag!','Alles groen. Letterlijk.','Niets te doen voor jou. Geniet ervan.','{ander} en ik hebben het goed. De rest ook.','Ik sta op {vocht}%. Precies goed.']},
-{k:'ochtend',n:1,als:f=>f.u>=5&&f.u<11,z:['Goeiemorgen! Wij zijn al uren wakker.','Goedemorgen. Het wordt licht, wij zijn tevreden.','Morgen! Lekker geslapen? Wij wel.','Vroeg op! Wij ook, maar wij kunnen niet anders.']},
-{k:'middag',n:1,als:f=>f.u>=12&&f.u<18,z:['Goedemiddag! Wij staan lekker in het licht.','Midden op de dag. Wij maken zuurstof voor je.']},
-{k:'avond',n:1,als:f=>f.u>=18&&f.u<23,z:['Goedenavond. Wij gaan zo ook rustig aan doen.','Fijne avond! Gezellig dat je er nog even bent.','Het is donker buiten. Wij vinden het prima.']},
-{k:'nacht',n:1,w:3,als:f=>f.u>=23||f.u<5,z:['Kun je ook niet slapen? Wij doen alsof.','Sst. {ander} slaapt al.','Zo laat nog op? Wij houden de wacht.']},
-{k:'winter',n:1,als:f=>[11,12,1,2].includes(f.m),z:['Het is winter. Wij groeien langzaam en drinken minder.','Winterstand: minder water en geen voeding. Wij doen rustig aan.','Korte dagen. Wij zijn zuinig met onze energie.','In de winter liever te droog dan te nat. Onthoud je dat?','De verwarming maakt de lucht droog. Wij merken het aan onze blaadjes.']},
-{k:'lente',n:1,als:f=>f.m>=3&&f.m<=5,z:['Lente! Ik voel nieuwe blaadjes aankomen.','Het wordt lichter. Wij gaan weer groeien.']},
-{k:'zomer',n:1,als:f=>f.m>=6&&f.m<=8,z:['Zomer! Op warme dagen drinken wij sneller.','Lange dagen, veel licht. Hier word ik blij van.','Bij warm weer mag je iets vaker bij ons kijken.']},
-{k:'herfst',n:1,als:f=>f.m===9||f.m===10,z:['Herfst. Wij gaan langzaam naar de winterstand.','Minder licht buiten. Wij doen een tandje rustiger.']},
-{k:'maandag',n:1,als:f=>f.wd===1,z:['Maandag. Wij hebben het hele weekend niets gedaan en dat ging goed.','Nieuwe week! Wij staan er nog.']},
-{k:'vrijdag',n:1,als:f=>f.wd===5,z:['Vrijdag! Wij blijven dit weekend gewoon thuis.','Bijna weekend. Wij hebben geen plannen.']},
-{k:'weekend',n:1,als:f=>f.wd===0||f.wd===6,z:['Weekend! Tijd om eens rustig naar ons te kijken.','Het is weekend. Voor ons is elke dag groeidag.']},
-{k:'raam',n:1,ik:1,als:f=>f.raam,z:['Ik heb het mooiste uitzicht van de kamer.','Bij het raam zie ik alle wolken voorbijkomen.']},
-{k:'kast',n:1,ik:1,als:f=>f.kast,z:['Vanaf mijn plek zie ik alles wat jij doet.']},
-{k:'bureau',n:1,ik:1,als:f=>f.bureau,z:['Ik sta op je bureau en kijk mee. Je doet het goed.']},
-{k:'reserve',n:0,als:()=>true,z:['Wist je dat wij groeien terwijl jij slaapt?','Praat gerust tegen ons. Wij luisteren altijd.','Ik heb vandaag nog niets gedaan. Topdag.','{ander} denkt het mooiste blad te hebben. Ik zeg niks.','Wij maken de lucht in je slaapkamer een beetje frisser.','Stof op mijn blaadjes? Een vochtig doekje vind ik heerlijk.','Draai mij af en toe een kwartslag. Dan groei ik mooi recht.','Fijn dat je even komt kijken.','Ik ben vandaag weer een heel klein stukje gegroeid. Denk ik.','Geen nieuws is goed nieuws, zeggen wij planten.','Hoi! Wij stonden net over je te praten.','Ik sta hier goed. Dank dat je mij hebt uitgekozen.','{ander} en ik doen wie het langst stil kan staan. Het is gelijkspel.']},
-{k:'kat',n:0,kat:1,w:.5,als:f=>f.A,z:['Ik heb aan {naam} geroken. Goedgekeurd.','Ik ben de kat. Ik heb niets omgegooid. Vandaag.','Die groene dingen zijn van mij. Jij mag ze water geven.','Ik lag net lekker naast {naam}. Stoor me niet.','Miauw. Dat betekent hallo.']}];
+{k:'langst',n:2,rust:12,als:f=>f.m===6&&f.n===21,z:['Langste dag van het jaar! Wij blijven op tot het donker is.']},
+{k:'maart',n:2,rust:12,als:f=>f.m===3&&f.n===1,z:['Maart! Wij gaan weer groeien. Een beetje voeding helpt.']},
+{k:'oktober',n:2,rust:12,als:f=>f.m===10&&f.n===1,z:['Oktober. De keuken is dicht: geen voeding tot maart.']},
+{k:'terug',n:2,w:3,rust:12,als:f=>f.weg>=3,z:['{dagen} dagen weg! Niet dat wij telden. Jawel.','Je was {dagen} dagen weg. Wij hebben niets aangeraakt.','Daar ben je! {dagen} dagen niemand om tegen te zwijgen.']},
+{k:'vaak',n:2,rust:5,als:f=>f.keer>=3,z:['Alweer? Wij zijn nog steeds planten.','Wij groeien niet sneller als je kijkt. Maar blijf vooral.','Daar ben je weer. Wij blozen ervan.','Er is niets veranderd. Echt, wij hebben opgelet.']},
+{k:'week',n:2,rust:72,als:f=>f.week,z:['Al een week niemand dorst. Kijk eens naar je vingers. Groen?','Een week zonder drama. Zelfs {ander} deed mee.','Zeven dagen alles goed. Zet dat maar op je cv.']},
+{k:'bijna',st:'bijna',n:2,ik:1,rust:12,als:f=>f.bijna,z:['Nu nog {vocht}%. Morgen graag de gieter.']},
+{k:'tooi',n:2,ik:1,rust:20,als:f=>f.tooi,z:['Ik heb vandaag {tooi}. Geen vragen graag.','Zie je het? Ik heb {tooi}. Zeg dat het mooi is.','Ik heb {tooi}. {ander} doet alsof het niet opvalt.']},
+{k:'voeden',n:1,ik:1,w:2,rust:48,als:f=>f.voeden,z:['Ik lust wel wat plantenvoeding. Zie het als een toetje.','Groeitijd! Beetje voeding erbij en ik ga los.']},
+{k:'wachten',n:1,w:3,als:f=>f.wachten,z:['Nog geen sensoren. Je moet ons op ons woord geloven.','Voel even aan mijn aarde. Ik kijk wel weg.','Zodra de sensoren er zijn, verklappen wij alles.','Wij kunnen nog niet meten. Wel heel goed stilstaan.']},
+{k:'ok',st:'goed',n:1,ik:1,w:3,als:f=>f.ok,z:['Niemand heeft iets nodig. Ga iets leuks doen.','Alles groen hier. Letterlijk.','{ander} en ik hebben het goed. Ga maar zitten.','{vocht}%. Precies goed, al zeg ik het zelf.']},
+{k:'ochtend',n:1,als:f=>f.u>=5&&f.u<11,z:['Goedemorgen. Jij koffie, wij licht.','Goedemorgen! {ander} was weer als eerste wakker.','Goedemorgen. Wij stonden al.']},
+{k:'middag',n:1,als:f=>f.u>=12&&f.u<18,z:['Wij maken zuurstof. Graag gedaan.','Middagdip? Wij staan ook al de hele dag.']},
+{k:'avond',n:1,als:f=>f.u>=18&&f.u<23,z:['Hoe was je dag? Wij stonden vooral.','Wij gaan zo slapen. Jij mag nog even.','Lange dag? Zet je voeten in een bak water. Werkt bij ons ook.']},
+{k:'nacht',n:1,w:3,als:f=>f.u>=23||f.u<5,z:['Kun je ook niet slapen? Wij doen alsof.','Sst. {ander} slaapt al.','Telefoon weg. Wij houden de wacht.']},
+{k:'winter',n:1,als:f=>[11,12,1,2].includes(f.m),z:['Wij groeien nu heel langzaam. Geduld is ook een hobby.','In de winter liever te droog dan te nat. Schrijf maar op.','De verwarming droogt ons uit. Zet hem op trui.','Winterstand: weinig drinken, veel staan.']},
+{k:'lente',n:1,als:f=>f.m>=3&&f.m<=5,z:['Er kriebelt iets. Volgens mij een nieuw blaadje.','Lente! Wij rekken ons uit. Dat duurt tot juni.']},
+{k:'zomer',n:1,als:f=>f.m>=6&&f.m<=8,z:['Warm, hè? Wij drinken nu sneller. Jij ook, hopelijk.','Zoveel licht! Wij weten niet waar we moeten groeien.']},
+{k:'herfst',n:1,als:f=>f.m===9||f.m===10,z:['Buiten vallen de blaadjes. Wij houden ze lekker vast.','Herfst. Wij schakelen een tandje terug. Van één naar nul.']},
+{k:'maandag',n:1,als:f=>f.wd===1,z:['Wij deden het hele weekend niets en dat ging goed.','Maandag. Gewoon blijven staan, dat doen wij ook.']},
+{k:'vrijdag',n:1,als:f=>f.wd===5,z:['Vrijdag! Wij blijven dit weekend thuis. Alweer.','Weekendplannen? Wij gaan staan.']},
+{k:'weekend',n:1,als:f=>f.wd===0||f.wd===6,z:['Weekend! Jij vrij, wij ook. Je merkt het verschil niet.','Uitslapen mag. Wij zeggen niks.']},
+{k:'raam',n:1,ik:1,als:f=>f.raam,z:['Ik tel wolken. Ik ben bij vier.','Ik heb het mooiste uitzicht. {ander} is jaloers.']},
+{k:'kast',n:1,ik:1,als:f=>f.kast,z:['Vanaf hier zie ik wat je aantrekt. Goede keuze.','Ik sta hoog. Ik weet waar je alles kwijtraakt.']},
+{k:'bureau',n:1,ik:1,als:f=>f.bureau,z:['Je hebt te veel tabbladen open. Ik zeg het maar.','Ik kijk mee met je werk. Ziet er druk uit.']},
+{k:'reserve',n:0,als:()=>true,z:['Praat gerust tegen ons. Wij vertellen niets door.','Vandaag nog niets gedaan. Topdag.','{ander} denkt het mooiste blad te hebben. Ik zeg niks.','Stof op mijn blaadjes? Een vochtig doekje is een spa voor mij.','Draai mij eens een kwartslag. Ik ken deze muur nu wel.','Ik ben vandaag gegroeid. Een haar. Maar toch.','Hoi! Wij hadden het net over je. Alleen goede dingen.','{ander} en ik doen wie het langst stil kan staan. Gelijkspel.','{ander} hoorde vannacht iets kraken. Dat was ik. Ik groei.','Wij hebben vergaderd. Jij mag blijven.']},
+{k:'kat',n:0,kat:1,w:.5,als:f=>f.A,z:['Ik heb aan {naam} geroken. Goedgekeurd.','Ik heb niets omgegooid. Vandaag.','{naam} keek raar. Dus ik keek terug.','Ik lag net lekker naast {naam}. Stoor me niet.','De planten krijgen water en ik niks? Interessant.','Miauw. Dat betekent: waar blijft mijn eten?']}];
 const loot=L=>L[Math.floor(Math.random()*L.length)];
 const vul=(z,a,F)=>z.replace(/\{(\w+)\}/g,(_,k)=>({naam:a?.naam,vocht:a?.vocht,temp:String(a?.temp).replace('.',','),geleden:geleden(a?.gemeten).toLowerCase(),dagen:Math.round(F.weg),tooi:TOOI[tooi(a||{})?.soort],ander:loot(F.A.filter(x=>x!==a))?.naam})[k]??'');
 /* past een zin bij dit onderwerp? Zonder meting geen {vocht}, met één plant geen {ander}. */
 const kan=(z,a,F)=>!(z.includes('{ander}')&&F.A.length<2)&&!(z.includes('{vocht}')&&a.vocht===null);
-const dorstzin=a=>{const Z=REGELS.find(r=>r.k==='dorst').z;return vul(Z[Math.floor(hash(vandaag()+a.id)*Z.length)],a,{A:[]})};
+const dorstzin=a=>zeg(a);
 function kiesgroet(A,vers){
  const g=geheugen(),nu=Date.now(),F=feiten(A),held=F.D.length>0,sig=A.map(a=>a.id+a.staat+(wacht(a)?1:0)).join();
  if(!vers&&g.nu&&g.nu.sig===sig&&nu-g.nu.t<3*UUR)return g.nu;
@@ -651,7 +740,7 @@ function kiesgroet(A,vers){
  for(const r of REGELS){if(!!r.held!==held)continue;let o=r.als(F);if(Array.isArray(o)){if(!o.length)continue;o=r.held?o[0]:loot(o)}else if(!o)continue;else o=null;
   if(!vers&&r.rust&&nu-(rust[r.k]||0)<r.rust*UUR)continue;
   const wie=r.ik||!o?o||loot(A.filter(a=>a.staat!=='stil'))||A[0]:loot(A.filter(a=>a!==o&&a.staat!=='stil'))||o, over=o||wie;
-  const Z=r.z.map((z,i)=>[z,r.k+':'+i]).filter(([z])=>kan(z,over,F));if(Z.length)K.push({r,wie,over,Z,fris:Z.filter(([,s])=>!oud.includes(s)&&s!==g.nu?.s)})}
+  const Z=[...r.z.map((z,i)=>[z,r.k+':'+i]),...(r.st&&over?(ZEG[karakter(over)][r.st]||[]).map((z,i)=>[z,karakter(over)+r.st+i]):[])].filter(([z])=>kan(z,over,F));if(Z.length)K.push({r,wie,over,Z,fris:Z.filter(([,s])=>!oud.includes(s)&&s!==g.nu?.s)})}
  if(!K.length)return {tekst:'',wie:null};
  const top=Math.max(...K.map(k=>k.r.n));let P=vers?K:K.filter(k=>k.r.n===top||top===1&&k.r.n===0);
  if(P.some(k=>k.fris.length))P=P.filter(k=>k.fris.length);
@@ -960,23 +1049,43 @@ ${tint?`<rect width="360" height="480" fill="${tint}" style="mix-blend-mode:mult
 <g clip-path="url(#${p}g)">${lucht}</g><path d="M153 54L111 186" stroke="${nacht?'#8f9bc4':dd==='avond'?'#f3d9c6':'#fff'}" stroke-width="6"/>
 <path d="M310 0L238 208" stroke="${nacht?'#8f9bc4':dd==='avond'?'#f3d9c6':'#fff'}" stroke-width="5"/><circle class="kgloed" cx="272" cy="110" r="130" fill="url(#${p}w)"/>${lampen}</svg>`;
 }
-function kamer(A,D,N){
- const L=[...plekken(),...(A.some(a=>!a.plek)?[{id:'',naam:'Zonder plek',icoon:'vloer'}]:[])],K=verdeel(L),{dd}=luchtstand(),nacht=dd==='nacht',aan=nacht||dd==='avond'||!D.length,let_=new Set(N.map(([a])=>a.id)),G=groetnu;
- const pc=(v,t)=>(v/t*100).toFixed(2)+'%',schuif=document.querySelector('.kamers')?.scrollLeft||0;let nr=0;
- const kamers=K.map((k,ki)=>{let h='';
-  for(const v in k){const l=k[v],p=VAK[v],P=A.filter(a=>a.plek===l.id),s=(p.x1-p.x0)/Math.max(P.length,v==1?3:2);
-   if(!P.length||v>3||WENS[l.icoon]!=v||l.icoon==='bed')h+=`<span class="kplek" style="left:${pc(p.l[0],360)};top:${pc(P.length?p.l[1]:{2:275,3:371}[v]||p.l[1],480)}">${esc(l.naam)}</span>`;
-   if(!P.length&&l.id)h+=`<button class="kplus" data-doe="nieuw" data-op="${esc(l.id)}" aria-label="Plant bij ${esc(l.naam)} zetten" style="left:${pc((p.x0+p.x1)/2,360)};top:${pc(p.y-8,480)}">${ic(PLUS)}</button>`;
-   P.forEach((a,i)=>{const x=p.x0+s*(i+.5),w=Math.max(40,Math.min(p.w,s+14)),top=p.y-w*140/120,dorst=wacht(a),slaap=nacht&&['goed','geen','bijna'].includes(a.staat);
-    h+=`<button class="kplant" data-plant="${esc(a.id)}" aria-label="Bekijk ${esc(a.naam)}" style="left:${pc(x-w/2,360)};bottom:${pc(480-p.y,480)};width:${pc(w,360)};animation-delay:${nr++*45}ms">${teken(slaap?{...a,slaap:true}:a)}</button><span class="knaam${dorst?' d':''}${P.length>(v==1?4:v==3?3:2)?' krap':''}" style="left:${pc(x,360)};top:${pc(p.y+p.n,480)};max-width:${pc(s-2,360)}">${esc(a.naam)}</span>`
-     +(dorst?`<button class="kdrup" data-water="${esc(a.id)}" aria-label="Water gegeven aan ${esc(a.naam)}" style="left:${pc(x,360)};top:${pc(Math.max(p.min||2,top-32),480)}">${ic(DRUP)}</button>`:let_.has(a.id)?`<span class="klet" style="left:${pc(x+w*.27,360)};top:${pc(p.y-w*.42,480)}">!</span>`:'')})}
-  return `<div class="kamer ${dd}${aan?' aan':''}">${kamerdoek(k,ki)}${h}</div>`}).join('');
- const S=[...A].sort((a,b)=>ernst[a.staat]-ernst[b.staat]||(a.over??1e9)-(b.over??1e9)),sp=A.find(a=>a.id===G.wie)||D[0]||S.find(a=>a.staat!=='stil')||S[0];
- const ml=D.filter(a=>a.potmaat).map(a=>`${D.length>1?esc(a.naam)+': ':''}ongeveer ${geef(a)} ml`).join(', '),klein=G.kat?'zegt de kat':D.length?ml:rust(A),wie=D.length>3?`Alle ${D.length} water gegeven`:D.length>1?D.slice(0,-1).map(a=>esc(a.naam)).join(', ')+' en '+esc(D[D.length-1].naam)+' water gegeven':D.length?esc(D[0].naam)+' water gegeven':'';
- const stem=`<div class="kstem${D.length?' d':''}" data-k="stem"><span class="gez t-${sp.staat}">${teken({...sp,kaal:true})}</span><button class="ktekst" data-doe="groet" title="Tik voor een andere zin"><b>${esc(G.tekst||(wacht(sp)?dorstzin(sp):zeg(sp)))}</b>${klein?`<small>${klein}</small>`:''}</button>${D.length?`<button class="knop hoofd" data-doe="allemaal">${ic(DRUP)}${wie}</button>`:''}</div>`;
- setTimeout(()=>{const E=document.querySelector('.kamers');if(E)E.scrollLeft=schuif},0);
- return `<div class="kwrap"><div class="kamers">${kamers}</div>${K.length>1?`<div class="kstip" aria-hidden="true">${K.map((_,i)=>`<i${i?'':' class="nu"'}></i>`).join('')}</div>`:''}${stem}</div>`;
+/* Uitsnede per vak (x, y, breed, hoog) voor de pagina van één plek: dezelfde kamer, maar dichtbij. */
+const UITSNEDE={1:[0,44,250,182],2:[150,152,210,153],3:[0,226,250,182],4:[110,32,250,182],5:[0,292,250,182]};
+function kamerbeeld(k,ki,A,D,N,dicht){
+ const {dd}=luchtstand(),nacht=dd==='nacht',aan=nacht||dd==='avond'||!D.length,let_=new Set(N.map(([a])=>a.id)),pc=(v,t)=>(v/t*100).toFixed(2)+'%',U=UITSNEDE[dicht];let h='',nr=ki*4;
+ for(const v in k){if(dicht&&v!=dicht)continue;
+  const l=k[v],p=VAK[v],P=A.filter(a=>a.plek===l.id),s=(p.x1-p.x0)/Math.max(P.length,v==1?3:2);
+  if(!dicht&&(!P.length||v>3||WENS[l.icoon]!=v||l.icoon==='bed'))h+=`<span class="kplek" style="left:${pc(p.l[0],360)};top:${pc(P.length?p.l[1]:{2:275,3:371}[v]||p.l[1],480)}">${esc(l.naam)}</span>`;
+  if(!P.length&&l.id)h+=`<button class="kplus" data-doe="nieuw" data-op="${esc(l.id)}" aria-label="Plant bij ${esc(l.naam)} zetten" style="left:${pc((p.x0+p.x1)/2,360)};top:${pc(p.y-8,480)}">${ic(PLUS)}</button>`;
+  P.forEach((a,i)=>{const x=p.x0+s*(i+.5),w=Math.max(40,Math.min(p.w,s+14)),top=p.y-w*140/120,dorst=wacht(a),slaap=nacht&&['goed','geen','bijna'].includes(a.staat),krap=P.length>(v==1?4:v==3?3:2);
+   h+=`<button class="kplant" data-plant="${esc(a.id)}" aria-label="Bekijk ${esc(a.naam)}" style="left:${pc(x-w/2,360)};bottom:${pc(480-p.y,480)};width:${pc(w,360)};animation-delay:${nr++*45}ms">${teken(slaap?{...a,slaap:true}:a)}</button><span class="knaam${dorst?' d':''}${krap?' krap':a.naam.length*7.4>s-2?' half':''}" style="left:${pc(x,360)};top:${pc(p.y+p.n,480)};max-width:${pc(s-1,360)}">${esc(a.naam)}</span>`
+    +(dorst?`<button class="kdrup" data-water="${esc(a.id)}" aria-label="Water gegeven aan ${esc(a.naam)}" style="left:${pc(x,360)};top:${pc(Math.max(dicht?U[1]+3:p.min||2,top-32),480)}">${ic(DRUP)}</button>`:let_.has(a.id)?`<span class="klet" style="left:${pc(x+w*.27,360)};top:${pc(p.y-w*.42,480)}">!</span>`:'')})}
+ h=kamerdoek(k,ki)+h;
+ return `<div class="kamer ${dd}${aan?' aan':''}${dicht?' dicht':''}">${dicht?`<div class="kbeeld" style="width:${pc(360,U[2])};height:${pc(480,U[3])};left:${pc(-U[0],U[2])};top:${pc(-U[1],U[3])}">${h}</div>`:h}</div>`;
 }
+/* de zin onder de kamer: wie praat, wat hij zegt, en bij dorst één knop. Op de pagina van een plek alleen de planten van die plek. */
+function stem(P,D,plek){
+ if(!P.length)return'';
+ const G=groetnu,S=[...P].sort((a,b)=>ernst[a.staat]-ernst[b.staat]||(a.over??1e9)-(b.over??1e9)),gast=P.find(a=>a.id===G.wie),sp=gast||D[0]||S.find(a=>a.staat!=='stil')||S[0],eigen=G.tekst&&(!plek||gast),kat=eigen&&G.kat;
+ const ml=D.filter(a=>a.potmaat).map(a=>`${D.length>1?esc(a.naam)+': ':''}ongeveer ${geef(a)} ml`).join(', '),klein=kat?'zegt de kat':D.length?ml:rust(P),wie=D.length>3?`Alle ${D.length} water gegeven`:D.length>1?D.slice(0,-1).map(a=>esc(a.naam)).join(', ')+' en '+esc(D[D.length-1].naam)+' water gegeven':D.length?esc(D[0].naam)+' water gegeven':'';
+ return `<div class="kstem${D.length?' d':''}" data-k="stem"><span class="gez t-${sp.staat}">${teken({...sp,kaal:true})}</span><button class="ktekst" ${plek?`data-plant="${esc(sp.id)}"`:'data-doe="groet" title="Tik voor een andere zin"'}><b>${esc(eigen?G.tekst:wacht(sp)?dorstzin(sp):zeg(sp))}</b>${klein?`<small>${klein}</small>`:''}</button>${D.length?`<button class="knop hoofd" data-doe="allemaal">${ic(DRUP)}${wie}</button>`:''}</div>`;
+}
+const kamerplekken=A=>[...plekken(),...(A.some(a=>!a.plek)?[{id:'',naam:'Zonder plek',icoon:'vloer'}]:[])];
+function kamer(A,D,N){
+ const K=verdeel(kamerplekken(A)),schuif=document.querySelector('.kamers')?.scrollLeft||0;
+ setTimeout(()=>{const E=document.querySelector('.kamers');if(E)E.scrollLeft=schuif},0);
+ return `<div class="kwrap"><div class="kamers">${K.map((k,i)=>kamerbeeld(k,i,A,D,N)).join('')}</div>${K.length>1?`<div class="kstip" aria-hidden="true">${K.map((_,i)=>`<i${i?'':' class="nu"'}></i>`).join('')}</div>`:''}${stem(A,D)}</div>`;
+}
+function hoek(A,D,N,l){
+ const K=verdeel(kamerplekken(A)),i=K.findIndex(k=>Object.values(k).some(x=>x.id===l.id)),v=Object.keys(K[i]).find(v=>K[i][v].id===l.id);
+ return kamerbeeld(K[i],i,A,D,N,v);
+}
+/* bouwstenen die Beheer, Agenda, Gids en het plantvenster delen: een kopje met daaronder een kaart met rijen */
+const ZON='M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5', KATIC='M5 4l4 4h6l4-4v9a7 7 0 0 1-14 0zM9.500 13h.01M14.500 13h.01', THERMO='M10 5a2 2 0 0 1 4 0v8.500a4 4 0 1 1-4 0zM12 9v8', BLAD='M12 21v-9M12 13C6 13 4 9 4 5c5 0 8 3 8 8M12 11c0-4 3-7 8-7 0 5-3 8-8 8', SENSOR='M12 21V11M9 21h6M8.500 8.500a5 5 0 0 1 7 0M5.500 5.500a9.200 9.200 0 0 1 13 0', VRAAG='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 17h.01', KALENDER='M4 6h16v14H4zM4 11h16M8 3v5M16 3v5', LETOP='M12 4l9 16H3zM12 10v4M12 17h.01', TREDE='M5 20v-5M12 20V10M19 20V4', NOTITIE='M5 4h14v16H5zM9 9h6M9 13h6';
+const PIJL=ic('M9 5l7 7-7 7'), kopje=(t,n='')=>`<div class="kopje"><h2>${t}</h2>${n?`<small>${n}</small>`:''}</div>`;
+const feit=(icoon,kleur,b,small='',rechts='',knop='')=>`<${knop?'button':'div'} class="regel" ${knop}><span class="gez leegic ${kleur}">${ic(icoon)}</span><div><b>${b}</b>${small?`<small>${small}</small>`:''}</div>${rechts}</${knop?'button':'div'}>`;
+const lichtzinnetje=s=>s.licht==='vgw'?'Kan op elke plek staan':lichtwoord(s);
+const datum=(t,o)=>t.toLocaleDateString('nl-NL',o).replace(/^./,c=>c.toUpperCase());
 
 function thuis(A){
  const L=plekken(),los=A.some(a=>!a.plek)?[{id:'',naam:'Geen plek',icoon:'plank'}]:[];
@@ -986,7 +1095,9 @@ function thuis(A){
  groetnu=A.length?kiesgroet(A):{tekst:'',wie:null};
  let h;const G=groetnu,hm=document.body.classList.contains('hemelop'),vb=uiterlijk()==='bank';
  if(!A.length)h='<article class="held blij t-goed"><h2>Voeg je eerste plant toe</h2><p>Kies een soort, geef hem een naam en zeg waar hij staat.</p><button class="knop hoofd" data-doe="nieuw">Plant toevoegen</button></article>';
- else if(staat.f){const l=L.find(l=>l.id===staat.f),P=van(l);
+ else if(staat.f&&!vb){const l=L.find(l=>l.id===staat.f),P=van(l);
+  h=`<div class="khoek">${hoek(A,D,N,l)}${stem(P,P.filter(wacht).sort((a,b)=>a.vocht-b.vocht),true)}</div>${kopje(P.length?P.length===1?'1 plant':P.length+' planten':'Nog geen planten',LICHT[l.licht]||'')}<div class="lijst">${[...P].sort((a,b)=>op(a,b)||(a.over??1e9)-(b.over??1e9)).map(rij).join('')}${feit(PLUS,'groen','Plant hier neerzetten','','',`data-doe="nieuw" data-op="${esc(l.id)}"`).replace('class="regel"','class="regel nieuw"')}${feit(POTLOOD,'','Plek aanpassen','Naam, icoon en licht',PIJL,`data-plek="${esc(l.id)}"`)}</div>`}
+ else if(staat.f&&vb){const l=L.find(l=>l.id===staat.f),P=van(l);
   const sp=P.find(a=>a.id===G.wie)||P.find(a=>a.staat==='dolblij')||[...P].sort(op).find(a=>a.staat!=='stil')||P[0];
   h=`${toneel(P,l,false,!sp?'':sp.id===G.wie&&G.tekst?ballon(G.tekst,G):ballon(wacht(sp)?dorstzin(sp):zeg(sp)),Math.min(3,Math.max(0,P.indexOf(sp))))}<div class="plekkop"><div><h2>${esc(l.naam)}</h2><small>${LICHT[l.licht]||''}</small></div><button class="rond" data-plek="${esc(l.id)}" aria-label="${esc(l.naam)} aanpassen">${ic(POTLOOD)}</button></div>${P.length?`<div class="lijst" style="margin-top:12px">${[...P].sort(op).map(rij).join('')}</div>`:'<p class="leeg" style="margin-top:12px">Hier staat nog geen plant.</p>'}<button class="knop" style="width:100%;margin-top:12px" data-doe="nieuw" data-op="${esc(l.id)}">${ic(PLUS)}Plant op deze plek zetten</button>`}
  else{const S=[...A].sort((a,b)=>op(a,b)||(a.over??1e9)-(b.over??1e9)),sp=A.find(a=>a.id===G.wie)||D[0]||S.find(a=>a.staat!=='stil')||S[0];
@@ -996,7 +1107,8 @@ function thuis(A){
   let B=bankvast.map(id=>A.find(a=>a.id===id)).filter(Boolean);if(B.length<T.length)B=[...B,...A.filter(a=>T.includes(a)&&!B.includes(a))].slice(0,4);
   for(const m of moet)if(!B.includes(m)){const weg=B.filter(a=>!moet.includes(a)).sort((a,b)=>rang(b)-rang(a))[0];if(weg)B[B.indexOf(weg)]=m}
   bankvast=B.map(a=>a.id);
-  if(!hm&&!vb)h=kamer(A,D,N)+(N.length?`<div data-k="nakijken"><h2 class="sub2">Even nakijken</h2><div class="lijst">${N.map(([a,t])=>regel(a,t)).join('')}</div></div>`:'');
+  const straks=S.filter(a=>a.over!==null&&!['stil','dorst','dolblij'].includes(a.staat)).sort((a,b)=>a.over-b.over)[0];
+  if(!hm&&!vb)h=kamer(A,D,N)+(D.length&&straks?`<div class="lijst" data-k="straks" style="margin-top:12px">${feit(KALENDER,'',`Daarna: ${esc(straks.naam)}`,wanneer(straks),PIJL,'data-ga="agenda"')}</div>`:'')+(N.length?`<div data-k="nakijken">${kopje('Even nakijken')}<div class="lijst">${N.map(([a,t])=>regel(a,t)).join('')}</div></div>`:'');
   else h=(hm?(D.length?'':samen(A,true)):toneel(B,{icoon:'raam'},false,G.tekst?ballon(G.tekst,G):ballon(wacht(sp)?dorstzin(sp):zeg(sp)),B.indexOf(sp)))
   +D.map(a=>taak(a,hm&&a.id===G.wie)).join('')+(D.length>1?`<button class="knop" data-k="allemaal" data-doe="allemaal" style="margin-top:10px;width:100%">Alle ${D.length} water gegeven</button>`:'')
   +(!hm&&!D.length?`<p class="rust" data-k="rust">${ic('M5 12.5l4.5 4.5L19 7.5')}<span>${rust(A)}</span></p>`:'')
@@ -1008,7 +1120,7 @@ function thuis(A){
 }
 function beheer(A){
  const L=plekken(),pijl=ic('M9 5l7 7-7 7'),u=uiterlijk(),kop=(t,n='')=>`<div class="kopje"><h2>${t}</h2>${n?`<small>${n}</small>`:''}</div>`,erbij=(t,doe)=>`<button class="regel nieuw" ${doe}><span class="gez leegic groen">${ic(PLUS)}</span><div><b>${t}</b></div></button>`;
- const UIT={'':'De gewone weergave, met de vensterbank bovenaan.',lucht:'Boven je planten zie je de lucht van dit moment: dag of nacht, en sneeuw in de winter.',bank:'Je planten staan per plek op een plank.'};
+ const UIT={'':'De gewone weergave, met je kamer bovenaan.',lucht:'Boven je planten zie je de lucht van dit moment: dag of nacht, en sneeuw in de winter.',bank:'Je planten staan per plek op een plank.'};
  $('v-beheer').innerHTML=`<div class="kolommen"><div>${kop('Planten',A.length===1?'1 plant':A.length+' planten')}<div class="lijst">${A.map(a=>`<button class="regel" data-wijzig="${esc(a.id)}"><span class="gez t-goed">${teken({...a,staat:'goed',kaal:true})}</span><div><b>${esc(a.naam)}</b><small>${esc(soortnaam(a))}, ${esc(plekvan(a).naam)}</small></div>${pijl}</button>`).join('')}${erbij('Plant toevoegen','data-doe="nieuw"')}</div></div>
  <div>${kop('Plekken',L.length===1?'1 plek':L.length+' plekken')}<div class="lijst">${L.map(l=>{const n=A.filter(a=>a.plek===l.id).length;return `<button class="regel" data-plek="${esc(l.id)}"><span class="gez leegic">${plekic(l)}</span><div><b>${esc(l.naam)}</b><small>${n===1?'1 plant':n+' planten'}, ${(LICHT[l.licht]||'').toLowerCase()}</small></div>${pijl}</button>`}).join('')}${erbij('Plek toevoegen','data-plek="nieuw"')}</div>
  ${kop('Instellingen')}<div class="lijst">${pushblok()}
@@ -1017,22 +1129,41 @@ function beheer(A){
  <button class="regel" role="switch" aria-checked="${!!demo}" aria-label="Demomodus" data-doe="demo"><span class="gez leegic groen">${ic('M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6')}</span><div><b>Demomodus</b><small>${demo?'Je bekijkt nu voorbeeldplanten. Wat je verandert, wordt niet bewaard.':'Bekijk de app met voorbeeldplanten. Je eigen planten veranderen niet.'}</small></div><span class="wissel"></span></button></div>
  ${kop('Account')}<div class="lijst"><button class="regel rood" data-doe="uitloggen"><span class="gez leegic rood">${ic('M9 4H5v16h4M15 8l4 4-4 4M19 12H9')}</span><div><b>Uitloggen</b><small>Je planten en metingen blijven bewaard.</small></div></button></div></div></div>`;
 }
+const lichtkort=s=>({vgw:'Overal goed',vg:'Licht',gw:'Weinig zon',v:'Veel licht'})[s.licht], waterkort=s=>s.droog<=15?'Zelden':s.droog<=24?'Soms':s.droog<=32?'Wekelijks':s.droog<=38?'Vaak':'Heel vaak', NIVEAU=['','Makkelijk','Gemiddeld','Lastig'];
+const staal=k=>teken({soort:k,pot:'terra',staat:'goed',id:k});
+/* een idee voor de kamer: makkelijk, veilig voor de kat, past bij een plek en staat er nog niet. Elke dag een ander. */
+function idee(L){
+ const heb=new Set(planten().map(p=>p.soort)),P=Object.entries(SOORTEN).filter(([k,s])=>!s.gif&&s.m===1&&k!=='kattengras'&&!heb.has(k)&&L.some(l=>past(s,l)));
+ if(!P.length)return'';
+ const [k,s]=P[Math.floor(hash(vandaag()+'idee')*P.length)],n=l=>planten().filter(p=>p.plek===l.id).length,l=L.filter(l=>past(s,l)).sort((a,b)=>n(a)-n(b))[0];
+ return `${kopje('Idee voor vandaag')}<button class="idee" data-soort="${k}">${staal(k)}<span><b>${esc(s.n)}</b><small>Makkelijk, veilig voor je kat en past goed bij ${esc(l.naam)}.</small></span>${PIJL}</button>`;
+}
 function gids(){
  const L=plekken(),g=staat.g;if(g.plek&&!L.some(l=>l.id===g.plek))g.plek='';
- if(!$('g-zoek'))$('v-gids').innerHTML='<div class="plak"><input type="text" id="g-zoek" placeholder="Zoek op naam, bijvoorbeeld monstera" aria-label="Zoek een plant" autocomplete="off" enterkeyhint="search"><div id="g-chips"></div></div><div id="g-lijst"></div>';
+ if(!$('g-zoek'))$('v-gids').innerHTML=`<div class="plak"><label class="zoek">${ic('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5')}<input type="text" id="g-zoek" placeholder="Zoek een plant" aria-label="Zoek een plant" autocomplete="off" enterkeyhint="search"></label><div id="g-chips"></div></div><div id="g-lijst"></div>`;
  const schuif=$('g-chips').firstChild?.scrollLeft||0;
- $('g-chips').innerHTML=`<div class="filter" role="group" aria-label="Filter"><button data-gplek="" aria-pressed="${!g.plek}">Alle plekken</button>${L.map(l=>`<button data-gplek="${esc(l.id)}" aria-pressed="${g.plek===l.id}">${plekic(l)}Past bij ${esc(l.naam)}</button>`).join('')}<button data-ggif aria-pressed="${g.gif}">Ook giftige soorten</button></div>`;
+ $('g-chips').innerHTML=`<div class="filter" role="group" aria-label="Laat zien wat past bij een plek"><button data-gplek="" aria-pressed="${!g.plek}">Alle plekken</button>${L.map(l=>`<button data-gplek="${esc(l.id)}" aria-pressed="${g.plek===l.id}">${plekic(l)}${esc(l.naam)}</button>`).join('')}</div>`;
  $('g-chips').firstChild.scrollLeft=schuif;
- const pl=L.find(l=>l.id===g.plek),R=Object.entries(SOORTEN).filter(([k,s])=>k!=='anders'&&(g.q?zoekt(s,g.q):g.gif||!s.gif)&&past(s,pl));
- $('g-lijst').innerHTML=R.length?`<div class="lijst">${R.map(([k,s])=>`<button class="regel" data-soort="${k}"><span class="kop t-goed">${teken({soort:k,pot:'terra',staat:'goed',id:k})}</span><div><b>${esc(s.n)}</b><small>${lichtwoord(s)}. ${waterwoord(s)}</small></div>${s.gif?'<span class="badge rood">Giftig</span>':''}</button>`).join('')}</div>`:`<p class="leeg">Niets gevonden${pl?' dat bij '+esc(pl.naam)+' past':''}. Probeer een andere naam.</p>`;
+ const pl=L.find(l=>l.id===g.plek),heb=new Set(planten().map(p=>p.soort)),R=Object.entries(SOORTEN).filter(([k,s])=>k!=='anders'&&(g.q?zoekt(s,g.q):g.gif||!s.gif)&&past(s,pl));
+ const rij=([k,s])=>`<button class="regel" data-soort="${k}"><span class="kop t-goed">${staal(k)}</span><div><b>${esc(s.n)}</b><small class="mini"><span>${ic(ZON)}${lichtkort(s)}</span><span>${ic(DRUP)}${waterkort(s)}</span></small></div>${s.gif?'<span class="badge rood">Giftig</span>':heb.has(k)?'<span class="badge ok">In huis</span>':PIJL}</button>`;
+ const groep=(t,X)=>X.length?`<div>${kopje(t,X.length===1?'1 soort':X.length+' soorten')}<div class="lijst">${X.map(rij).join('')}</div></div>`:'';
+ zet($('g-lijst'),!R.length?`<p class="leeg">Niets gevonden${pl?' dat bij '+esc(pl.naam)+' past':''}. Probeer een andere naam${pl?' of kies "Alle plekken"':''}.</p>`:g.q?groep('Gevonden',R):`${idee(pl?[pl]:L)}<div class="kolommen">${[1,2,3].map(m=>groep(NIVEAU[m],R.filter(([,s])=>s.m===m))).join('')}</div>`
+  +(g.q?'':`<div class="lijst" style="margin-top:26px"><button class="regel" role="switch" aria-checked="${g.gif}" aria-label="Ook giftige soorten" data-ggif><span class="gez leegic rood">${ic(KATIC)}</span><div><b>Ook giftige soorten</b><small>Niet veilig voor je kat. Staat daarom normaal uit.</small></div><span class="wissel"></span></button></div>`));
 }
+
 function agenda(A){
- const nu=new Date();nu.setHours(0,0,0,0);
- const dag=a=>a.staat==='stil'||a.over===null?null:a.staat==='dorst'?0:Math.max(1,Math.round(a.over));
- const D=[...new Set(A.map(dag).filter(d=>d!==null))].sort((x,y)=>x-y);
- $('v-agenda').innerHTML=D.map(i=>{const t=new Date(nu);t.setDate(t.getDate()+i);return `<h2>${i===0?'Vandaag':i===1?'Morgen':t.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())}</h2><div class="lijst">${A.filter(a=>dag(a)===i).map(a=>regel(a,plekvan(a).naam,a.vocht+'%')).join('')}</div>`}).join('')||'<p class="leeg">Er staat niets gepland.</p>';
- const z=A.filter(a=>dag(a)===null);if(z.length)$('v-agenda').insertAdjacentHTML('beforeend',`<h2>Nog niet te voorspellen</h2><div class="lijst">${z.map(a=>regel(a,a.vocht===null?'Nog geen meting':a.staat==='stil'?'De sensor geeft niets door':'Droogt nu nauwelijks uit')).join('')}</div>`);
- const V=A.filter(voeden);if(V.length)$('v-agenda').insertAdjacentHTML('beforeend',`<h2>Plantenvoeding</h2><p class="zacht" style="margin:-6px 0 10px">Van maart tot en met september één keer per maand een beetje voeding door het gietwater.</p><div class="lijst">${V.map(a=>regel(a,a.gevoed?'Laatst '+geleden(a.gevoed).toLowerCase():'Nog niet gegeven')).join('')}</div>`);
+ const nu=nuu();nu.setHours(0,0,0,0);const op=i=>{const t=new Date(nu);t.setDate(t.getDate()+i);return t};
+ const net=a=>a.staat==='dolblij'&&a.vocht!==null&&a.vocht<=a.droog; /* net water gehad, de sensor weet het nog niet */
+ const dag=a=>a.staat==='stil'||a.over===null||net(a)?null:a.staat==='dorst'?(wacht(a)?0:1):Math.max(1,Math.round(a.over));
+ const R=A.map(a=>[a,dag(a)]).filter(([,d])=>d!==null).sort((x,y)=>x[1]-y[1]||x[0].vocht-y[0].vocht),nul=R.filter(([,d])=>!d),week=R.filter(([,d])=>d>0&&d<7),later=R.filter(([,d])=>d>6),z=A.filter(a=>dag(a)===null),V=A.filter(voeden);
+ const rij=(a,sub,rechts,d='')=>`<div class="rij" ${d===''?'':`data-rij="${d}"`}><button class="info" data-plant="${esc(a.id)}"><span class="gez t-${a.staat}">${teken({...a,kaal:true})}</span><span class="mid"><b>${esc(a.naam)}</b><small>${sub}</small></span></button>${rechts}</div>`;
+ const waar=a=>esc(plekvan(a).naam)+(a.potmaat?`, ongeveer ${geef(a,wacht(a))} ml`:'');
+ const strook=Array.from({length:7},(_,i)=>{const P=R.filter(([,d])=>d===i).map(([a])=>a),t=op(i);return `<button data-dag="${i}" ${P.length?'':'disabled'} class="${i?'':'nu'}" aria-label="${datum(t,{weekday:'long',day:'numeric',month:'long'})}: ${P.length?esc(P.map(a=>a.naam).join(', ')):'niets te doen'}"><small>${t.toLocaleDateString('nl-NL',{weekday:'short'}).replace('.','')}</small><b>${t.getDate()}</b><span>${P.slice(0,P.length>2?1:2).map(a=>teken({...a,kaal:true})).join('')}${P.length>2?`<em>+${P.length-1}</em>`:''}</span></button>`}).join('');
+ zet($('v-agenda'),`<div class="week" data-k="ag-week">${strook}</div><div class="kolommen"><div data-k="ag-links">${kopje('Vandaag')}${nul.length?`<div class="lijst">${nul.map(([a])=>rij(a,waar(a),`<button class="dr" data-water="${esc(a.id)}" aria-label="Water gegeven aan ${esc(a.naam)}">${ic(DRUP)}</button>`,0)).join('')}${nul.length>1?`<div class="blok"><button class="knop hoofd" data-doe="allemaal">${ic(DRUP)}${nul.length===2?'Allebei':'Alle '+nul.length} water gegeven</button></div>`:''}</div>`:`<p class="rust" style="margin:0">${ic('M5 12.5l4.500 4.500L19 7.500')}<span>Niemand heeft vandaag water nodig.</span></p>`}</div>
+ <div data-k="ag-rechts">${week.length?kopje('Deze week')+`<div class="lijst">${week.map(([a,d])=>rij(a,waar(a),`<strong>${d===1?'Morgen':datum(op(d),{weekday:'long'})}</strong>`,d)).join('')}</div>`:''}
+ ${later.length?kopje('Later')+`<div class="lijst">${later.map(([a,d])=>rij(a,waar(a),`<strong>${op(d).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}</strong>`)).join('')}</div>`:''}
+ ${z.length?kopje('Nog geen datum')+`<div class="lijst">${z.map(a=>rij(a,a.vocht===null?'Wacht op de eerste meting':net(a)?'Heeft net water gehad':a.staat==='stil'?'De sensor geeft niets door':a.staat==='nat'?'Nog te nat om te voorspellen':'Droogt nu bijna niet uit','')).join('')}</div>`:''}
+ ${V.length?kopje('Plantenvoeding','1 keer per maand')+`<div class="lijst">${V.map(a=>rij(a,a.gevoed?'Laatst '+geleden(a.gevoed).toLowerCase():'Nog niet gegeven',`<button class="knop kort" data-voed="${esc(a.id)}" aria-label="Voeding gegeven aan ${esc(a.naam)}">Gegeven</button>`)).join('')}</div>`:''}</div></div>`);
 }
 /* Werkt het scherm bij zonder alles weg te gooien: alleen wat echt anders is verandert, dus lopende animaties lopen door. */
 const soortel=n=>n.nodeType!==1?n.nodeName:n.nodeName+'|'+(n.dataset?.plant||n.dataset?.water||n.dataset?.k||n.dataset?.filter||'')+'|'+(n.getAttribute('class')||'').split(' ')[0];
@@ -1051,8 +1182,8 @@ function teken_alles(){
  document.body.classList.toggle('scherm',v==='scherm');
  for(const n of['planten','agenda','gids','beheer','scherm']){const s=$('v-'+n);s.hidden=n!==v;s.classList.remove('kom');if(kom&&n===v){void s.offsetWidth;s.classList.add('kom')}const b=document.querySelector(`nav [data-ga=${n}]`);if(b)n===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
  const kop=!A.length?'Nog geen planten':D.length>1?`${D.length} planten hebben dorst`:D.length?`${D[0].naam} heeft dorst`:A.some(a=>a.vocht===null)?'Mijn planten':'Alles onder controle';
- $('titel').textContent={planten:kop,scherm:kop,agenda:'Wateragenda',beheer:'Beheer',gids:'Plantengids'}[v];
- $('sub').textContent={planten:uiterlijk()&&A.some(a=>a.vocht===null)?'Nog niet elke plant heeft een meting.':'',scherm:'',gids:'Zoek een plant die bij je kamer en je kat past.',beheer:'Tik op een plant of plek om hem aan te passen.',agenda:'Geschat op hoe snel elke plant uitdroogt.'}[v];
+ $('titel').textContent={planten:plekken().find(l=>l.id===staat.f)?.naam||kop,scherm:kop,agenda:'Wateragenda',beheer:'Beheer',gids:'Plantengids'}[v];
+ $('sub').textContent={planten:uiterlijk()&&A.some(a=>a.vocht===null)?'Nog niet elke plant heeft een meting.':'',scherm:'',gids:'Kies een plek en zie wat daar goed groeit.',beheer:'Tik op een plant of plek om hem aan te passen.',agenda:'Geschat op hoe snel elke plant uitdroogt.'}[v];
  const lu=lucht(),hm=lu&&v==='planten'&&!staat.f&&A.length>0,ls=luchtstand();
  document.body.classList.toggle('lucht',lu);document.body.classList.toggle('vbank',uiterlijk()==='bank');document.body.classList.toggle('hemelop',hm);document.body.classList.toggle('donker',hm&&(ls.dd==='nacht'||ls.dd==='avond'));
  if(hm){const t=$('sub').textContent,dag=nuu().toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});$('sub').textContent=dag.charAt(0).toUpperCase()+dag.slice(1)+(t?'. '+t:'')}
@@ -1083,30 +1214,56 @@ const sluit=`<div class="vast"><button class="rond" data-doe="dicht" aria-label=
 function detail(A=alles()){
  const a=A.find(x=>x.id===staat.open);if(!a)return dicht();
  const kom=versblad;versblad=false;
- const hulpopen=$('hulp')?.open,nu=a.staat==='dorst',z=lichtzin(a.s,plekken().find(l=>l.id===a.plek));
- const hoeveel=a.staat==='nat'||a.staat==='dolblij'||a.staat==='stil'?'':a.potmaat?`${nu?'Geef nu':a.staat==='geen'?'Geef per keer':'Geef de volgende keer'} ongeveer <b>${geef(a,nu)} ml</b>, ${glas(geef(a,nu))}. Giet langzaam en giet na een kwartier de schotel leeg.`:'Vul bij Aanpassen de maat van de pot in. Dan zie je hier hoeveel water hij nodig heeft.';
- const voed=a.s.gif<0||a.soort==='kattengras'?'':`<div data-k="d-voed"><h3>Voeding</h3><p>${groeitijd()?(a.gevoed?'Laatst gegeven: '+geleden(a.gevoed).toLowerCase()+'.':'Nog niet gegeven.')+' Geef van maart tot en met september één keer per maand een beetje plantenvoeding door het gietwater.':'In de herfst en winter heeft hij geen voeding nodig. In maart komt hij vanzelf in de agenda.'}</p>${groeitijd()?`<button class="knop" style="margin-top:10px" data-voed="${esc(a.id)}">Voeding gegeven</button>`:''}</div>`;
+ const id=esc(a.id),hulpopen=$('hulp')?.open,nu=a.staat==='dorst',l=plekken().find(l=>l.id===a.plek),z=lichtzin(a.s,l),bekend=a.s.gif>=0,ml=geef(a,nu),komma=n=>String(n).replace('.',',');
+ const beter=z&&plekken().find(l=>past(a.s,l)),meet=a.vocht!==null&&a.staat!=='stil';
+ const advies=a.staat==='nat'?feit(DRUP,'','Even geen water','Giet de schotel leeg en wacht tot de aarde droger is.')
+  :a.staat==='stil'?feit(VRAAG,'geel','Voel zelf aan de aarde','Is de bovenste laag droog? Dan mag er water bij.')
+  :a.staat==='dolblij'?'':a.potmaat?feit(DRUP,'',`${nu?'Geef nu':a.staat==='geen'?'Per keer':'Volgende keer'} ongeveer ${ml} ml`,`${glas(ml).replace(/^./,c=>c.toUpperCase())}. Giet na een kwartier de schotel leeg.`)
+  :feit(DRUP,'','Hoeveel water?','Vul de maat van de pot in, dan reken ik het uit.',PIJL,'data-doe="bewerk"');
+ /* alleen wat nu aandacht vraagt */
+ const LET=[a.s.gif>0&&[KATIC,a.s.gif===2?'Zeer giftig voor katten':'Giftig voor katten',a.s.gif===2?'Neem deze plant liever niet in huis.':'Zorg dat je kat er niet bij kan.'],
+  z&&[ZON,esc(z.includes('weinig')?'Te weinig licht':'Te veel licht')+' bij '+esc(l.naam),beter?`${esc(beter.naam)} past beter bij deze soort.`:'Zet hem liever op een andere plek.'],
+  a.temp!==null&&a.staat!=='stil'&&a.temp<12&&[THERMO,`Koud, ${komma(a.temp)} °C`,'Zet hem op een warmere plek.'],
+  a.accu!==null&&a.accu<=15&&[SENSOR,`Batterij bijna leeg, nog ${a.accu}%`,'Vervang de batterijen van de sensor.']].filter(Boolean);
+ const W=waterzin(a.s).split('. '),voed=!bekend||a.soort==='kattengras'?'':groeitijd()?feit(BLAD,'groen','Voeding, 1 keer per maand',a.gevoed?'Laatst '+geleden(a.gevoed).toLowerCase():'Nog niet gegeven',`<button class="knop kort" data-voed="${id}">Gegeven</button>`):feit(BLAD,'groen','Geen voeding nodig','Vanaf maart weer 1 keer per maand.');
  $('blad').setAttribute('aria-label',a.naam);
- zet($('inhoud'),`${sluit}<div class="boven t-${a.staat}${kom?' kom':''}">${teken(a)}<div class="naam"><h2>${esc(a.naam)}</h2><p>${esc(soortnaam(a))}</p><div class="ballon">${zeg(a)}</div></div></div>
- <div class="inh${kom?' kom':''}"><div><div class="stand">${a.vocht===null?'':`<span>${a.vocht}%</span>`}<strong>${zin(a)}</strong></div>
- <div class="balk ${a.staat==='dorst'?'dorst':''}">${a.vocht===null?'':`<div style="width:${klem(a.vocht,0,100)}%"></div>`}<span style="left:${a.droog}%"></span><small style="left:${klem(a.droog,14,50)}%">water nodig ${a.droog}%</small><span style="left:${a.nat}%"></span><small style="left:${klem(a.nat,55,86)}%">te nat ${a.nat}%</small></div>
- ${hoeveel?`<p style="margin-bottom:14px">${hoeveel}</p>`:''}<div class="knoppen"><button class="knop hoofd" style="flex:1" data-water="${esc(a.id)}">${ic(DRUP)}Water gegeven</button><button class="knop" data-doe="bewerk">${ic(POTLOOD)}Aanpassen</button></div>${wacht(a)?`<button class="knop" style="width:100%;margin-top:10px" data-later="${esc(a.id)}">Herinner me morgen</button>`:''}</div>
- <label class="veld" data-k="d-plek">Plek<select id="verplaats">${a.plek?'':'<option value="">Kies een plek</option>'}${plekken().map(l=>`<option value="${esc(l.id)}" ${l.id===a.plek?'selected':''}>${esc(l.naam)}</option>`).join('')}</select></label>
- ${a.reeks.length>1?`<div data-k="d-graf"><h3>Afgelopen 14 dagen</h3><svg id="graf" role="img" aria-label="Verloop van het bodemvocht, nu ${a.vocht} procent"></svg></div>`:''}
- <dl data-k="d-dl"><div><dt>Laatst water</dt><dd>${geleden(a.laatst)}</dd></div><div><dt>Laatste meting</dt><dd>${a.gemeten?geleden(a.gemeten):'Nog geen'}</dd></div><div><dt>Temperatuur</dt><dd>${a.temp===null?'Onbekend':String(a.temp).replace('.',',')+' °C'}</dd></div><div><dt>Batterij</dt><dd>${a.accu===null?'Onbekend':a.accu+'%'}</dd></div></dl>
- <div data-k="d-sensor"><h3>Sensor</h3><p>${a.sensor?(a.gemeten?'Er zit een sensor in deze pot.':'De sensor is gekoppeld. De eerste meting komt binnen een uur.'):'Nog geen sensor gekoppeld. Met een sensor zie je hier vanzelf hoe nat de aarde is.'}</p><button class="knop" style="margin-top:10px" data-doe="sensor">${a.sensor?'Andere sensor kiezen':'Sensor koppelen'}</button></div>
- <div data-k="d-weet"><h3>Goed om te weten</h3><p>${esc(a.s.tip)}${winter()?' In de winter drinkt hij minder dan in de zomer. Dat is normaal.':''}</p><div class="weet">${badges(a.s)}${a.s.gif?`<p class="let">${GIF[a.s.gif]}</p>`:''}${z?`<p class="let">${esc(z)} Zet hem liever op een andere plek.</p>`:''}</div></div>${voed}
- <details id="hulp" data-k="d-hulp" ${hulpopen?'open':''}><summary>Ziet hij er niet goed uit?</summary><div class="hulp">${HULP.map(([k,t])=>`<p><b>${k}.</b> ${t}</p>`).join('')}</div></details>${a.notitie?`<div data-k="d-notitie"><h3>Notitie</h3><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(a.notitie)}</p></div>`:''}</div>`,kom);
+ zet($('inhoud'),`${sluit}<div class="boven t-${a.staat}${kom?' kom':''}">${teken(a)}<div class="naam"><h2>${esc(a.naam)}</h2><p>${esc(soortnaam(a))}</p><button class="ballon" data-doe="praat" title="Tik voor een andere zin">${esc(zeg(a,staat.praat||0))}</button></div></div>
+ <div class="inh fijn${kom?' kom':''}"><div class="lijst" data-k="d-stand"><div class="nu"><div class="stand">${a.vocht===null?'':`<span>${a.vocht}%</span>`}<strong>${zin(a)}</strong></div>
+ ${a.vocht===null?'':`<div class="meter${meet?'':' oud'}" role="img" aria-label="Bodemvocht ${a.vocht} procent. Goed is tussen ${a.droog} en ${a.nat} procent."><div class="zones" style="grid-template-columns:${a.droog}fr ${a.nat-a.droog}fr ${100-a.nat}fr"><i></i><i></i><i></i><span>Droog</span><span>Goed</span><span>Te nat</span></div><b style="left:${klem(a.vocht,2,98)}%"></b></div>`}</div>
+ ${advies}<div class="blok"><button class="knop hoofd" data-water="${id}">${ic(DRUP)}Water gegeven</button>${wacht(a)?`<button class="knop" data-later="${id}">Herinner me morgen</button>`:''}</div></div>
+ ${LET.length?`<div data-k="d-let">${kopje('Let hierop')}<div class="lijst">${LET.map(([i,b,s])=>feit(i,'geel',b,s)).join('')}</div></div>`:''}
+ ${a.notitie?`<div data-k="d-notitie">${kopje('Notitie')}<p class="lijst tekst" style="white-space:pre-wrap">${esc(a.notitie)}</p></div>`:''}
+ ${a.reeks.length>1?`<div data-k="d-graf">${kopje('Vocht in de aarde','14 dagen')}<div class="lijst tekst gkaart"><div class="gkop"><p>${a.laatst?`Water ${geleden(a.laatst).toLowerCase()}`:'Nog geen water gezien'}</p><div id="gtip" aria-hidden="true"></div></div><svg id="graf" role="img" aria-label="Verloop van het bodemvocht in 14 dagen, nu ${a.vocht} procent"></svg></div></div>`:''}
+ <div data-k="d-zorg">${kopje('Zo verzorg je hem')}<div class="lijst">${/^[^.]*(uitdrogen|vochtig[^.]*|opdrogen[^.]*)\.$/.test(a.s.tip)?'':`<p class="tekst">${esc(a.s.tip)}</p>`}${bekend?feit(DRUP,'',W[0],W.slice(1).join('. '))+feit(ZON,'geel',lichtzinnetje(a.s),z?'':l?esc(l.naam)+' is een goede plek.':''):''}${meet&&a.temp>=12?feit(THERMO,'roze',komma(a.temp)+' °C','Warm genoeg.'):''}${voed}${a.s.gif?'':feit(KATIC,'groen','Veilig voor je kat')}</div></div>
+ <div data-k="d-beheer">${kopje('Aanpassen')}<div class="lijst"><label class="regel kies"><span class="gez leegic">${plekic(plekvan(a))}</span><div><b>Plek</b><small>${esc(plekvan(a).naam)}</small></div>${PIJL}<select id="verplaats" aria-label="Plek">${a.plek?'':'<option value="">Kies een plek</option>'}${plekken().map(l=>`<option value="${esc(l.id)}" ${l.id===a.plek?'selected':''}>${esc(l.naam)}</option>`).join('')}</select></label>
+ ${feit(SENSOR,'','Sensor',!a.sensor?'Nog niet gekoppeld':!a.gemeten?'Gekoppeld. De eerste meting komt binnen een uur.':`Gemeten: ${geleden(a.gemeten).toLowerCase()}${a.accu===null?'':`. Batterij ${a.accu}%`}`,PIJL,'data-doe="sensor"')}
+ ${feit(POTLOOD,'','Gegevens','Naam, soort, pot en notitie',PIJL,'data-doe="bewerk"')}</div></div>
+ <details id="hulp" class="lijst" data-k="d-hulp" ${hulpopen?'open':''}><summary class="regel"><span class="gez leegic">${ic(VRAAG)}</span><div><b>Ziet hij er niet goed uit?</b><small>Zoek op wat je ziet</small></div>${PIJL}</summary>${HULP.map(([k,t])=>`<p class="tekst"><b>${k}</b>${t}</p>`).join('')}</details></div>`,kom);
  toon();grafiek(a);if(kom&&a.vocht!==null)tel($('inhoud').querySelector('.stand span'),a.vocht);
 }
+/* Lijn van het vocht met de goede zone erachter. Schuif erover om een moment af te lezen: het ballonnetje (#gtip) schuift boven de lijn mee, dus nooit onder je vinger. */
 function grafiek(a){
- const g=$('graf');if(!g||a.reeks.length<2)return;const W=g.clientWidth||320,H=170,o=22,l=44,R=a.reeks,t0=R[0].t,t1=R[R.length-1].t;
- const x=t=>l+(t-t0)/(t1-t0)*(W-l-8),y=v=>H-o-v/100*(H-o-10);
+ const g=$('graf');if(!g||a.reeks.length<2)return;const W=g.clientWidth||320,H=116,o=20,r=50,R=a.reeks,t0=R[0].t,t1=R[R.length-1].t,V=R.map(r=>r.vocht);
+ const lo=Math.max(0,Math.min(a.droog,...V)-10),hi=Math.min(100,Math.max(a.nat,...V)+10),x=t=>2+(t-t0)/(t1-t0)*(W-r-2),y=v=>3+(hi-v)/(hi-lo)*(H-o-7);
  g.setAttribute('viewBox',`0 0 ${W} ${H}`);
- g.innerHTML=`<rect x="${l}" y="${y(a.nat)}" width="${W-l-8}" height="${y(a.droog)-y(a.nat)}" fill="#23824a" opacity=".13"/>`+[0,50,100].map(v=>`<text x="${l-6}" y="${y(v)+4}" text-anchor="end" fill="#526358">${v}%</text>`).join('')
- +`<path d="M${R.map(r=>x(r.t).toFixed(1)+' '+y(r.vocht).toFixed(1)).join('L')}" fill="none" stroke="#23824a" stroke-width="2.5" stroke-linejoin="round"/>`
- +a.giet.map(t=>`<path transform="translate(${klem(x(t),l+6,W-14)} ${H-o-15})" d="M0 0c5 6 6 8 6 10a6 6 0 0 1-12 0c0-2 1-4 6-10z" fill="#3f87a0"/>`).join('')
- +`<circle cx="${x(t1)}" cy="${y(a.vocht)}" r="5" fill="#ff8a65" stroke="#16301f" stroke-width="1.5"/><text x="${l}" y="${H-3}" fill="#526358">${new Date(t0).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}</text><text x="${W-8}" y="${H-3}" text-anchor="end" fill="#526358">${a.staat==='stil'?'laatste meting':'nu'}</text><text x="${(l+W)/2}" y="${H-3}" text-anchor="middle" fill="#3f6f85">druppel = water</text>`;
+ const tekst=(X,Y,t,e='')=>`<text x="${X}" y="${Y}" fill="#546459" ${e}>${t}</text>`;
+ /* de woorden staan rechts naast de lijn, elk op de hoogte van zijn zone */
+ const E=W-r+8,zone=(van,tot,n)=>y(van)-y(tot)>=13?tekst(E,(y(van)+y(tot))/2+4.5,n):'',vrij=(X,m)=>a.giet.every(t=>Math.abs(x(t)-X)>m);
+ g.innerHTML=`<rect x="0" y="${y(a.nat)}" width="${E-4}" height="${y(a.droog)-y(a.nat)}" rx="5" fill="#dcf3e1"/>${zone(a.nat,hi,'te nat')}${zone(a.droog,a.nat,'goed')}${zone(lo,a.droog,'droog')}`
+ +a.giet.map(t=>`<path d="M${x(t).toFixed(1)} 3V${H-o}" stroke="#4aa9d6" stroke-width="1.500" stroke-dasharray="2 4"/>`).join('')
+ +`<path d="M${R.map(r=>x(r.t).toFixed(1)+' '+y(r.vocht).toFixed(1)).join('L')}" fill="none" stroke="#1d7a45" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+ +a.giet.map(t=>`<path transform="translate(${klem(x(t),6,W-6)} ${H-16})" d="M0 0c4 5 5 6.500 5 8.500a5 5 0 0 1-10 0c0-2 1-3.500 5-8.500z" fill="#2f8fc4"/>`).join('')
+ +`<path id="glijn" stroke="#14291c" stroke-width="1" d=""/><circle id="gpunt" r="5" fill="#1d7a45" stroke="#fff" stroke-width="2"/>`
+ +(vrij(20,34)?tekst(0,H-3,new Date(t0).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})):'')+(a.staat!=='stil'&&vrij(x(t1),24)?tekst(x(t1)+4,H-3,'nu','text-anchor="end"'):'');
+ const T=$('gtip'),laatst=R[R.length-1];let los;
+ const wijs=(m,vast)=>{const X=x(m.t),b=g.getBoundingClientRect(),k=b.width/W;$('gpunt').setAttribute('cx',X);$('gpunt').setAttribute('cy',y(m.vocht));$('gpunt').setAttribute('r',vast?8:5);$('glijn').setAttribute('d',vast?`M${X} 0V${H-o}`:'');
+  T.innerHTML=`<b>${m.vocht}%</b><small>${vast?new Date(m.t).toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+', '+new Date(m.t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}):a.staat==='stil'?'laatst':'nu'}</small>`;T.classList.toggle('aan',vast);
+  T.style.transform=`translateX(${klem(X*k-T.offsetWidth/2,0,b.width-T.offsetWidth)}px)`};
+ const lees=e=>{clearTimeout(los);const b=g.getBoundingClientRect(),t=t0+((e.clientX-b.left)/b.width*W-2)/(W-r-2)*(t1-t0);wijs(R.reduce((p,q)=>Math.abs(q.t-t)<Math.abs(p.t-t)?q:p),true)},terug=()=>{clearTimeout(los);wijs(laatst,false)};
+ g.onpointerdown=e=>{try{g.setPointerCapture(e.pointerId)}catch{}lees(e)};g.onpointermove=lees;
+ /* vinger los: de aflezing blijft nog even staan */
+ g.onpointerup=e=>{if(e.pointerType!=='mouse'){clearTimeout(los);los=setTimeout(()=>{if(g.isConnected)terug()},2500)}};
+ g.onpointerleave=e=>{if(e.pointerType==='mouse')terug()};g.onpointercancel=terug;wijs(laatst,false);
 }
 const opties=(naam,O,v,beeld)=>O.map(([k,n])=>`<label>${beeld?beeld(k):''}<input type="radio" name="${naam}" id="${naam}-${esc(k)}" value="${esc(k)}" ${k===v?'checked':''}>${esc(n)}</label>`).join('');
 function plantform(){
@@ -1137,13 +1294,12 @@ function kiesbaar(){
 }
 function soortblad(){
  const k=staat.open,s=SOORTEN[k],L=plekken();if(!s)return dicht();
+ const W=waterzin(s).split('. '),kom=versblad?' kom':'';versblad=false;
  $('blad').setAttribute('aria-label',s.n);
- $('inhoud').innerHTML=`${sluit}<div class="boven t-goed">${teken({soort:k,pot:'terra',staat:'goed',id:k})}<div class="naam"><h2>${esc(s.n)}</h2></div></div>
- <div class="inh">${badges(s)}${s.gif?`<p class="let">${GIF[s.gif]}</p>`:''}
- <div><h3>Goed om te weten</h3><p>${esc(s.tip)}</p></div>
- <div><h3>Water</h3><p>${waterzin(s)} Met een sensor in de pot zegt de app vanzelf wanneer het tijd is.</p></div>
- ${L.length?`<div><h3>Past hij bij jouw plekken?</h3><div class="lijst rand" style="margin-top:8px">${L.map(l=>`<div class="regel"><span class="gez leegic">${plekic(l)}</span><div><b>${esc(l.naam)}</b><small>${LICHT[l.licht]||''}</small></div><strong>${past(s,l)?'Past goed':lichtzin(s,l).includes('weinig')?'Te donker':'Te licht'}</strong></div>`).join('')}</div></div>`:''}
- <button class="knop hoofd" data-doe="neem">${ic(PLUS)}Deze plant toevoegen</button></div>`;
+ $('inhoud').innerHTML=`${sluit}<div class="boven t-goed${kom}">${staal(k)}<div class="naam"><h2>${esc(s.n)}</h2><p>${NIVEAU[s.m]}</p></div></div>
+ <div class="inh fijn"><div class="lijst"><p class="tekst">${esc(s.tip)}</p>${feit(KATIC,s.gif?'rood':'groen',s.gif===2?'Zeer giftig voor katten':s.gif?'Giftig voor katten':'Veilig voor je kat',s.gif===2?'Neem deze plant liever niet in huis.':s.gif?'Zet hem op een plek waar je kat niet bij kan.':'')}${feit(DRUP,'',W[0],W.slice(1).join('. '))}${feit(ZON,'geel',lichtzinnetje(s))}</div>
+ ${L.length?`${kopje('Waar kan hij staan?')}<div class="lijst">${L.map(l=>{const goed=past(s,l);return `<div class="regel"><span class="gez leegic ${goed?'groen':''}">${plekic(l)}</span><div><b>${esc(l.naam)}</b><small>${LICHT[l.licht]||''}</small></div><span class="badge ${goed?'ok':''}">${goed?'Past goed':lichtzin(s,l).includes('weinig')?'Te donker':'Te licht'}</span></div>`}).join('')}</div>`:''}
+ <div class="voetform"><button class="knop hoofd" data-doe="neem">${ic(PLUS)}Deze plant toevoegen</button></div></div>`;
  toon();
 }
 function plekform(){
@@ -1208,7 +1364,7 @@ async function koppel(sensor){
 const velden=()=>$('form')?Object.fromEntries(new FormData($('form'))):null;
 let sluittijd;
 function toon(){const B=$('blad');clearTimeout(sluittijd);B.classList.remove('weg');if(!B.open){B.showModal();B.scrollTop=0}}
-function open(soort,id,op,form){versblad=!$('blad').open||$('blad').classList.contains('weg');staat.soort=soort;staat.open=id;staat.form=form||null;staat.op=op;$('inhoud').textContent='';({detail,plant:plantform,plek:plekform,gids:soortblad,sensor:zoeksensoren})[soort]();$('blad').scrollTop=0}
+function open(soort,id,op,form){versblad=!$('blad').open||$('blad').classList.contains('weg');staat.soort=soort;staat.open=id;staat.praat=0;staat.form=form||null;staat.op=op;$('inhoud').textContent='';({detail,plant:plantform,plek:plekform,gids:soortblad,sensor:zoeksensoren})[soort]();$('blad').scrollTop=0}
 function dicht(){staat.open=staat.soort=staat.form=null;const B=$('blad');if(!B.open)return;if(!beweeg())return B.close();
  B.classList.add('weg');clearTimeout(sluittijd);sluittijd=setTimeout(()=>{B.classList.remove('weg');B.close()},190)}
 let tt;function meldweg(){const T=$('toast');clearTimeout(tt);if(T.hidden)return;if(!beweeg()){T.hidden=true;return}T.classList.add('uit');tt=setTimeout(()=>{T.hidden=true;T.classList.remove('uit')},180)}
@@ -1223,7 +1379,7 @@ function scene(L,klaar){
  const inblad=$('blad').open&&!$('blad').classList.contains('weg'),G=L.slice(0,4),O=document.createElement('div'),T=[],later=(t,f)=>T.push(setTimeout(f,t));
  const bron=id=>{const q=CSS.escape(id);if(inblad)return $('inhoud').querySelector('.boven svg.p');for(const k of [`.kamer [data-plant="${q}"] svg.p`,`.staan [data-plant="${q}"] svg.p`,`.groep [data-plant="${q}"] svg.p`,`#app section:not([hidden]) [data-plant="${q}"] svg.p`]){const e=document.querySelector(k),r=e?.getBoundingClientRect();if(r?.width&&r.bottom>60&&r.top<innerHeight-60)return e}return null};
  O.className='scene s'+G.length;O.setAttribute('aria-hidden','true');
- O.innerHTML=`<div class="s-rij">${G.map((a,i)=>`<div class="s-vak" style="--d:${i*.14}s"><div class="s-bodem"></div><div class="s-plant">${teken(a)}</div>${STRAAL}${KAN}<div class="s-ballon">${esc(ZEG.dolblij[Math.floor(Math.random()*ZEG.dolblij.length)])}</div><b class="s-naam">${esc(a.naam)}</b></div>`).join('')}</div>${L.length>4?`<p>en nog ${L.length-4}</p>`:''}`;
+ O.innerHTML=`<div class="s-rij">${G.map((a,i)=>`<div class="s-vak" style="--d:${i*.14}s"><div class="s-bodem"></div><div class="s-plant">${teken(a)}</div>${STRAAL}${KAN}<div class="s-ballon">${esc(loot(zinnen(a,'dolblij')))}</div><b class="s-naam">${esc(a.naam)}</b></div>`).join('')}</div>${L.length>4?`<p>en nog ${L.length-4}</p>`:''}`;
  (inblad?$('blad'):document.body).append(O);
  const V=[...O.querySelectorAll('.s-vak')],B=G.map(a=>bron(a.id));
  const reis=(i)=>{const p=V[i].querySelector('.s-plant'),b=B[i];if(!b?.isConnected)return null;const x=b.getBoundingClientRect(),y=p.getBoundingClientRect();if(!x.width)return null;return `translate(${x.left+x.width/2-y.left-y.width/2}px,${x.bottom-y.bottom}px) scale(${x.width/y.width})`};
@@ -1261,10 +1417,12 @@ document.addEventListener('click',e=>{
  else if(d.soort)open('gids',d.soort);
  else if('gplek' in d){staat.g.plek=d.gplek;gids()}
  else if('ggif' in d){staat.g.gif=!staat.g.gif;gids()}
+ else if('dag' in d){const R=[...document.querySelectorAll(`#v-agenda [data-rij="${d.dag}"]`)];R[0]?.scrollIntoView({block:'center',behavior:beweeg()?'smooth':'auto'});R.forEach(r=>r.animate([{background:'#dcf3e1'},{background:'#dcf3e1',offset:.6},{background:'#fff'}],{duration:1600}))}
  else if(d.voed){const p=planten().find(x=>x.id===d.voed),was=p.gevoed||0;if(bewaar(d.voed,{gevoed:Date.now()}))meld(`${p.naam} heeft voeding gehad`,()=>bewaar(d.voed,{gevoed:was}))}
  else if(d.doe==='groet'){kiesgroet(alles(),true);teken_alles()}
+ else if(d.doe==='praat'){staat.praat=(staat.praat||0)+1;detail();if(beweeg())$('inhoud').querySelector('.ballon').animate([{transform:'scale(.9)'},{transform:'none'}],{duration:240,easing:'cubic-bezier(.3,1.5,.6,1)'})}
  else if(d.doe==='neem')open('plant','nieuw','',{soort:id});
- else if(d.doe==='allemaal')water(alles().filter(wacht).map(a=>a.id));
+ else if(d.doe==='allemaal')water(alles().filter(a=>wacht(a)&&(staat.v!=='planten'||!staat.f||a.plek===staat.f)).map(a=>a.id));
  else if(d.doe==='dicht')dicht();
  else if(d.doe==='uitloggen')uitloggen();
  else if(d.doe==='pushaan')pushaan();
