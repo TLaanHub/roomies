@@ -10,10 +10,13 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   const url = doel(e.notification.data && e.notification.data.url);
   e.waitUntil((async () => {
+    // Het doel wordt ook even bewaard: start de app op zonder dat adres, dan leest hij het hier.
+    try { await (await caches.open('roomies-doel')).put('doel', new Response(JSON.stringify({ url, t: Date.now() }))); } catch {}
     for (const c of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) {
       if (!c.url.startsWith(self.registration.scope)) continue;
-      try { if (c.url !== url && c.navigate) await c.navigate(url); } catch {}
-      return c.focus();
+      // De open app krijgt het doel als bericht; zo opent hij de plant ook als navigeren niet mag.
+      try { c.postMessage({ roomies: url }); } catch {}
+      try { return await c.focus(); } catch { return; }
     }
     return self.clients.openWindow(url);
   })());
