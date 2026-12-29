@@ -396,6 +396,9 @@ html{scrollbar-gutter:stable}
 #toast[hidden]{display:none}
 #toast.met{padding-left:6px}
 #toast>i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;color:#8fd3f4}#toast>i .ic{width:21px;height:21px}
+.mls{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.mls button{min-width:0;min-height:44px;padding:0 2px;border:0;border-radius:14px;background:#e9f3ec;color:var(--inkt);font:inherit;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer}.mls button[data-ml="30"]{font-size:12.500px}.mls button[aria-pressed="true"]{background:var(--groen);color:#fff}
+.gaf{padding:12px 14px;border-top:1px solid var(--lijn)}.gaf b{display:block}.gaf small{display:block;margin-top:2px}
+#toast:has(.vraag){flex-wrap:wrap;height:auto;padding-block:6px 10px;row-gap:4px}#toast .vraag{flex:0 0 100%;padding-right:4px;box-sizing:border-box}#toast .vraag small{display:block;padding-left:8px;font-weight:500;opacity:.85}#toast .vraag{padding-left:4px}#toast .mls button{width:auto;height:44px;padding:0 2px;border-radius:14px;background:#ffffff24;color:#fff}#toast .mls button[data-ml="30"]{font-size:12.500px}
 #toast>span{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 #toast button{flex:none;width:auto;min-height:40px;height:40px;padding:0 16px;border-radius:20px;background:#fff;color:var(--inkt);font-weight:700;font-size:14.500px;white-space:nowrap;text-decoration:none}
 dialog #toast{bottom:calc(8px + max(8px,env(safe-area-inset-bottom,0px)));max-width:528px}
@@ -552,7 +555,32 @@ const past=(s,l)=>!l||!l.licht||s.gif<0||s.licht.includes(l.licht[0]);
 const lichtzin=(s,l)=>past(s,l)?'':'vgw'.indexOf(s.licht.slice(-1))<'vgw'.indexOf(l.licht[0])?`Bij ${l.naam} is te weinig licht voor deze soort.`:`Bij ${l.naam} is te veel licht voor deze soort.`;
 // Hoeveel water: schatting uit de potmaat en hoe droog de aarde is.
 const liters=d=>.00045*d**3;
-function geef(a,nu=true){if(!a.potmaat)return 0;const doel=a.nat-10,van=nu&&a.vocht!==null?Math.min(a.vocht,a.droog):a.droog;return Math.max(30,Math.round(liters(a.potmaat)*1000*(doel-van)/100*.5/10)*10)}
+function geef(a,nu=true){if(!a.potmaat)return 0;const doel=a.nat-10,van=nu&&a.vocht!==null?Math.min(a.vocht,a.droog):a.droog;return Math.max(30,Math.round(liters(a.potmaat)*1000*(doel-van)/100*.5*(a.leer?.k||1)/10)*10)}
+/* ---------- leren van de metingen ----------
+   Hoeveel stijgt het vocht echt per ml? Vergelijk dat met de schatting uit de potmaat; de verhouding is k (1 = de schatting klopt).
+   Telt alleen mee als de hoeveelheid is ingevuld, er 3 tot 12 uur later een meting is, en er vlak ervoor of erna niet nog eens water bij ging.
+   Het midden van de laatste 5 keer telt, en pas na 3 keer helemaal. Grenzen: nooit meer dan 2 keer zoveel als de schatting. */
+const midden=L=>{const S=[...L].sort((a,b)=>a-b),i=S.length>>1;return S.length%2?S[i]:(S[i-1]+S[i])/2};
+function stijging(R,W,t){
+ if(W.some(x=>x!==t&&x>t-6*UUR&&x<t+12*UUR))return null;
+ const ervoor=R.filter(r=>r.vocht!==null&&r.t<=t&&r.t>=t-DAG),na=R.filter(r=>r.vocht!==null&&r.t>=t+3*UUR&&r.t<=t+12*UUR).map(r=>r.vocht);
+ if(!ervoor.length||!na.length)return null;
+ const kort=ervoor.filter(r=>r.t>=t-3*UUR).map(r=>r.vocht),van=kort.length?Math.min(...kort):ervoor[ervoor.length-1].vocht,tot=midden(na);
+ return tot>=95||tot-van<3?null:tot-van; // bijna vol of nauwelijks verschil zegt niets over de hoeveelheid
+}
+function leer(p,R){
+ if(!p.potmaat||!p.ml)return {k:1,n:0};
+ const W=p.water||[],K=W.filter(t=>p.ml[t]&&t>(p.leer_vanaf||0)).map(t=>[p.ml[t],stijging(R,W,t)]).filter(([,d])=>d).slice(-5).map(([ml,d])=>ml/d/(liters(p.potmaat)*5));
+ return K.length?{k:klem(Math.exp(Math.log(midden(K))*Math.min(1,K.length/3)),.4,2),n:K.length}:{k:1,n:0};
+}
+// Knoppen voor "hoeveel gaf je": vijf hoeveelheden rond het advies.
+const MLS=[[30,'Scheutje'],[60,'¼'],[125,'½'],[190,'¾'],[250,'1'],[375,'1½'],[500,'2'],[625,'2½'],[750,'3'],[1000,'4'],[1500,'1,5 l'],[2000,'2 l'],[3000,'3 l'],[4000,'4 l'],[6000,'6 l']];
+const vraagbaar=a=>!!a.potmaat&&a.vocht!==null&&a.staat!=='stil';
+function mlknoppen(a,op){
+ const af=m=>Math.abs(Math.log(m/geef(a))),i=MLS.reduce((b,[m],j)=>af(m)<af(MLS[b][0])?j:b,0),L=MLS.slice(klem(i-2,0,MLS.length-5)).slice(0,5),nu=a.ml?.[op];
+ if(nu&&!L.some(([m])=>m===nu)){const x=MLS.find(([m])=>m===nu);if(x)L[nu<L[0][0]?0:4]=x}
+ return `<div class="mls">${L.map(([m,t])=>`<button data-ml="${m}" data-bij="${esc(a.id)}" data-op="${op}" aria-pressed="${nu===m}" aria-label="${glas(m).replace(/^./,c=>c.toUpperCase())}">${t}</button>`).join('')}</div>`;
+}
 // In glazen van thuis: IKEA POKAL, 27 cl tot de rand, normaal gevuld 250 ml. Onder 1 glas op een kwart nauwkeurig, daarboven op een half.
 const GLAS=250;
 const glas=m=>{const n=m/GLAS,h=Math.round(n*2)/2;return m<45?'een klein scheutje':n<.375?'een kwart IKEA-glas':n<.625?'een half IKEA-glas':n<.875?'driekwart IKEA-glas':n<1.25?'een IKEA-glas':h===1.5?'anderhalf IKEA-glas':m<1100?String(h).replace('.5','½')+' IKEA-glazen':String(Math.round(m/100)/10).replace('.',',')+' liter'};
@@ -571,6 +599,7 @@ function metingen(p){const R=met[p.id]||[],l=R[R.length-1];return {reeks:l?R.fil
 function analyse(p,nu=Date.now()){
  const s=SOORTEN[p.soort]||SOORTEN.anders, droog=p.droog??s.droog, nat=p.nat??s.nat;
  const {reeks,accu}=metingen(p,nu), l=reeks[reeks.length-1];
+ p={...p,leer:leer(p,met[p.id]||[])};
  const hand=(p.water||[]).slice(-1)[0], vers=hand&&nu-hand<6*UUR;
  if(!l)return {...p,s,droog,nat,reeks,accu,vocht:null,temp:null,gemeten:null,over:null,giet:[],laatst:hand||null,staat:vers?'dolblij':'geen'};
  let sprong=-1; const giet=[];
@@ -881,16 +910,26 @@ const alles=()=>planten().map(p=>analyse(p));
 const plekic=l=>ic((ICOON[l.icoon]||ICOON.plank)[1]);
 const iso=t=>new Date(t).toISOString();
 const morgenvroeg=()=>{const d=new Date();if(d.getHours()>=8)d.setDate(d.getDate()+1);d.setHours(8,0,0,0);return +d};
+/* Gietbeurten van langer geleden: haal alleen de metingen rond die momenten op. Lukt dat niet, dan leert de app daar nu even niet van. */
+const oudmet={};
+async function erbij(p,G,R){
+ if(!R.length||!p.potmaat)return R;
+ const na=p.leer_vanaf?Date.parse(p.leer_vanaf):0,V=G.filter(g=>g.plant_id===p.id&&g.ml).map(g=>Date.parse(g.op)).filter(t=>t>na).slice(0,8).filter(t=>t-DAG<R[0].t);
+ if(!V.length)return R;
+ const q='planten_metingen?plant_id=eq.'+encodeURIComponent(p.id)+'&order=gemeten.desc&limit=900&gemeten=lt.'+encodeURIComponent(iso(R[0].t))+'&or='+encodeURIComponent('('+V.map(t=>`and(gemeten.gte."${iso(t-DAG)}",gemeten.lte."${iso(t+12*UUR)}")`).join(',')+')'),sl=V.join();
+ try{if(oudmet[p.id]?.sl!==sl)oudmet[p.id]={sl,L:(await haal(q)).reverse().map(m=>({t:Date.parse(m.gemeten),vocht:m.vocht,temp:m.temp,accu:m.accu}))};return [...oudmet[p.id].L.filter(r=>r.t<R[0].t),...R]}
+ catch(e){if(e instanceof Uitgelogd)throw e;return R}
+}
 let laadt=false;
 async function laad(){
  if(demo||laadt||open_schrijf||!lees())return;laadt=true;const stand=wijzigingen;
  try{
   const [L,P,G]=await Promise.all([haal('plekken?order=gemaakt,id'),haal('planten?order=gemaakt,id'),haal('planten_gietbeurten?order=op.desc&limit=600')]);
-  const M=await Promise.all(P.filter(p=>!p.weg).map(async p=>[p.id,(await haal('planten_metingen?plant_id=eq.'+encodeURIComponent(p.id)+'&order=gemeten.desc&limit=400')).reverse().map(m=>({t:Date.parse(m.gemeten),vocht:m.vocht,temp:m.temp,accu:m.accu}))]));
+  const M=await Promise.all(P.filter(p=>!p.weg).map(async p=>[p.id,await erbij(p,G,(await haal('planten_metingen?plant_id=eq.'+encodeURIComponent(p.id)+'&order=gemeten.desc&limit=400')).reverse().map(m=>({t:Date.parse(m.gemeten),vocht:m.vocht,temp:m.temp,accu:m.accu})))]));
   if(stand!==wijzigingen||!lees())return;
   if(!L.length)return toonlogin('Dit account heeft geen toegang tot deze planten.');
   const D={};for(const {id,naam,icoon,licht,weg}of L)D['loc-'+id]={naam,icoon,licht,weg};
-  for(const p of P)D[p.id]={naam:p.naam,soort:p.soort,anders:p.anders,plek:p.plek_id||'',pot:p.pot,notitie:p.notitie,droog:p.droog,nat:p.nat,weg:p.weg,potmaat:p.potmaat??null,sensor:p.device_id||'',gevoed:p.gevoed_op?Date.parse(p.gevoed_op):0,later:p.stil_tot?Date.parse(p.stil_tot):0,water:G.filter(g=>g.plant_id===p.id).map(g=>Date.parse(g.op)).reverse()};
+  for(const p of P)D[p.id]={naam:p.naam,soort:p.soort,anders:p.anders,plek:p.plek_id||'',pot:p.pot,notitie:p.notitie,droog:p.droog,nat:p.nat,weg:p.weg,potmaat:p.potmaat??null,sensor:p.device_id||'',gevoed:p.gevoed_op?Date.parse(p.gevoed_op):0,later:p.stil_tot?Date.parse(p.stil_tot):0,leer_vanaf:p.leer_vanaf?Date.parse(p.leer_vanaf):0,ml:Object.fromEntries(G.filter(g=>g.plant_id===p.id&&g.ml).map(g=>[Date.parse(g.op),g.ml])),water:G.filter(g=>g.plant_id===p.id).map(g=>Date.parse(g.op)).reverse()};
   docs=D;met=Object.fromEntries(M);if(!klaar)wissel=true;klaar=true;bezoek();
   document.body.classList.remove('dichtslot');$('inlog').hidden=$('laden').hidden=true;
   if(staat.soort!=='plant'&&staat.soort!=='plek')teken_alles();
@@ -900,7 +939,8 @@ async function laad(){
 }
 async function schrijf(id,vorig,v){
  if(id.startsWith('loc-')){const k=id.slice(4);return vorig?haal('plekken?id=eq.'+encodeURIComponent(k),'PATCH',v):haal('plekken','POST',{id:k,...v})}
- const {water,later,plek,gevoed,sensor,...r}=v;
+ const {water,ml,leer_vanaf,later,plek,gevoed,sensor,...r}=v;
+ if(leer_vanaf!==undefined)r.leer_vanaf=leer_vanaf?iso(leer_vanaf):null;
  if(plek!==undefined)r.plek_id=plek||null;
  if(gevoed!==undefined)r.gevoed_op=gevoed?iso(gevoed):null;
  if(later!==undefined){r.stil_tot=later?iso(later):null;r.dorst_op=null}
@@ -908,6 +948,7 @@ async function schrijf(id,vorig,v){
  if(water){const oud=vorig?.water||[];
   for(const t of water.filter(t=>!oud.includes(t)))await haal('planten_gietbeurten','POST',{plant_id:id,op:iso(t)});
   const laatst=oud[oud.length-1];if(laatst&&!water.includes(laatst))await haal('planten_gietbeurten?plant_id=eq.'+encodeURIComponent(id)+'&op=eq.'+encodeURIComponent(iso(laatst)),'DELETE')}
+ if(ml)for(const [t,m]of Object.entries(ml))if(vorig?.ml?.[t]!==m)await haal('planten_gietbeurten?plant_id=eq.'+encodeURIComponent(id)+'&op=eq.'+encodeURIComponent(iso(+t)),'PATCH',{ml:m});
 }
 let rijWacht=Promise.resolve();
 function bewaar(id,v){
@@ -924,7 +965,7 @@ function demodata(nu=Date.now()){
  const P=[ // id, naam, soort, plek, pot, potmaat, metingen, extra
   ['pip','Pip','pilea','raam','geel',12,reeks(40,3.2,[[13,64]])], // dorst, met wateradvies
   ['sjaak','Sjaak','areca','raam','riet',17,reeks(55,3,[[6,51]])], // bijna dorst
-  ['sprietje','Sprietje','varen','raam','donker',14,reeks(60,5,[[9,74],[5.5,73],[2,72]])], // goed, staat op een te lichte plek
+  ['sprietje','Sprietje','varen','raam','donker',14,reeks(60,5,[[9,74],[5.5,73],[2,72]]),{water:[9,5.5,2].map(d=>nu-d*DAG-UUR/2),ml:Object.fromEntries([[9,375],[5.5,250],[2,250]].map(([d,m])=>[nu-d*DAG-UUR/2,m]))}], // goed, staat op een te lichte plek, advies al bijgesteld
   ['stekel','Stekel','cactus','raam','terra',10,reeks(30,.5,[],{temp:10.5})], // goed, maar koud
   ['carla','Carla','calathea','kast','roze',15,reeks(70,2.5,[[.3,86]])], // te nat
   ['henk','Henk','aspidistra','kast','wit',19,reeks(48,1.2,[],{stil:50})], // sensor stil
@@ -1220,8 +1261,9 @@ function detail(A=alles()){
  const beter=z&&plekken().find(l=>past(a.s,l)),meet=a.vocht!==null&&a.staat!=='stil';
  const advies=a.staat==='nat'?feit(DRUP,'','Even geen water','Giet de schotel leeg en wacht tot de aarde droger is.')
   :a.staat==='stil'?feit(VRAAG,'geel','Voel zelf aan de aarde','Is de bovenste laag droog? Dan mag er water bij.')
-  :a.staat==='dolblij'?'':a.potmaat?feit(DRUP,'',`${nu?'Geef nu':a.staat==='geen'?'Per keer':'Volgende keer'} ongeveer ${ml} ml`,`${glas(ml).replace(/^./,c=>c.toUpperCase())}. Giet na een kwartier de schotel leeg.`)
+  :a.staat==='dolblij'?'':a.potmaat?feit(DRUP,'',`${nu?'Geef nu':a.staat==='geen'?'Per keer':'Volgende keer'} ongeveer ${ml} ml`,`${glas(ml).replace(/^./,c=>c.toUpperCase())}. ${a.leer.n?`Bijgesteld na ${a.leer.n} keer water geven en meten.`:'Giet na een kwartier de schotel leeg.'}`)
   :feit(DRUP,'','Hoeveel water?','Vul de maat van de pot in, dan reken ik het uit.',PIJL,'data-doe="bewerk"');
+ const gaf=(a.water||[]).slice(-1)[0],hoeveel=gaf&&Date.now()-gaf<3*DAG&&vraagbaar(a)?`<div class="gaf" data-k="d-gaf"><b>Hoeveel water gaf je ${geleden(gaf).toLowerCase()}?</b><small>In IKEA-glazen. Zo leer ik hoeveel ${esc(a.naam)} nodig heeft.</small>${mlknoppen(a,gaf)}</div>`:'';
  /* alleen wat nu aandacht vraagt */
  const LET=[a.s.gif>0&&[KATIC,a.s.gif===2?'Zeer giftig voor katten':'Giftig voor katten',a.s.gif===2?'Neem deze plant liever niet in huis.':'Zorg dat je kat er niet bij kan.'],
   z&&[ZON,esc(z.includes('weinig')?'Te weinig licht':'Te veel licht')+' bij '+esc(l.naam),beter?`${esc(beter.naam)} past beter bij deze soort.`:'Zet hem liever op een andere plek.'],
@@ -1232,7 +1274,7 @@ function detail(A=alles()){
  zet($('inhoud'),`${sluit}<div class="boven t-${a.staat}${kom?' kom':''}">${teken(a)}<div class="naam"><h2>${esc(a.naam)}</h2><p>${esc(soortnaam(a))}</p><button class="ballon" data-doe="praat" title="Tik voor een andere zin">${esc(zeg(a,staat.praat||0))}</button></div></div>
  <div class="inh fijn${kom?' kom':''}"><div class="lijst" data-k="d-stand"><div class="nu"><div class="stand">${a.vocht===null?'':`<span>${a.vocht}%</span>`}<strong>${zin(a)}</strong></div>
  ${a.vocht===null?'':`<div class="meter${meet?'':' oud'}" role="img" aria-label="Bodemvocht ${a.vocht} procent. Goed is tussen ${a.droog} en ${a.nat} procent."><div class="zones" style="grid-template-columns:${a.droog}fr ${a.nat-a.droog}fr ${100-a.nat}fr"><i></i><i></i><i></i><span>Droog</span><span>Goed</span><span>Te nat</span></div><b style="left:${klem(a.vocht,2,98)}%"></b></div>`}</div>
- ${advies}<div class="blok"><button class="knop hoofd" data-water="${id}">${ic(DRUP)}Water gegeven</button>${wacht(a)?`<button class="knop" data-later="${id}">Herinner me morgen</button>`:''}</div></div>
+ ${advies}${hoeveel}<div class="blok"><button class="knop hoofd" data-water="${id}">${ic(DRUP)}Water gegeven</button>${wacht(a)?`<button class="knop" data-later="${id}">Herinner me morgen</button>`:''}</div></div>
  ${LET.length?`<div data-k="d-let">${kopje('Let hierop')}<div class="lijst">${LET.map(([i,b,s])=>feit(i,'geel',b,s)).join('')}</div></div>`:''}
  ${a.notitie?`<div data-k="d-notitie">${kopje('Notitie')}<p class="lijst tekst" style="white-space:pre-wrap">${esc(a.notitie)}</p></div>`:''}
  ${a.reeks.length>1?`<div data-k="d-graf">${kopje('Vocht in de aarde','14 dagen')}<div class="lijst tekst gkaart"><div class="gkop"><p>${a.laatst?`Water ${geleden(a.laatst).toLowerCase()}`:'Nog geen water gezien'}</p><div id="gtip" aria-hidden="true"></div></div><svg id="graf" role="img" aria-label="Verloop van het bodemvocht in 14 dagen, nu ${a.vocht} procent"></svg></div></div>`:''}
@@ -1370,13 +1412,13 @@ function open(soort,id,op,form){versblad=!$('blad').open||$('blad').classList.co
 function dicht(){staat.open=staat.soort=staat.form=null;const B=$('blad');if(!B.open)return;if(!beweeg())return B.close();
  B.classList.add('weg');clearTimeout(sluittijd);sluittijd=setTimeout(()=>{B.classList.remove('weg');B.close()},190)}
 let tt;function meldweg(){const T=$('toast');clearTimeout(tt);if(T.hidden)return;if(!beweeg()){T.hidden=true;return}T.classList.add('uit');tt=setTimeout(()=>{T.hidden=true;T.classList.remove('uit')},180)}
-function meld(tekst,terug,icoon){const T=$('toast');clearTimeout(tt);T.hidden=true;T.classList.remove('uit');($('blad').open&&!$('blad').classList.contains('weg')?$('blad'):document.body).append(T);T.classList.toggle('met',!!icoon);T.innerHTML=(icoon?'<i>'+ic(icoon)+'</i>':'')+'<span></span>';T.lastChild.textContent=tekst;if(terug){const b=document.createElement('button');b.textContent='Herstel';b.setAttribute('aria-label','Ongedaan maken');b.onclick=()=>{clearTimeout(tt);T.hidden=true;terug()};T.append(b)}void T.offsetWidth;T.hidden=false;tt=setTimeout(meldweg,terug?6000:4000)}
+function meld(tekst,terug,icoon){const T=$('toast');clearTimeout(tt);T.hidden=true;T.classList.remove('uit');($('blad').open&&!$('blad').classList.contains('weg')?$('blad'):document.body).append(T);T.classList.toggle('met',!!icoon);vragen=null;T.innerHTML=(icoon?'<i>'+ic(icoon)+'</i>':'')+'<span></span>';T.lastChild.textContent=tekst;if(terug){const b=document.createElement('button');b.textContent='Herstel';b.setAttribute('aria-label','Ongedaan maken');b.onclick=()=>{clearTimeout(tt);T.hidden=true;terug()};T.append(b)}void T.offsetWidth;T.hidden=false;tt=setTimeout(meldweg,terug?6000:4000)}
 /* ---------- water geven als kleine scène ----------
    De plant komt groot naar voren zoals hij was, de gieter kantelt, het water loopt, de blaadjes komen omhoog, en pas dan is hij blij.
    Staat los van de rest van het scherm, dus bijwerken op de achtergrond kan hem niet opnieuw laten beginnen. Tik om over te slaan. */
 const KAN='<svg class="s-kan" viewBox="0 0 240 270"><g transform="translate(178 60)"><g class="s-kantel"><path d="M20 -13c25 -4 25 29 1 27" fill="none" stroke="#2b7fb3" stroke-width="6" stroke-linecap="round"/><path d="M-17 -20c4 -17 30 -17 34 0" fill="none" stroke="#2b7fb3" stroke-width="5" stroke-linecap="round"/><path fill="#3f9ad0" d="M-18 4L-48 -27l6 -6L-16 -8z"/><path fill="#2b7fb3" d="M-59 -21l17 -17 5 4L-54 -16z"/><path fill="#5bb4e5" d="M-21 -20H21L24 18q0 5 -5 5H-19q-5 0 -5 -5z"/><path fill="#fff" opacity=".35" d="M-15 -13h7l-1 28h-8z"/><rect x="-24" y="-23" width="48" height="7" rx="3.500" fill="#2b7fb3"/></g></g></svg>';
 const STRAAL='<svg class="s-water" viewBox="0 0 240 270"><g fill="none" stroke-linecap="round">'+[[112,60,76,5],[116,64,90,4.5],[119,67,104,5],[122,70,118,4.5],[124,73,132,4]].map(([x,y,e,b],i)=>{const d=`d="M${x} ${y}Q${(x+e*1.5)/2.5} ${y+34} ${e} 190"`;return `<path stroke="#8fd3f4" opacity=".45" stroke-width="${b-1.5}" ${d}/><path class="s-dr" stroke="#3fa5de" stroke-width="${b+.5}" style="animation-duration:${.5+i%3*.06}s;animation-delay:-${i*.13}s" ${d}/>`}).join('')+'</g>'+[78,90,104,118,132].map((x,i)=>`<circle class="s-spat" cx="${x}" cy="188" r="3" fill="#4fb0e3" style="--x:${(i-2)*9}px;animation-delay:${1.25+i*.07}s"/>`).join('')+'</svg>';
-function scene(L,klaar){
+function scene(L,klaar,hoog=68){
  if(!beweeg()||!L.length)return klaar();
  const inblad=$('blad').open&&!$('blad').classList.contains('weg'),G=L.slice(0,4),O=document.createElement('div'),T=[],later=(t,f)=>T.push(setTimeout(f,t));
  const bron=id=>{const q=CSS.escape(id);if(inblad)return $('inhoud').querySelector('.boven svg.p');for(const k of [`.kamer [data-plant="${q}"] svg.p`,`.staan [data-plant="${q}"] svg.p`,`.groep [data-plant="${q}"] svg.p`,`#app section:not([hidden]) [data-plant="${q}"] svg.p`]){const e=document.querySelector(k),r=e?.getBoundingClientRect();if(r?.width&&r.bottom>60&&r.top<innerHeight-60)return e}return null};
@@ -1394,7 +1436,7 @@ function scene(L,klaar){
    for(let j=0;j<9;j++){const s=document.createElement('i'),h=-Math.PI/2+(j-4)*.42,l=.34+.12*(j%3);s.className='s-hart';s.innerHTML=j%3===1?'<svg viewBox="0 0 24 24"><path fill="#ffc83d" d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg>':`<svg viewBox="0 0 24 24"><path fill="${j%2?'#ff8fab':'#e8436f'}" d="M12 21C2 14 1 9 3 6c2-4 7-3 9 1 2-4 7-5 9-1 2 3 1 8-9 15z"/></svg>`;v.append(s);const W=v.offsetWidth;
     s.animate([{transform:'translate(-50%,-50%) scale(0)',opacity:0},{transform:`translate(calc(-50% + ${Math.cos(h)*W*l*.8}px),calc(-50% + ${Math.sin(h)*W*l*.8}px)) scale(1)`,opacity:1,offset:.45},{transform:`translate(calc(-50% + ${Math.cos(h)*W*l}px),calc(-50% + ${Math.sin(h)*W*l+14}px)) scale(.7)`,opacity:0}],{duration:1050,delay:j*22,easing:'ease-out',fill:'both'})}})});
  /* ruimte maken voor de melding: gebeurt achter de scène, dus je ziet niets verschuiven */
- const ruimte=()=>{if(inblad)return;const e=document.querySelector('#v-planten:not([hidden]) .kstem')||document.querySelector(`#app section:not([hidden]) .info[data-plant="${CSS.escape(G[0].id)}"]`);if(!e)return;const d=e.getBoundingClientRect().bottom-(document.querySelector('nav').getBoundingClientRect().top-68);if(d>0)scrollBy({top:Math.ceil(d),behavior:'instant'})};later(900,ruimte);
+ const ruimte=()=>{if(inblad)return;const e=document.querySelector('#v-planten:not([hidden]) .kstem')||document.querySelector(`#app section:not([hidden]) .info[data-plant="${CSS.escape(G[0].id)}"]`);if(!e)return;const d=e.getBoundingClientRect().bottom-(document.querySelector('nav').getBoundingClientRect().top-hoog);if(d>0)scrollBy({top:Math.ceil(d),behavior:'instant'})};later(900,ruimte);
  let af=false;const eind=()=>{if(af)return;af=true;T.forEach(clearTimeout);ruimte();O.classList.add('uit');
   V.forEach((v,i)=>{const n=reis(i);if(n)v.querySelector('.s-plant').animate([{transform:'none'},{transform:n}],{duration:340,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'})});
   setTimeout(()=>{B.forEach(b=>{if(b)b.style.visibility=''});O.remove();klaar()},330)};
@@ -1402,7 +1444,20 @@ function scene(L,klaar){
 }
 function water(ids){const P=planten().filter(p=>ids.includes(p.id)),oud=P.map(p=>[p.id,{water:p.water||[],later:p.later||0}]),voor=P.map(p=>analyse(p));
  if(!P.every(p=>bewaar(p.id,{water:[...(p.water||[]),Date.now()].slice(-60),later:Date.now()+DAG})))return;
- scene(voor,()=>meld(P.length>1?`${P.length} planten kregen water`:`${P[0].naam} kreeg water`,()=>oud.forEach(([i,v])=>bewaar(i,v)),DRUP))}
+ /* In het plantvenster staat de vraag "hoeveel" al in beeld; anders komt hij in de melding, plant voor plant. */
+ const V=$('blad').open&&!$('blad').classList.contains('weg')?[]:voor.filter(vraagbaar).map(a=>[a,planten().find(p=>p.id===a.id).water.slice(-1)[0]]);
+ scene(voor,()=>hoeveel(V,P.length>1?`${P.length} planten kregen water`:`${P[0].naam} kreeg water`,()=>oud.forEach(([i,v])=>bewaar(i,v))),V.length?156:68)}
+let vragen=null;
+function hoeveel(V,tekst,terug){
+ meld(tekst,terug&&(()=>{vragen=null;terug()}),DRUP);vragen=V.length?{V,terug}:null;if(!V.length)return;
+ const T=$('toast'),[a,op]=V[0],d=document.createElement('div');d.className='vraag';
+ d.innerHTML=`<small>Hoeveel IKEA-glazen kreeg ${esc(a.naam)}?</small>${mlknoppen(a,op)}`;T.append(d);clearTimeout(tt);tt=setTimeout(meldweg,12000);
+}
+function zetml(id,op,m){
+ const p=planten().find(p=>p.id===id);if(!p||!(p.water||[]).includes(op)||!bewaar(id,{ml:{...p.ml,[op]:m}}))return;
+ const bij=vragen?.V[0]?.[0].id===id&&vragen.V[0][1]===op?vragen:null;
+ if(bij)hoeveel(bij.V.slice(1),`Genoteerd voor ${p.naam}`,bij.terug);else meld(`Genoteerd: ${glas(m)}`,null,DRUP);
+}
 
 /* ---------- bediening ---------- */
 document.addEventListener('click',e=>{
@@ -1414,6 +1469,7 @@ document.addEventListener('click',e=>{
  else if(d.wijzig)open('plant',d.wijzig);
  else if(d.plant)open('detail',d.plant);
  else if(d.plek)open('plek',d.plek);
+ else if(d.ml)zetml(d.bij,+d.op,+d.ml);
  else if(d.water)water([d.water]);
  else if(d.later){const p=planten().find(x=>x.id===d.later);if(bewaar(d.later,{later:morgenvroeg()}))meld(`Morgen vraagt ${p.naam} het nog eens`,()=>bewaar(d.later,{later:0}))}
  else if(d.soort)open('gids',d.soort);
@@ -1455,7 +1511,7 @@ document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='inlo
  v.naam=v.naam.trim();
  if(staat.soort==='plek'){if(!v.naam)return fout('Geef de plek een naam.',$('f-naam'));delete v.naar;const id=nieuw?'p'+Date.now().toString(36):staat.open;if(bewaar('loc-'+id,v)){dicht();teken_alles();meld(`${v.naam} is bewaard`)}return}
  if(!v.soort)return fout('Kies welke plant het is.',$('soort-calathea'));if(!v.naam)return fout('Geef je plant een naam.',$('f-naam'));
- v.droog=+v.droog;v.nat=+v.nat;v.potmaat=+v.potmaat||null;if(v.droog>=v.nat-10){$('form').querySelector('details').open=true;return fout('Zet "te nat" minstens 10% hoger dan "dorst".',$('f-nat'))}
+ v.droog=+v.droog;v.nat=+v.nat;v.potmaat=+v.potmaat||null;{const was=docs[staat.open]?.potmaat;if(was&&was!==v.potmaat)v.leer_vanaf=Date.now()}if(v.droog>=v.nat-10){$('form').querySelector('details').open=true;return fout('Zet "te nat" minstens 10% hoger dan "dorst".',$('f-nat'))}
  const id=nieuw?'p'+Date.now().toString(36):staat.open;
  if(bewaar(id,v)){dicht();teken_alles();meld(nieuw?`Welkom, ${v.naam}!`:`${v.naam} is bewaard`)}});
 $('blad').addEventListener('close',()=>{if($('blad').contains($('toast')))document.body.append($('toast'));staat.open=staat.soort=staat.form=null});
