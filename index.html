@@ -469,32 +469,33 @@ select{-webkit-appearance:none;appearance:none;padding-right:38px;background-ima
 .l-oog{animation:l-knip 3s .5s infinite both;transform-box:fill-box;transform-origin:center}@keyframes l-knip{0%,56%,64%,100%{transform:none}60%{transform:scaleY(.1)}}
 }
 .l-mond,.l-oog{transform-box:fill-box;transform-origin:center}.sip .l-mond{transform:scaleY(-.7)}
-/* inloggen: zelfde groen en logo als het laadscherm. Bij het wachtwoord doet het logo zijn ogen dicht (kijktstaat). */
-body.dichtslot{background:var(--groen);padding:0}body.dichtslot main{max-width:none;padding:0}body.dichtslot .merk{display:none}
+/* inloggen: gewone inlogpagina in de kleuren van de app */
+body.dichtslot{background:var(--grond);padding:0}body.dichtslot main{max-width:none;padding:0}body.dichtslot .merk{display:none}
 #laden.weg.vaag{clip-path:none;opacity:0}
-#inlog:not([hidden]){--w:clamp(150px,31vh,270px);min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:minmax(min-content,1fr) auto;overflow:clip}
-#i-groen{position:fixed;inset:0;width:100%;height:100%;fill:#196b3c}.i-n{fill:none;stroke:#1d7a45;stroke-width:2;stroke-linecap:round}
-#i-top{position:relative;display:grid;grid-template-rows:minmax(min-content,1fr) auto;align-items:center;justify-items:center;color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 0}
-/* het logo staat achter het vel: het puntje van de ballon verdwijnt erachter */
-#i-logo svg{display:block;width:var(--w);margin-bottom:calc(var(--w)*-.29);overflow:visible}
-#i-zin{padding:8px 0 14px;text-align:center;text-wrap:balance;font:800 clamp(27px,8.4vw,34px)/1.1 "Bricolage Grotesque",Figtree,system-ui,sans-serif;letter-spacing:-.02em}
-#i-vel{position:relative;background:var(--grond);border-radius:30px 30px 0 0;padding:26px 20px calc(26px + env(safe-area-inset-bottom,0px));display:grid;gap:16px}
-#i-vel h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}div.veld{display:grid;gap:6px}
-#i-vel input{min-height:56px;border-radius:18px;padding:12px 16px 12px 50px}#i-vel .knop{min-height:56px;border-radius:28px;font-size:17px;margin-top:6px}#i-vel .knop:disabled{opacity:.6}
-.i-in{position:relative;display:block}.i-in>.ic{position:absolute;left:17px;top:17px;color:var(--zacht);pointer-events:none}.i-in:focus-within>.ic{color:var(--groen)}
-#i-vel .i-ww input{padding-right:98px}#i-toon{position:absolute;right:6px;top:6px;height:44px;min-width:44px;padding:0 13px;font-weight:600;color:var(--groen)}
-/* de blaadjes groeien met elk ingevuld veld (--blad), het gezicht kijkt mee met wat je typt (--kx, --ky) */
-#i-logo .l-blad{animation:none;transform:scale(var(--blad,.5))}#i-logo .l-gez{transform:translate(var(--kx,0px),var(--ky,0px))}
-#i-logo.dicht .l-oog,#i-logo.gluur .l-oog:has(+.l-oog){animation:none;transform:scaleY(.12)}
-@media(min-width:600px){#inlog:not([hidden]){--w:clamp(150px,28vh,230px);grid-template-rows:auto auto;align-content:center;justify-content:center;grid-template-columns:430px;padding:24px 0}#i-vel{border-radius:30px;padding:30px 28px}}
-@media(prefers-reduced-motion:no-preference){#laden.weg.vaag{transition:opacity .35s}#i-logo .l-blad{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}#i-logo .l-gez{transition:transform .25s ease-out}.i-w{animation:i-w 9s ease-in-out infinite}@keyframes i-w{50%{transform:rotate(5deg)}}
-#inlog.klaar #i-vel{transform:translateY(110%);transition:transform .45s cubic-bezier(.6,0,.4,1)}#inlog.klaar #i-logo{animation:sprong .5s both;transform-origin:50% 100%}.l-oog,.l-mond{transition:transform .18s}#i-logo.nee{animation:l-nee .45s}@keyframes l-nee{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}}
+#inlog:not([hidden]){display:flex;flex-direction:column;gap:16px;width:100%;max-width:440px;margin:auto;min-height:100vh;min-height:100dvh;padding:calc(4px + env(safe-area-inset-top,0px)) 24px 0}
+/* het blok staat in het midden; op een telefoon schuift het omhoog zolang je typt, zodat de knop boven het toetsenbord blijft */
+#inlog::before{content:"";flex:1 1 0}@media(hover:none){#inlog.typt::before{flex-grow:0}}
+#i-kop{text-align:center;margin-bottom:8px}#i-logo{width:76px;height:76px;border-radius:20px;background:var(--groen);margin:0 auto 14px;padding:7px 6px 5px}#i-logo svg{display:block;width:100%;height:100%;overflow:visible}
+/* het logo doet zijn ogen dicht bij het wachtwoord */
+#i-logo.dicht .l-oog{animation:none;transform:scaleY(.12)}
+/* een kleine roomie onderin */
+#i-rij{flex:1 0 auto;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:20px 0 calc(30px + env(safe-area-inset-bottom,0px))}
+#i-rij::before{content:"";position:absolute;left:50%;bottom:0;width:100vw;height:calc(36px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--goed)}
+#i-rij div{position:relative;width:88px}
+@media(max-height:660px){#i-rij>div,#i-rij::before{display:none}}
+#i-kop h1{font-size:30px}#i-kop p{margin-top:6px;color:var(--zacht)}
+div.veld{display:grid;gap:6px}#inlog label{font-size:15px}
+#inlog input{min-height:54px;border-radius:14px;padding:12px 16px;font-size:17px}
+#inlog input:focus{outline:0;border-color:var(--groen);box-shadow:0 0 0 1px var(--groen)}#inlog input[aria-invalid=true]:not(:focus){border-color:#a5310f}
+.i-in{position:relative;display:block}#inlog #i-ww{padding-right:98px}#i-toon{position:absolute;right:5px;top:5px;height:44px;min-width:44px;padding:0 12px;font-weight:600;color:var(--groen)}
+#inlog .knop{min-height:54px;border-radius:14px;font-size:17px;margin-top:6px}#inlog .knop:disabled{opacity:.6}
+@media(prefers-reduced-motion:no-preference){#inlog::before{transition:flex-grow .25s ease-out}#laden.weg.vaag{transition:opacity .35s}.l-oog,.l-mond{transition:transform .18s}#inlog.klaar #i-logo,#inlog.klaar #i-rij div{animation:sprong .55s both;transform-origin:50% 100%}}
 </style></head><body class="dichtslot">
 <div id="laden"><svg viewBox="60 40 392 400" aria-hidden="true"><g class="l-lijf"><g transform="translate(252 178) rotate(-42)"><g class="l-blad "><g class="l-wuif"><path fill="#a7e08f" d="M0 0C44-28 37-90 0-112C-37-90-44-28 0 0"/><path fill="#14291c" opacity=".14" d="M0 0C44-28 37-90 0-112z"/></g></g></g><g transform="translate(260 178) rotate(42)"><g class="l-blad l-b2"><g class="l-wuif"><path fill="#6cbf5c" d="M0 0C44-28 37-90 0-112C-37-90-44-28 0 0"/><path fill="#14291c" opacity=".14" d="M0 0C44-28 37-90 0-112z"/></g></g></g><path fill="#fff" d="M170 170h172q62 0 62 62v66q0 62-62 62H250l-66 62q-8 6-8-5v-57h-6q-62 0-62-62v-66q0-62 62-62z"/><g class="l-gez"><g class="l-oog"><circle cx="208" cy="248" r="17" fill="#14291c"/><circle cx="214" cy="242" r="5.6" fill="#fff"/></g><g class="l-oog"><circle cx="304" cy="248" r="17" fill="#14291c"/><circle cx="310" cy="242" r="5.6" fill="#fff"/></g><g fill="#ff6f61" opacity=".42"><circle cx="172" cy="284" r="18"/><circle cx="340" cy="284" r="18"/></g><path class="l-mond" d="M224 278q32 43 64 0z" fill="#14291c" stroke="#14291c" stroke-width="9" stroke-linejoin="round"/></g></g></svg><p id="laadzin" role="status"></p></div>
 <div id="trek" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></div>
 <main>
 <div class="merk"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="#1d7a45" d="M0 0h512v512H0z"/><g transform="translate(252 178) rotate(-42)"><path fill="#a7e08f" d="M0 0C44 -28 37.4 -89.60000000000001 0 -112C-37.4 -89.60000000000001 -44 -28 0 0"/><path fill="#14291c" opacity=".14" d="M0 0C44 -28 37.4 -89.60000000000001 0 -112z"/></g><g transform="translate(260 178) rotate(42)"><path fill="#6cbf5c" d="M0 0C44 -28 37.4 -89.60000000000001 0 -112C-37.4 -89.60000000000001 -44 -28 0 0"/><path fill="#14291c" opacity=".14" d="M0 0C44 -28 37.4 -89.60000000000001 0 -112z"/></g><path d="M170 170h172q62 0 62 62v66q0 62-62 62H250l-66 62q-8 6-8-5v-57h-6q-62 0-62-62v-66q0-62 62-62z" fill="#fff"/><circle cx="208" cy="248" r="17" fill="#14291c"/><circle cx="213.95" cy="242.05" r="5.61" fill="#fff"/><circle cx="304" cy="248" r="17" fill="#14291c"/><circle cx="309.95" cy="242.05" r="5.61" fill="#fff"/><circle cx="172" cy="284" r="18" fill="#ff6f61" opacity=".42"/><circle cx="340" cy="284" r="18" fill="#ff6f61" opacity=".42"/><path d="M224 278q32 43.2 64 0z" fill="#14291c" stroke="#14291c" stroke-width="9" stroke-linejoin="round"/></svg>Roomies</div>
-<form id="inlog" hidden novalidate><svg id="i-groen" viewBox="0 0 390 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g transform="translate(-30 330) rotate(28) scale(1.5)"><g class="i-w"><path d="M0 0C44-28 37-90 0-112C-37-90-44-28 0 0"/><path class="i-n" d="M0 0V-98M0-24L20-42M0-24L-20-42M0-48L20-66M0-48L-20-66M0-72L14-86M0-72L-14-86"/></g></g><g transform="translate(-34 350) rotate(72) scale(1.25)"><g class="i-w"><path d="M0 0C44-28 37-90 0-112C-37-90-44-28 0 0"/><path class="i-n" d="M0 0V-98M0-24L20-42M0-24L-20-42M0-48L20-66M0-48L-20-66M0-72L14-86M0-72L-14-86"/></g></g><g transform="translate(420 300) rotate(-30) scale(1.6)"><g class="i-w"><path d="M0 0C44-28 37-90 0-112C-37-90-44-28 0 0"/><path class="i-n" d="M0 0V-98M0-24L20-42M0-24L-20-42M0-48L20-66M0-48L-20-66M0-72L14-86M0-72L-14-86"/></g></g><g transform="translate(424 322) rotate(-74) scale(1.25)"><g class="i-w"><path d="M0 0C44-28 37-90 0-112C-37-90-44-28 0 0"/><path class="i-n" d="M0 0V-98M0-24L20-42M0-24L-20-42M0-48L20-66M0-48L-20-66M0-72L14-86M0-72L-14-86"/></g></g><g transform="translate(40 -46) rotate(162) scale(1.25)"><g class="i-w"><path d="M0 0C44-28 37-90 0-112C-37-90-44-28 0 0"/><path class="i-n" d="M0 0V-98M0-24L20-42M0-24L-20-42M0-48L20-66M0-48L-20-66M0-72L14-86M0-72L-14-86"/></g></g><g transform="translate(350 -50) rotate(200) scale(1.35)"><g class="i-w"><path d="M0 0C44-28 37-90 0-112C-37-90-44-28 0 0"/><path class="i-n" d="M0 0V-98M0-24L20-42M0-24L-20-42M0-48L20-66M0-48L-20-66M0-72L14-86M0-72L-14-86"/></g></g></svg><div id="i-top"><p id="i-zin" role="status"></p><div id="i-logo"></div></div><div id="i-vel"><h1>Inloggen bij Roomies</h1><label class="veld">E-mailadres<span class="i-in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><input type="email" id="i-mail" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false"></span></label><div class="veld"><label for="i-ww">Wachtwoord</label><span class="i-in i-ww"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg><input type="password" id="i-ww" autocomplete="current-password" autocapitalize="none" spellcheck="false"><button type="button" id="i-toon" aria-pressed="false" aria-label="Wachtwoord tonen">Toon</button></span></div><p class="fout" id="i-fout" role="alert" hidden></p><button class="knop hoofd" id="i-knop">Inloggen bij Roomies</button></div></form>
+<form id="inlog" hidden novalidate><div id="i-kop"><div id="i-logo" aria-hidden="true"></div><h1>Welkom bij Roomies</h1><p>Log in om je planten te zien.</p></div><label class="veld">E-mailadres<input type="email" id="i-mail" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" enterkeyhint="next"></label><div class="veld"><label for="i-ww">Wachtwoord</label><span class="i-in"><input type="password" id="i-ww" autocomplete="current-password" autocapitalize="none" spellcheck="false" enterkeyhint="go"><button type="button" id="i-toon" aria-pressed="false" aria-label="Wachtwoord tonen">Toon</button></span></div><p class="fout" id="i-fout" role="alert" hidden></p><button class="knop hoofd" id="i-knop">Inloggen</button><div id="i-rij" aria-hidden="true"></div></form>
 <div id="app"><div id="demo" hidden><span><b>Demo.</b> Dit zijn voorbeeldplanten.</span><button data-doe="demo">Stoppen</button></div><header><h1 id="titel">Mijn planten</h1><div id="klok" hidden></div><button class="rond hoofd" id="plus" data-doe="nieuw" aria-label="Plant toevoegen"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="rond" id="uit" data-ga="planten" aria-label="Schermweergave sluiten" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><p class="zacht" id="sub"></p>
 <section id="v-planten"></section><section id="v-gids" hidden></section><section id="v-beheer" hidden></section><section id="v-agenda" hidden></section><section id="v-scherm" hidden></section>
 </div></main>
@@ -879,24 +880,19 @@ function laadaan(tekst){
 /* Heel snel klaar: het logo blijft in totaal minstens 1,2 seconde staan, anders flitst het alleen maar. Niet als een melding een plant opent. */
 function laadweg(meteen){
  const l=$('laden');if(l.hidden||laadweg_)return;clearInterval(laadklok);
- laadweg_=setTimeout(()=>{const in_=!$('inlog').hidden;l.classList.add('weg');l.classList.toggle('vaag',in_);themakleur(in_?'#1d7a45':'#f5f8f3');laadweg_=setTimeout(()=>{l.hidden=true;laadweg_=null},meteen||matchMedia('(prefers-reduced-motion:reduce)').matches?0:620)},meteen?0:Math.max(0,1200-(Date.now()-laadt0)));
+ laadweg_=setTimeout(()=>{const in_=!$('inlog').hidden;l.classList.add('weg');l.classList.toggle('vaag',in_);themakleur('#f5f8f3');laadweg_=setTimeout(()=>{l.hidden=true;laadweg_=null},meteen||matchMedia('(prefers-reduced-motion:reduce)').matches?0:620)},meteen?0:Math.max(0,1200-(Date.now()-laadt0)));
 }
 laadaan();
-/* Het logo op de inlogpagina: kijkt weg bij het wachtwoord, gluurt met één oog als het wachtwoord zichtbaar is, en is sip bij een fout. */
+/* Inlogpagina: het logo van het laadscherm en een kleine roomie. Na het inloggen springen ze even. */
 $('i-logo').innerHTML=$('laden').querySelector('svg').outerHTML;
-function kijktstaat(sip){
- if($('inlog').classList.contains('klaar'))return;
- const ww=document.activeElement===$('i-ww')||document.activeElement===$('i-toon'),toon=$('i-ww').type==='text',L=$('i-logo').classList;
- L.toggle('dicht',!sip&&ww&&!toon);L.toggle('gluur',!sip&&ww&&toon);L.toggle('sip',!!sip);L.remove('nee');
- const mail=$('i-mail').value,S=$('i-logo').style,opmail=document.activeElement===$('i-mail');
- S.setProperty('--blad',.5+(/\S@\S/.test(mail)?.28:0)+($('i-ww').value?.28:0));
- S.setProperty('--kx',(opmail?Math.min(18,mail.length*1.5-18):0)+'px');S.setProperty('--ky',opmail||ww?'14px':'0px');
- if(sip){void $('i-logo').offsetWidth;L.add('nee')}
- const t=sip?'Hmm, dat lukt nog niet.':ww?toon?'Oké, één oogje dan.':'Ik kijk niet, hoor.':'Hoi! Ben jij het?';if($('i-zin').textContent!==t)$('i-zin').textContent=t;
-}
-function inlogfout(t){$('i-fout').textContent=t;$('i-fout').hidden=!t;kijktstaat(!!t)}
-for(const g of['focusin','input'])$('inlog').addEventListener(g,()=>kijktstaat());$('inlog').addEventListener('focusout',()=>setTimeout(()=>{if(!$('i-logo').classList.contains('sip'))kijktstaat()},0));
-$('i-toon').addEventListener('click',()=>{const i=$('i-ww'),t=i.type==='password';i.type=t?'text':'password';$('i-toon').textContent=t?'Verberg':'Toon';$('i-toon').setAttribute('aria-pressed',t);$('i-toon').setAttribute('aria-label',t?'Wachtwoord verbergen':'Wachtwoord tonen');i.focus();kijktstaat()});
+const inlogrij=staat=>{$('i-rij').innerHTML='<div>'+teken({id:'in-pilea',soort:'pilea',pot:'terra',staat})+'</div>'};inlogrij('goed');
+for(const g of['focusin','focusout'])$('inlog').addEventListener(g,()=>setTimeout(()=>$('i-logo').classList.toggle('dicht',document.activeElement===$('i-ww')&&$('i-ww').type==='password'),0));
+/* Pas na een kwart seconde terug naar het midden: anders schuift de knop weg terwijl je erop tikt. */
+let typklok=0;const typt=aan=>{clearTimeout(typklok);typklok=setTimeout(()=>{$('inlog').classList.toggle('typt',aan);if(aan)typklok=setTimeout(()=>{if($('i-knop').getBoundingClientRect().bottom+scrollY<=(window.visualViewport?.height||innerHeight))scrollTo(0,0)},400)},aan?0:250)};
+$('inlog').addEventListener('focusin',e=>{if(e.target.matches('input'))typt(true)});$('inlog').addEventListener('focusout',()=>typt(false));
+function inlogfout(t){$('i-fout').textContent=t;$('i-fout').hidden=!t;for(const i of ['i-mail','i-ww'])$(i).setAttribute('aria-invalid',!!t&&/wachtwoord/.test(t))}
+$('inlog').addEventListener('input',()=>inlogfout(''));
+$('i-toon').addEventListener('click',()=>{const i=$('i-ww'),t=i.type==='password';i.type=t?'text':'password';$('i-toon').textContent=t?'Verberg':'Toon';$('i-toon').setAttribute('aria-pressed',t);$('i-toon').setAttribute('aria-label',t?'Wachtwoord verbergen':'Wachtwoord tonen');i.focus();$('i-logo').classList.toggle('dicht',!t)});
 
 /* ---------- Supabase: inloggen en ophalen ---------- */
 const BASIS='https://ccghfghhkcrnqkpowmhu.supabase.co', SLEUTEL='sb_publishable_tSMCc0Ask3vRbYfBH9OvqA_5IOoXggo';
@@ -933,9 +929,9 @@ async function inloggen(){
   const r=await aanmelden('password',{email,password});
   if(r.status===429)return fout('Te vaak geprobeerd. Wacht een paar minuten.');
   if(!r.ok)return fout(r.status<500?'Je e-mailadres of wachtwoord klopt niet.':'Inloggen lukt nu niet. Probeer het zo nog eens.');
-  onthoud(await r.json());$('i-ww').value='';if($('i-ww').type==='text')$('i-toon').click();document.activeElement?.blur();$('i-fout').hidden=true;$('inlog').classList.add('klaar');$('i-logo').className='';$('i-logo').style.setProperty('--ky','0px');$('i-zin').textContent='Daar ben je!';
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)await new Promise(k=>setTimeout(k,480));
-  $('inlog').classList.remove('klaar');$('inlog').hidden=true;scrollTo(0,0);laadaan('Hoi! Fijn dat je er bent.');await laad();
+  onthoud(await r.json());$('i-ww').value='';if($('i-ww').type==='text')$('i-toon').click();document.activeElement?.blur();inlogfout('');
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){inlogrij('dolblij');$('inlog').classList.add('klaar');await new Promise(k=>setTimeout(k,750));$('inlog').classList.remove('klaar');inlogrij('goed')}
+  $('inlog').hidden=true;scrollTo(0,0);laadaan('Hoi! Fijn dat je er bent.');await laad();
  }catch{fout('Geen verbinding. Controleer je internet.')}finally{$('i-knop').disabled=false}
 }
 async function uitloggen(){
